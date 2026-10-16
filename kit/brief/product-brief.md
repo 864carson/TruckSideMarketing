@@ -1,0 +1,70 @@
+# DrainBid product brief
+
+What the marketing site is selling, in facts that can be shown in the product. Voice, audiences, messaging hierarchy and page patterns are in `../style-guide/README.md` (sections "Brand foundations", "Voice and writing" and "Marketing site and materials"). This brief doesn't repeat them; it adds the facts.
+
+## One line
+
+DrainBid helps drainage and landscaping contractors bid faster, get paid sooner, and run their crews from a phone that works in a muddy backyard with no signal.
+
+**Promise:** Bid it before you leave the driveway, and get paid the day you finish.
+
+## Who buys it
+
+Owner-operators of 1-10 person drainage and landscaping companies (French drains, yard drainage, grading, downspouts, recurring lawn/maintenance stops), usually in the US. They often bid, dig and do the books themselves, and many crews speak Spanish. Today they use paper, texts, Jobber, Yardbook, QuickBooks, GorillaDesk or spreadsheets.
+
+## What it is
+
+Three apps plus pages the homeowner sees:
+
+| Piece | Who uses it | What it does |
+|---|---|---|
+| Crew app (iPhone and Android, "DrainBid") | Owner and crew in the field | Today's route, job timer, clock in/out, takeoff estimator, quote by text, site photos and 811 log, photo change orders, complete job with photos, rain day. Works with no signal: saves on the phone and sends when back in range |
+| Admin site (web) | Owner and office | Leads, customers, jobs, estimates, price book, schedule board and crews, time, Books, reports, settings, team and plan |
+| Company website | The contractor's homeowners | A branded page with a "Request a bid" form that files a lead and texts the contractor |
+| Homeowner pages (from a text) | The contractor's homeowners | Estimate with e-signature and deposit, change order approval, bill with sign-off and payment, pre-pay plans, save a card |
+
+Everything is in **English and Spanish**, for the crew and for the homeowner, switched with one tap.
+
+## The pillars, with the features behind them
+
+(Plan names show where a feature starts; see `pricing-and-plans.md`.)
+
+1. **Estimates in minutes, from trench measurements to a texted link.**
+   - Drainage takeoff: trench length/depth/width to pipe, gravel tonnage and filter fabric, priced from your own material prices (Free Starter).
+   - Sight-level slope tool: the phone camera and motion sensors measure fall; the photo is watermarked with the reading as gravity proof for the homeowner (every plan).
+   - Price book and estimate templates; "Customer sees" preview; revisions with version history.
+   - Send quote: one tap texts the homeowner their estimate link, in English or Spanish.
+   - Automatic follow-up texts at 48 hours and 5 days (sooner if the estimate expires first); they stop the moment the homeowner approves, declines, pays or texts STOP (Solo Founder).
+   - $350 minimum charge floor for small repairs (Solo Founder).
+2. **Get paid faster.**
+   - Homeowner signs on their phone (typed or drawn) and pays the deposit by card in the same page (Stripe).
+   - Text-to-pay final bill with completion photos and sign-off.
+   - Card on file and pre-pay season plans for recurring stops (Solo Founder).
+   - Photo change orders ("Scope Creep Shield") approved with one tap (Solo Founder).
+   - QuickBooks Online: payments and payout deposits posted automatically (Solo Founder). **Two-way sync** (Crew Pro): customers, price book, invoices and payments kept the same in both apps; a check recorded in QuickBooks marks the DrainBid bill paid. Books export (CSV/Excel with processor fees) on every plan.
+3. **Run the crew from a phone that works with no signal.**
+   - Schedule board, crews, day routes; drag to reorder (Free Starter). 1-tap route optimization with real driving times (Crew Pro).
+   - Rain day: move a whole day's route and text every customer in one tap (Solo Founder).
+   - **Automatic customer updates, deposit to first day**, so homeowners never call to ask "when are you coming?": a booking confirmation text and email with the receipt when the deposit lands (every plan); then a "still on the schedule" text every week or so, a site-prep checklist a week before (gates, pets, sprinkler lines, 811), a 48-hour confirmation with the start time and the weather forecast, and an "On my way" text with an ETA when the crew lead taps it in the crew app (Solo Founder). Before a job has a date, the office sets a target week and the texts use it; when the date moves, the next text says the new one.
+   - Pre-work photo and 811 markout log with watermarked photos and a homeowner baseline report (Solo Founder); crew can't start a job without it (Crew Pro).
+   - Costs and margins hidden from crew on every plan; custom role permissions (Crew Pro).
+   - Production kickoff checklist from approved estimate to mobilization; schedule history (Crew Pro).
+4. **Know which jobs make money.**
+   - Job timer, $/hr profitability badges against your target rate (Solo Founder).
+   - Job costing against the estimate, quoted vs actual labor (Solo Founder).
+   - Rate audit: which recurring customers earn under target and what to reprice (Crew Pro).
+   - Business overview and follow-up report on the dashboard.
+
+Also: two-way texting with customers, email, customer import from Jobber/Yardbook/QuickBooks/GorillaDesk/CSV/Excel ("switch in 2 minutes"), proof of insurance shown to homeowners, company logo and colors on everything the homeowner sees.
+
+## Proof points you can show today
+
+Every number on the site must be one we can show (style guide). These are true of the product now:
+
+- One tap sends a quote with its link; the scripted office flow from bid request to booked job takes 18 taps (`clickthrough/baseline.json`, flow D5).
+- Homeowner signs and pays the deposit in 4 taps (flow D4).
+- Rain day: whole day moved and every customer texted in 3 taps (flow D8).
+- 131 features across the apps (`feature-list.md`).
+- Works offline in the crew app; English and Spanish everywhere.
+
+Not yet provable (need real customers): time saved per bid, % of quotes recovered by follow-ups, days-to-paid. Leave them off until measured. The platform tracks follow-up conversions (Follow-up report) and import sources, so these can be measured.

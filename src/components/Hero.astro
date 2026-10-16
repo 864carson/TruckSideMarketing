@@ -1,0 +1,66 @@
+---
+/**
+ * Hero (style guide, "Page patterns"): headline of at most 8 words, a one-sentence subhead,
+ * one orange "Start free" button and one secondary link, and a real product screen.
+ */
+import Screenshot from './Screenshot.astro';
+import { links } from '../config/site';
+import type { ScreenId } from '../lib/screens';
+
+interface Props {
+  /** Dark Slate for the home page; Off-White for inner pages. */
+  tone?: 'dark' | 'light';
+  eyebrow?: string;
+  screen?: ScreenId;
+  secondary?: { href: string; label: string };
+}
+
+const { tone = 'dark', eyebrow, screen, secondary } = Astro.props;
+---
+
+<section class:list={['band', 'hero', { 'band--dark': tone === 'dark' }]}>
+  <div class:list={['container', 'hero__grid', { 'hero__grid--text': !screen }]}>
+    <div class="hero__copy">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1><slot name="headline" /></h1>
+      <p class="hero__sub"><slot name="subhead" /></p>
+      <div class="actions">
+        <a class="button button--primary button--large" href={links.signup}>Start free</a>
+        {secondary && <a class="text-link" href={secondary.href}>{secondary.label} <span aria-hidden="true">→</span></a>}
+      </div>
+      <slot name="note" />
+    </div>
+    {screen && <div class="hero__media"><Screenshot id={screen} eager /></div>}
+  </div>
+</section>
+
+<style>
+  .hero__grid {
+    display: grid;
+    gap: var(--db-space-xxxl);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hero__grid {
+      grid-template-columns: 7fr 5fr;
+    }
+    .hero__grid--text {
+      grid-template-columns: 1fr;
+    }
+  }
+  .hero :global(h1 em) {
+    font-style: normal;
+    color: var(--db-action);
+  }
+  /* Orange text only on dark: on light it fails contrast. */
+  .hero:not(.band--dark) :global(h1 em) {
+    color: inherit;
+  }
+  .hero__sub {
+    font-size: var(--db-font-size-lg);
+    margin-bottom: var(--db-space-xxl);
+  }
+  .band--dark .hero__sub {
+    color: var(--db-on-chrome);
+  }
+</style>

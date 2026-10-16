@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<!-- No screenshots of the Rate audit or Dashboard yet (kit/brief/site-plan-and-app-links.md). Add them when captured. -->
+<Base title="Job profitability reports" description="See $/h on every job against your target rate, job costing against the estimate, and which recurring customers to reprice.">
+  <Hero tone="light" eyebrow="Reports" secondary={{ href: '/pricing', label: 'See pricing' }}>
+    <Fragment slot="headline">Know which jobs make money</Fragment>
+    <Fragment slot="subhead">See what every job earned per hour against your target, and what to reprice.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="$/h on every job" plan="Solo Founder">
+      <p>The crew taps the job timer, and each job gets a $/h badge against your target hourly rate. A dashboard card lists the stops under target and the weekly stops to reprice.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Quoted vs what it really took" flip plan="Solo Founder">
+      <p>Job costing puts a job's estimated costs next to what was spent, and quoted labor hours next to actual ones.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Find the stops that lose money" plan="Crew Pro">
+      <p>The rate audit shows which recurring customers earn under your hourly target, and what to reprice or drop.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Your business at a glance" flip plan="Every plan">
+      <p>The dashboard shows leads, win rates, approved estimates and completed work for the last 7, 30 or 90 days, plus what's waiting on customers.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

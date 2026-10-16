@@ -1,0 +1,39 @@
+{
+  "generatedFrom": "864carson/RightHandyman (branch with PR #211, customer schedule updates), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
+  "generatedAt": "2026-10-16",
+  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
+  "extraSeat": {
+    "monthlyPrice": 10,
+    "annualPrice": 100
+  },
+  "paymentGracePeriodDays": 7,
+  "plans": [
+    {
+      "key": "free_starter",
+      "name": "Free Starter",
+      "monthlyPrice": 0,
+      "annualPrice": 0,
+      "activeCustomerLimit": 25,
+      "includedSeats": 1,
+      "extraSeatsAvailable": false
+    },
+    {
+      "key": "solo_founder",
+      "name": "Solo Founder",
+      "monthlyPrice": 39,
+      "annualPrice": 390,
+      "activeCustomerLimit": null,
+      "includedSeats": 2,
+      "extraSeatsAvailable": true
+    },
+    {
+      "key": "growth_crew",
+      "name": "Crew Pro",
+      "monthlyPrice": 89,
+      "annualPrice": 890,
+      "activeCustomerLimit": null,
+      "includedSeats": 5,
+      "extraSeatsAvailable": true
+    }
+  ]
+}

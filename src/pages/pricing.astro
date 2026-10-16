@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import PricingCards from '../components/PricingCards.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { launch } from '../config/site';
+import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat } from '../lib/plans';
+
+const everyPlan = [
+  'English and Spanish everywhere: crew app, office and customer pages',
+  'Crew app that works with no signal',
+  'Company website with a "Request a bid" form',
+  'Two-way texting with customers',
+  'Price book and estimate templates',
+  'E-signatures on estimates and bills',
+  'Proof of insurance shown to customers',
+  'Books export (CSV or Excel, with processor fees)',
+  'Costs and margins hidden from crew members',
+];
+
+const faqs = [
+  {
+    q: 'How do I buy a paid plan?',
+    a: 'Sign up free first. Paid plans are bought inside the app, in Settings › Plan & billing.',
+  },
+  {
+    q: 'What happens if a payment fails?',
+    a: `Your plan keeps working for ${paymentGracePeriodDays} days while you update your card.`,
+  },
+  {
+    q: 'What if I go over 25 customers on Free Starter?',
+    a: 'Bid requests from your website are still saved, so you never lose a lead.',
+  },
+  {
+    q: 'Can I add more people?',
+    a: `Solo Founder includes 2 seats and Crew Pro 5. Add more for ${dollars(extraSeat.monthlyPrice)}/month each.`,
+  },
+  {
+    q: 'How do card payments work?',
+    a: 'Your customers pay by card through Stripe. Stripe’s processing fees show on the Books export.',
+  },
+  {
+    q: 'Does it work with QuickBooks?',
+    a: launch.quickbooksTwoWay
+      ? 'Solo Founder posts payments and payout deposits to QuickBooks Online. Crew Pro adds two-way sync: customers, price book, invoices and payments kept the same in both apps.'
+      : 'Solo Founder posts payments and payout deposits to QuickBooks Online. Every plan can export your books as CSV or Excel.',
+  },
+];
+---
+
+<Base title="Pricing" description={`DrainBid plans for drainage and landscaping contractors. Start free; paid plans from ${dollars(lowestPaidMonthly)}/month.`}>
+  <Hero tone="light" eyebrow="Pricing" secondary={{ href: '#plans', label: 'Compare plans' }}>
+    <Fragment slot="headline">Start free. Upgrade when you grow.</Fragment>
+    <Fragment slot="subhead">Free Starter is $0 for up to 25 customers. Paid plans start at {dollars(lowestPaidMonthly)}/month, and yearly billing gets you 2 months free.</Fragment>
+  </Hero>
+
+  <section class="band band--white" id="plans" aria-label="Plans">
+    <div class="container">
+      <PricingCards />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="every-plan-title">
+    <div class="container grid grid--2">
+      <div>
+        <h2 id="every-plan-title">On every plan</h2>
+        <ul class="checklist">{everyPlan.map((item) => <li>{item}</li>)}</ul>
+        <p><a href="/features/all">See all the features</a></p>
+      </div>
+      <div>
+        <h2>Questions</h2>
+        <dl class="faq">
+          {faqs.map((f) => (
+            <>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .faq dt {
+    font-weight: 600;
+    margin-top: var(--db-space-xl);
+  }
+  .faq dd {
+    margin: var(--db-space-xs) 0 0;
+  }
+</style>

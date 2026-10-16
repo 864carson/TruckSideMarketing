@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+// Guides and help articles go here as they're written (SEO starting points:
+// kit/brief/site-plan-and-app-links.md).
+const resources = [
+  { href: '/switch', title: 'Switch from Jobber or Yardbook', text: 'Import your customers and pick up where you left off.' },
+  { href: '/features/all', title: 'Every DrainBid feature', text: 'The full list, by app, with the plan each one starts on.' },
+  { href: '/pricing', title: 'Plans and pricing', text: 'What each plan includes and what it costs.' },
+];
+---
+
+<Base title="Resources" description="Guides for drainage and landscaping contractors using DrainBid.">
+  <Hero tone="light" eyebrow="Resources" secondary={{ href: '/features', label: 'See the features' }}>
+    <Fragment slot="headline">Guides for getting started</Fragment>
+    <Fragment slot="subhead">How to set up DrainBid, move your customers over, and pick the right plan.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <ul class="resource-list grid grid--3">
+        {resources.map((r) => (
+          <li class="card">
+            <h2><a href={r.href}>{r.title}</a></h2>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .resource-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .resource-list h2 {
+    font-size: 28px;
+  }
+</style>

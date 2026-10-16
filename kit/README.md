@@ -1,0 +1,42 @@
+# DrainBid marketing kit
+
+Everything from the DrainBid app repo (864carson/RightHandyman, branch with PR #211 (customer schedule updates), 2026-10-16) that a marketing website needs: brand, design tokens, fonts, product facts, pricing, the full feature list, real screenshots and the rules for what we can claim.
+
+Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketing site and materials" section is the site spec).
+
+| Folder | What's in it |
+|---|---|
+| `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 131 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
+| `style-guide/` | The product style guide: voice, color, type, layout, components, marketing site patterns, print, with 14 reference images |
+| `brand/` | Logo (light, dark, black, white; SVG + PNG), the D mark, favicons and web manifest, iOS and Android app icons. See `brand/README.md` |
+| `design-tokens/` | `tokens.css` (the `--db-*` CSS variables the apps use), `base.css` (the web apps' base styles), and the token source (`src/`) |
+| `fonts/` | Barlow Condensed 400/600/700 (headlines) and Inter 400/600 (body), latin woff2, SIL Open Font License |
+| `screenshots/` | 58 real product screens on sample data (phone and desktop; the newest are the customer schedule updates screens). **INDEX.md** says what each shows, which to use where, and which not to publish |
+| `data/` | `plans.json`, `plan-features.json`, `features.json` (generated from the app's code) and the original feature inventory spreadsheet (from Oct 12, before #200, #209 and #211: use `features.json` for current plans) |
+| `CLAUDE.md` | Guidance for Claude (and people) working on the site. Put this kit in the new repo as `kit/` and move `CLAUDE.md` to the repo root; it refers to `kit/...` paths |
+
+## What changed in this version
+
+- **Customer schedule updates (PR #211).** From the deposit to the first day, the homeowner gets a booking confirmation (every plan), "still on the schedule" texts, a site-prep checklist a week before, a 48-hour confirmation with the time and weather, and the crew's "On my way" text with an ETA (Solo Founder). Added to the product brief (pillar 3), pricing, the feature list (4 new features, 131 in all), the site plan, and claims-and-compliance (how to describe it: not "live tracking", weather is US only). Three new admin screenshots.
+
+### Earlier
+
+- QuickBooks two-way sync is built (Crew Pro). It's off the "don't claim" list, and the kit says how to describe it accurately. Plans, features and the data files are regenerated (no feature is "not built" any more). There's a new screenshot of its settings card.
+
+## Colors
+
+UT Orange #FF8200 (actions) · Dark Slate #1C242B · Night Slate #121826 · Off-White #F4F6F8 · Emerald Mint #D1FAD1 · Deep Purple #4C1D95. Use the tokens in `design-tokens/tokens.css` rather than hex values.
+
+## Decisions still open
+
+1. Production domains for the marketing site and the app (sign-up and log-in links depend on it).
+2. When the iOS and Android apps will be in the stores (no badges until then).
+3. Privacy policy, terms and SMS terms text (none exist yet).
+4. Customer quotes and photos for the proof band (none yet; don't invent them).
+5. Screenshots in DrainBid's own colors: the sample company in these uses its own brown brand color.
+6. When to headline QuickBooks two-way sync (Crew Pro). It's merged (PR #209); wait until it's deployed and run once against a real QuickBooks sandbox company. `brief/claims-and-compliance.md` says how to describe it.
+7. When to headline customer schedule updates. Built (PR #211); wait until it's merged and deployed. Good candidate for a home page block: "No more 'when are you coming?' calls."
+
+## Keeping it current
+
+Pricing and features change in the app repo. To refresh: `src/config/subscriptionTiers.js` (prices), `src/lib/billing/featureGating.js` (which plan has what), `src/config/featureInventory.js` (the feature list), `assets/brand/`, `docs/style-guide/`, `packages/theme/`, and `node clickthrough/run.js` for new screenshots (`clickthrough/output/screens/`). DrainBid staff can also move features between plans on the admin site (Platform › Plan features), so check there before changing the pricing page.

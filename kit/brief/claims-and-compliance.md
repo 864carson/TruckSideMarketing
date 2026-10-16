@@ -1,0 +1,41 @@
+# Claims, guardrails and compliance
+
+Check this before publishing any page.
+
+## Don't claim
+
+- **QuickBooks two-way sync -- only as it really works.** Built and merged in PR #209 (Crew Pro). Hold it back as a headline until it's deployed and has been run once against a real QuickBooks sandbox company. When you do describe it, stay inside these facts:
+  - What syncs both ways: customers (name, email, phone, company, billing address) and price book items (name, price, active).
+  - DrainBid bills become QuickBooks invoices, and payments are applied to them. A payment recorded in QuickBooks that pays off the bill marks it paid in DrainBid.
+  - Stripe payouts land as one bank deposit, with the fee on its own line.
+  - Not "real-time" or "instant": it syncs every few minutes, and within seconds when Intuit's webhook is set up.
+  - Not "everything": invoice edits or voids made in QuickBooks don't come back, deleting on one side doesn't delete on the other, and inventory items stay in QuickBooks.
+  - On Solo Founder, QuickBooks sync is one way (payments and payout deposits go to QuickBooks).
+- **Customer schedule updates -- only as they really work.** Built in PR #211 (booking confirmation on every plan; the rest Solo Founder). Hold it back as a headline until that PR is merged and deployed. When you describe it, stay inside these facts:
+  - The texts: booking confirmation (text and email) at the deposit; "still on the schedule" every 7-10 days (the company picks) while the start is more than 10 days out; a site-prep checklist 3-7 days before (text and email); a confirmation 1-2 days before with the time and forecast; "On my way" with an ETA when the crew taps it.
+  - Sent between 9 AM and 6 PM in the company's time zone, never to a customer who texted STOP. Weekly and bi-weekly maintenance stops don't get them.
+  - Weather comes from the US National Weather Service, so the forecast line is US only and left out when there's no forecast (more than 7 days out, no site location). Don't promise "weather alerts" or "rain predictions"; the rain day texts are a separate feature (one tap by the office).
+  - The ETA is an estimate from the phone's location and driving time, not live tracking. Don't say "track your crew" or "live map".
+  - Not "AI" and not "fully automatic scheduling": the office still sets the date (or a target week); the texts follow it.
+- **"Plans from $49/month".** The style guide uses this as a formatting example; the real price is $39/month (Solo Founder). Use `pricing-and-plans.md`.
+- **App store badges / download links** until the iOS and Android apps are published. The app is "DrainBid", bundle id `com.drainbid.app` on both.
+- **Unmeasured numbers** ("save 10 hours a week", "recover 30% of quotes"). Only numbers we can show (see product-brief.md, "Proof points").
+- **Payment processors other than Stripe.** Payments run through Stripe today.
+- **Single-use estimate links.** Links expire with the estimate and can be turned off, but customers reopen them to sign and pay.
+- Plan assignments can change: DrainBid staff can move a feature between plans on the admin site (Platform › Plan features). Re-check the plan of any feature you name on the pricing page before launch.
+
+## Texting (TCPA / 10DLC)
+
+- DrainBid's product texts are transactional (estimates, reminders, bills, schedule changes) and end with "Reply STOP to opt out."; STOP is honored immediately.
+- The site needs an **SMS terms** page (the style guide footer lists it), and carriers' 10DLC registration expects the privacy policy to say mobile numbers aren't shared or sold for marketing.
+- DrainBid's own marketing texts to prospects need separate written consent and must say they're marketing (style guide, "SMS").
+
+## Pages legal will want
+
+Privacy policy, terms of service, SMS terms, and (if using analytics cookies) a cookie notice. None exist in the app repo yet.
+
+## Screenshots and photos
+
+- Real product screens with sample data only; never a real customer's data.
+- No photos of a customer's property without written permission; blur house numbers, faces and plates.
+- See `../screenshots/INDEX.md` for the two screens that show test stand-ins and must not be used.

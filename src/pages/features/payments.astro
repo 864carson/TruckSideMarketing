@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
+---
+
+<Base title="Contractor text-to-pay and deposits" description="Collect deposits when the customer signs, text the final bill with completion photos, and keep cards on file for recurring stops.">
+  <Hero tone="light" eyebrow="Payments" screen="D4-03" secondary={{ href: '/pricing', label: 'See pricing' }}>
+    <Fragment slot="headline">Get paid the day you finish</Fragment>
+    <Fragment slot="subhead">Deposits at signing, bills by text, and cards on file for the stops you do every week.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Deposit in the same tap as the signature" screen="D4-02" plan="Free Starter">
+      <p>Your customer signs the estimate on their phone, typed or drawn, and pays the deposit by card on the same page. It's 50% by default, and you can change it.</p>
+    </FeatureBlock>
+    <FeatureBlock title="The bill shows the finished work" screen="D7-04" flip plan="Free Starter">
+      <p>Complete the job with photos and the customer gets a bill by text. They see the work, sign off and pay.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Extra work, approved before you dig" screen="D6-05" plan="Solo Founder">
+      <p>Hit roots or rock? Text a photo change order with the price. The customer approves it with one tap, so there's no argument at the end.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Cards on file and pre-pay seasons" flip plan="Solo Founder">
+      <p>Text a customer a link to save their card, then charge it for each visit. Or sell a season of visits up front, at a discount you set.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Your books, without retyping" plan="Solo Founder">
+      <p>Payments and payout deposits post to QuickBooks Online automatically. On every plan, export your books as CSV or Excel, with processor fees on their own lines.</p>
+    </FeatureBlock>
+    {launch.quickbooksTwoWay && (
+      <FeatureBlock title="QuickBooks and DrainBid stay in step" screen="admin-quickbooks-two-way" flip plan="Crew Pro">
+        <p>Customers and price book items sync both ways. DrainBid bills become QuickBooks invoices with their payments applied, and a check recorded in QuickBooks marks the DrainBid bill paid.</p>
+        <p class="muted">Syncs every few minutes. Invoice edits and voids made in QuickBooks don't come back, and deleting on one side doesn't delete on the other.</p>
+      </FeatureBlock>
+    )}
+  </div>
+
+  <FinalCta />
+</Base>

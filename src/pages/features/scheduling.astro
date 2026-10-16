@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
+---
+
+<Base title="Scheduling and crews" description="A schedule board, daily routes and one-tap rain days, with 811 site logs and crew permissions for drainage and landscaping contractors.">
+  <Hero tone="light" eyebrow="Scheduling and crews" screen="D8-02" secondary={{ href: '/pricing', label: 'See pricing' }}>
+    <Fragment slot="headline">Rain day? Move it in 3 taps.</Fragment>
+    <Fragment slot="subhead">Move a whole day's route to a new date and text every customer on it, from your phone.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Every crew's day on one board" screen="D1-01" plan="Free Starter">
+      <p>Book jobs onto crews and day routes, and drag stops into order. Crew Pro reorders a day into the fastest route with real driving times, in one tap.</p>
+    </FeatureBlock>
+    {launch.customerScheduleUpdates && (
+      <FeatureBlock title="No more 'when are you coming?' calls" screen="admin-customer-updates-log" flip plan="Solo Founder">
+        <p>When the deposit lands, the customer gets a booking confirmation by text and email. Then DrainBid sends "still on the schedule" texts, a site-prep checklist the week before, a confirmation 1 to 2 days out with the start time and forecast, and your crew's "On my way" text with an ETA.</p>
+        <p class="muted">You set the date or a target week; the texts follow it. Sent 9 AM to 6 PM your time, never after STOP. Forecasts are US only. The booking confirmation is on every plan.</p>
+      </FeatureBlock>
+    )}
+    <FeatureBlock title="811 marks on record before anyone digs" screen="D2-04" flip={!launch.customerScheduleUpdates} plan="Solo Founder">
+      <p>The crew logs the 811 ticket and photographs the site and the marks from each angle. The photos are stamped and the homeowner gets a baseline report. On Crew Pro, the crew can't start the job until the log is done.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Crews see the work, not your margins" flip={launch.customerScheduleUpdates} plan="Every plan">
+      <p>Costs and margins are hidden from crew members on every plan. Crew Pro lets you change what each role can see and do.</p>
+    </FeatureBlock>
+    <FeatureBlock title="From approved to mobilized" plan="Crew Pro" flip={!launch.customerScheduleUpdates}>
+      <p>The production kickoff checklist covers the contract, payment schedule, permits, equipment, materials and site plan. Schedule history shows who scheduled, moved or locked every stop, and when.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

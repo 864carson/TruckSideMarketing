@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Base title="Drainage estimating software" description="Bid French drains and yard drainage from your phone: trench takeoffs, material quantities from your prices, and estimates texted to the customer in one tap.">
+  <Hero tone="light" eyebrow="Estimates" screen="D3-03" secondary={{ href: '/pricing', label: 'See pricing' }}>
+    <Fragment slot="headline">Estimates in minutes, not evenings</Fragment>
+    <Fragment slot="subhead">Go from trench measurements to a texted estimate link before you leave the driveway.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="The takeoff does the math" screen="D3-04" plan="Free Starter">
+      <p>Enter the trench length, depth and width. DrainBid works out the pipe, gravel tonnage and filter fabric, rounded up to what you'd order and priced from your own material prices.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Measure the fall with your phone" flip plan="Every plan">
+      <p>The sight-level slope tool uses the phone's camera and motion sensors to measure fall. The photo is stamped with the reading, so the homeowner sees the fall for themselves.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Text the estimate in one tap" screen="D3-05">
+      <p>Send quote texts the customer a link to their estimate, in English or Spanish. They read it, sign it and pay the deposit on their phone.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Price it right in the office too" screen="D5-04" flip>
+      <p>Build estimates on the admin site from your price book and templates, with cost, markup and margin on every line. "Customer sees" shows exactly what they'll get, and every revision is kept.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Follow-ups that stop on their own" plan="Solo Founder">
+      <p>DrainBid texts a reminder 48 hours and 5 days after an estimate goes out. The texts stop the moment the customer approves, declines, pays or replies STOP.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Small jobs still pay for the trip" flip plan="Solo Founder">
+      <p>Set a minimum charge, $350 by default, and small repairs are brought up to it automatically.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

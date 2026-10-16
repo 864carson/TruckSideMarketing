@@ -1,0 +1,303 @@
+/*
+ * Base styles and the shared component classes for both web sites.
+ * Every color comes from the --db-* tokens in @drainbid/theme, so light and
+ * dark mode, and any palette change, flow through without touching this file.
+ */
+@import '@drainbid/theme/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--db-font-family);
+  font-size: var(--db-font-size-md);
+  line-height: var(--db-line-height);
+  color: var(--db-text);
+  background: var(--db-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--db-space-sm);
+}
+h1 { font-size: var(--db-font-size-xxl); }
+h2 { font-size: var(--db-font-size-xl); }
+h3 { font-size: var(--db-font-size-lg); }
+p { margin: 0 0 var(--db-space-md); }
+
+a {
+  color: var(--db-link);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 3px solid var(--db-focus);
+  outline-offset: 2px;
+}
+
+.db-muted {
+  color: var(--db-text-muted);
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+.db-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--db-space-sm);
+  min-height: var(--db-touch-target);
+  padding: 0 var(--db-space-xl);
+  border: 2px solid transparent;
+  border-radius: var(--db-radius-md);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.db-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.db-button--block {
+  width: 100%;
+}
+.db-button--small {
+  min-height: 40px;
+  padding: 0 var(--db-space-lg);
+  font-size: var(--db-font-size-sm);
+}
+
+/* Orange primary: 'Send Bid', 'Approve', 'Request a Bid'. Dark slate text -- white on orange is unreadable. */
+.db-button--primary {
+  background: var(--db-action);
+  color: var(--db-on-action);
+}
+.db-button--primary:hover:not(:disabled) { background: var(--db-action-hover); }
+.db-button--primary:active:not(:disabled) { background: var(--db-action-pressed); }
+
+.db-button--secondary {
+  background: var(--db-surface);
+  color: var(--db-text);
+  border-color: var(--db-border);
+}
+.db-button--secondary:hover:not(:disabled) { background: var(--db-surface-raised); }
+
+.db-button--danger {
+  background: var(--db-danger);
+  color: var(--db-on-danger);
+}
+
+.db-button--ghost {
+  background: transparent;
+  color: var(--db-link);
+}
+.db-button--ghost:hover:not(:disabled) { background: var(--db-surface-raised); }
+
+/* ---- Badges ------------------------------------------------------------- */
+
+.db-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--db-space-xxs) var(--db-space-sm);
+  border-radius: var(--db-radius-pill);
+  font-size: var(--db-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.db-badge--action { background: var(--db-tone-action-bg); color: var(--db-tone-action-fg); }
+.db-badge--success { background: var(--db-tone-success-bg); color: var(--db-tone-success-fg); }
+.db-badge--pending { background: var(--db-tone-pending-bg); color: var(--db-tone-pending-fg); }
+.db-badge--neutral { background: var(--db-tone-neutral-bg); color: var(--db-tone-neutral-fg); }
+.db-badge--danger { background: var(--db-tone-danger-bg); color: var(--db-tone-danger-fg); }
+
+/* ---- Cards, alerts, forms ---------------------------------------------- */
+
+.db-card {
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-radius: var(--db-radius-lg);
+  padding: var(--db-space-xl);
+}
+
+/* Urgent field alert: rain delay, missed 811 markout, change order waiting. */
+.db-alert {
+  display: flex;
+  gap: var(--db-space-md);
+  align-items: flex-start;
+  padding: var(--db-space-lg);
+  border-radius: var(--db-radius-md);
+  border-left: 6px solid var(--db-alert-border);
+  background: var(--db-alert-bg);
+  color: var(--db-alert-text);
+}
+.db-alert__title {
+  font-weight: 700;
+  margin: 0 0 var(--db-space-xxs);
+}
+.db-alert p:last-child {
+  margin-bottom: 0;
+}
+
+.db-field {
+  display: grid;
+  gap: var(--db-space-xs);
+  margin-bottom: var(--db-space-lg);
+}
+.db-field label {
+  font-weight: 600;
+  font-size: var(--db-font-size-sm);
+}
+.db-input {
+  min-height: var(--db-touch-target);
+  padding: 0 var(--db-space-md);
+  font: inherit;
+  color: var(--db-text);
+  background: var(--db-surface);
+  border: 2px solid var(--db-border);
+  border-radius: var(--db-radius-md);
+}
+textarea.db-input {
+  padding: var(--db-space-md);
+  min-height: 120px;
+  resize: vertical;
+}
+.db-input:focus-visible {
+  outline: none;
+  border-color: var(--db-focus);
+}
+
+/* ---- Tables (admin lists) ---------------------------------------------- */
+
+.db-table-wrap {
+  overflow-x: auto;
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-radius: var(--db-radius-lg);
+}
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--db-font-size-sm);
+}
+.db-table th,
+.db-table td {
+  text-align: left;
+  padding: var(--db-space-md) var(--db-space-lg);
+  border-bottom: 1px solid var(--db-border);
+}
+.db-table th {
+  color: var(--db-text-muted);
+  font-weight: 600;
+  font-size: var(--db-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.db-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.db-table tbody tr:hover {
+  background: var(--db-surface-raised);
+}
+
+/* ---- Logo: swap the light/dark artwork with the color scheme ------------ */
+
+.db-logo {
+  display: block;
+}
+.db-logo--on-dark .db-logo__light,
+.db-logo--auto .db-logo__dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .db-logo--auto .db-logo__light { display: none; }
+  :root:not([data-theme='light']) .db-logo--auto .db-logo__dark { display: block; }
+}
+:root[data-theme='dark'] .db-logo--auto .db-logo__light { display: none; }
+:root[data-theme='dark'] .db-logo--auto .db-logo__dark { display: block; }
+.db-logo--on-dark .db-logo__dark {
+  display: block;
+}
+
+/* ---- Language switcher (#130): flag + name, the current one filled ------ */
+
+.db-lang {
+  display: inline-flex;
+  gap: var(--db-space-xxs);
+  padding: var(--db-space-xxs);
+  border: 1px solid var(--db-border);
+  border-radius: var(--db-radius-pill);
+}
+.db-lang__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--db-space-xs);
+  min-height: 36px;
+  padding: 0 var(--db-space-md);
+  font: inherit;
+  font-size: var(--db-font-size-sm);
+  font-weight: 600;
+  color: var(--db-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--db-radius-pill);
+  cursor: pointer;
+}
+.db-lang__option:hover {
+  color: var(--db-text);
+}
+.db-lang__option[aria-pressed='true'] {
+  color: var(--db-text);
+  background: var(--db-surface-raised);
+}
+.db-lang--on-dark {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.db-lang--on-dark .db-lang__option {
+  color: var(--db-on-chrome-muted);
+}
+.db-lang--on-dark .db-lang__option:hover,
+.db-lang--on-dark .db-lang__option[aria-pressed='true'] {
+  color: var(--db-on-chrome);
+}
+.db-lang--on-dark .db-lang__option[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+}
+.db-flag {
+  display: block;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- A company's own logo (#128): a plate when it would vanish --------- */
+
+.db-brand-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.db-brand-logo img {
+  display: block;
+  width: auto;
+  object-fit: contain;
+}
+.db-brand-logo--light,
+.db-brand-logo--dark {
+  padding: var(--db-space-xs) var(--db-space-sm);
+  border-radius: var(--db-radius-md);
+}
+.db-brand-logo--light {
+  background: #ffffff;
+}
+.db-brand-logo--dark {
+  background: #1c242b;
+}

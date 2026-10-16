@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { features } from '../../lib/plans';
+
+// Grouped by app, then area, in the order they appear in kit/data/features.json.
+const apps = [...new Set(features.map((f) => f.app))];
+const groups = apps.map((app) => {
+  const inApp = features.filter((f) => f.app === app);
+  const areas = [...new Set(inApp.map((f) => f.area))];
+  return { app, areas: areas.map((area) => ({ area, items: inApp.filter((f) => f.area === area) })) };
+});
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const planLabel = (plan: string) => (plan === 'All plans' ? 'Every plan' : plan);
+---
+
+<Base title="Every feature" description={`All ${features.length} DrainBid features, by app and area, with the plan each one starts on.`}>
+  <Hero tone="light" eyebrow="Features" secondary={{ href: '/pricing', label: 'Compare plans' }}>
+    <Fragment slot="headline">Every feature, every plan</Fragment>
+    <Fragment slot="subhead">All {features.length} features in DrainBid, with the plan each one starts on.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <nav aria-label="Apps" class="jump">
+        {groups.map((g) => <a href={`#${slug(g.app)}`}>{g.app}</a>)}
+      </nav>
+      {groups.map((g) => (
+        <section class="app" id={slug(g.app)}>
+          <h2>{g.app}</h2>
+          {g.areas.map((a) => (
+            <>
+              <h3>{a.area}</h3>
+              <ul class="features">
+                {a.items.map((f) => (
+                  <li>
+                    <div>
+                      <strong>{f.name}</strong>
+                      <span class="muted">{f.description}</span>
+                    </div>
+                    <span class:list={['badge', f.plan === 'All plans' ? 'badge--neutral' : 'badge--pending']}>{planLabel(f.plan)}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--db-space-sm) var(--db-space-xl);
+    margin-bottom: var(--db-space-xxl);
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .app + .app {
+    margin-top: var(--db-space-xxxl);
+  }
+  .app h3 {
+    margin: var(--db-space-xl) 0 var(--db-space-sm);
+    font-size: 24px;
+  }
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--db-border);
+  }
+  .features li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--db-space-lg);
+    padding: var(--db-space-md) 0;
+    border-bottom: 1px solid var(--db-border);
+  }
+  .features li > div {
+    display: grid;
+    gap: var(--db-space-xxs);
+    max-width: var(--reading-max);
+  }
+  .features .muted {
+    font-size: var(--db-font-size-sm);
+  }
+</style>

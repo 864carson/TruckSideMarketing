@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { featurePages } from '../../config/site';
+import { features } from '../../lib/plans';
+
+const blurbs: Record<string, string> = {
+  '/features/estimates': 'Trench takeoffs, your material prices, and the estimate texted in one tap.',
+  '/features/payments': 'Deposits at signing, bills by text, cards on file and pre-pay seasons.',
+  '/features/scheduling': 'Schedule board, day routes, rain days, 811 site logs and crew permissions.',
+  '/features/crew-app': 'Big buttons, English or Spanish, and it keeps working with no signal.',
+  '/features/reports': '$/h on every job, job costing, and which customers to reprice.',
+};
+---
+
+<Base title="Features" description="Everything DrainBid does for drainage and landscaping contractors: estimates, payments, scheduling, the crew app and profitability reports.">
+  <Hero tone="light" eyebrow="Features" secondary={{ href: '/features/all', label: `See all ${features.length} features` }}>
+    <Fragment slot="headline">Bid, get paid, run the crew</Fragment>
+    <Fragment slot="subhead">One app for the office, one for the crew, and simple pages your customers open from a text.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <ul class="feature-index grid grid--3">
+        {featurePages.map((p) => (
+          <li class="card">
+            <h2><a href={p.href}>{p.label}</a></h2>
+            <p>{blurbs[p.href]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .feature-index {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .feature-index h2 {
+    font-size: 32px;
+  }
+  .feature-index h2 a {
+    color: var(--db-text);
+    text-decoration: none;
+  }
+  .feature-index h2 a:hover {
+    color: var(--db-link);
+    text-decoration: underline;
+  }
+</style>

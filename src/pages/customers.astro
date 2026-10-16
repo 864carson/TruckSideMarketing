@@ -1,0 +1,19 @@
+---
+/**
+ * Customer stories. Out of the nav (launch.customerStories) until there are real quotes
+ * with name, company, town and written permission. Never invent them.
+ */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProofBand from '../components/ProofBand.astro';
+import FinalCta from '../components/FinalCta.astro';
+---
+
+<Base title="Customers" description="How drainage and landscaping contractors use DrainBid." noindex>
+  <Hero tone="light" eyebrow="Customers" secondary={{ href: '/features', label: 'See the features' }}>
+    <Fragment slot="headline">Built with drainage contractors</Fragment>
+    <Fragment slot="subhead">Customer stories are on the way. Until then, here's what DrainBid does in the field today.</Fragment>
+  </Hero>
+  <ProofBand />
+  <FinalCta />
+</Base>
