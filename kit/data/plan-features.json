@@ -1,0 +1,232 @@
+{
+  "generatedFrom": "864carson/RightHandyman (branch with PR #211, customer schedule updates), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
+  "generatedAt": "2026-10-16",
+  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
+  "planFeatures": [
+    {
+      "key": "basic_estimator",
+      "name": "Drainage estimator",
+      "description": "Estimates with trench, pipe, gravel, fabric and slope/fall lines.",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": false
+    },
+    {
+      "key": "material_takeoffs",
+      "name": "Material takeoffs",
+      "description": "Pipe, gravel tonnage and filter fabric worked out from the run.",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": false
+    },
+    {
+      "key": "text_invoicing",
+      "name": "Digital estimates & text invoicing",
+      "description": "Send quotes and final bills by text, with a page to approve and pay.",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": false
+    },
+    {
+      "key": "50_percent_deposits",
+      "name": "Text-to-pay deposits",
+      "description": "Collect a deposit (50% by default) by card when the customer approves.",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": false
+    },
+    {
+      "key": "single_route",
+      "name": "Schedule board & daily routes",
+      "description": "Weekly schedule board, crews and day routes with manual reordering.",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": false
+    },
+    {
+      "key": "crm_import",
+      "name": "1-tap CRM import",
+      "description": "Bring customers over from Yardbook, Jobber, QuickBooks, GorillaDesk or a spreadsheet (within the customer cap).",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "multi_seat_access",
+      "name": "Crew seats",
+      "description": "More than one person on the account: 2 seats on Solo Founder, 5 on Crew Pro, more at $10/mo.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": false
+    },
+    {
+      "key": "minimum_charge_floor",
+      "name": "$350 minimum charge floor",
+      "description": "Small non-recurring repairs are brought up to the mobilization minimum.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "photo_change_orders",
+      "name": "Photo change orders (Scope Creep Shield)",
+      "description": "Text the customer a photo change order for roots or rock and get one-tap approval.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "pre_work_site_log",
+      "name": "Pre-work photo & 811 log",
+      "description": "Baseline property photos and 811 markout log, with the homeowner report.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "profitability_timer",
+      "name": "Job profitability",
+      "description": "Stop timer, $/hr badges, target hourly rate and the jobs-under-target card.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "rain_batch_shift",
+      "name": "1-tap batch rain reschedule",
+      "description": "Move a whole day's route to a rain date and text every customer.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "quickbooks_sync",
+      "name": "QuickBooks Online sync",
+      "description": "Payments posted to QuickBooks as journal entries, with payout deposit batching.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "customer_schedule_updates",
+      "name": "Automatic schedule updates",
+      "description": "Texts from booking to the start: still on the schedule every week or so, the site-prep checklist a week before, the 48-hour confirmation with the forecast, and the crew's \"on my way\" with an ETA.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "estimate_follow_ups",
+      "name": "Automatic estimate follow-up texts",
+      "description": "Reminder texts 48 hours and 5 days after an estimate goes out, until the customer answers.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "job_costing",
+      "name": "Job costing & quoted vs actual labor",
+      "description": "A job's estimated costs against what was spent, and quoted against actual labor hours.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "card_on_file",
+      "name": "Card on file",
+      "description": "Text a customer a link to save a card, and charge it for recurring visits.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "prepay_plans",
+      "name": "Pre-pay season plans",
+      "description": "Sell a season of visits up front, at a discount.",
+      "plan": "Solo Founder",
+      "planKey": "solo_founder",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "crew_enforcement_gate",
+      "name": "Pre-work log crew enforcement",
+      "description": "The crew can't start a job until the 811 markout and pre-dig photos are logged.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "role_based_permissions",
+      "name": "Custom crew role permissions",
+      "description": "Change what each role can do and see. Costs are hidden from crew on every plan; customizing roles is Crew Pro.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "route_optimization",
+      "name": "1-tap route optimization",
+      "description": "Reorder a crew's day into the fastest route with live driving times.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "production_kickoff",
+      "name": "Production kickoff checklist",
+      "description": "The office-to-field hub once an estimate is approved: contract, payment schedule, permits, equipment, materials and site plan.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "schedule_history",
+      "name": "Schedule audit history",
+      "description": "Who scheduled, moved, reordered or locked every stop, and when.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "rate_audit",
+      "name": "Rate audit & unprofitable customer reports",
+      "description": "Which recurring accounts earn under your hourly target, and what to reprice or drop.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "quickbooks_net_sync",
+      "name": "QuickBooks two-way sync",
+      "description": "Customers, price book, invoices and payments kept in step both ways with QuickBooks Online, booked as invoices and payments.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    }
+  ]
+}

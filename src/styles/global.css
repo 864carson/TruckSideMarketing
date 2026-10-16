@@ -1,0 +1,352 @@
+/*
+ * Marketing site styles. Every color, space and radius comes from the --db-* tokens
+ * in kit/design-tokens/tokens.css; don't type hex values here.
+ * The site is light theme (style guide: marketing uses light), with Dark Slate bands
+ * for the hero, header and final call to action.
+ */
+@import '../../kit/design-tokens/tokens.css';
+@import './fonts.css';
+
+:root {
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', var(--db-font-family);
+  --content-max: 1200px;
+  --reading-max: 680px;
+  --gutter: var(--db-space-xl);
+  --edge: var(--db-space-lg);
+  --section-y: var(--db-space-xxxl);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --edge: var(--db-space-xxl);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --edge: var(--db-space-xxxl);
+    --section-y: calc(var(--db-space-xxxl) * 2);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--db-font-size-md);
+  line-height: var(--db-line-height);
+  color: var(--db-text);
+  background: var(--db-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 var(--db-space-lg);
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(48px, 9vw, 72px);
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(36px, 5.5vw, 52px);
+}
+h3 {
+  font-size: 28px;
+  font-weight: 600;
+}
+p,
+ul,
+ol {
+  margin: 0 0 var(--db-space-lg);
+}
+p {
+  max-width: var(--reading-max);
+}
+
+a {
+  color: var(--db-link);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 3px solid var(--db-focus);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--db-space-lg);
+  top: -100px;
+  z-index: 10;
+  padding: var(--db-space-sm) var(--db-space-lg);
+  background: var(--db-surface);
+  border-radius: var(--db-radius-md);
+}
+.skip-link:focus {
+  top: var(--db-space-lg);
+}
+
+/* ---- Layout ------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--edge));
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+
+.band {
+  padding: var(--section-y) 0;
+}
+.band--white {
+  background: var(--db-surface);
+  border-block: 1px solid var(--db-border);
+}
+/* Dark Slate band: hero and final call to action only. */
+.band--dark {
+  background: var(--db-chrome);
+  color: var(--db-on-chrome);
+  --db-link: var(--db-action);
+  --db-focus: var(--db-action);
+  --db-text-muted: var(--db-on-chrome-muted);
+}
+
+.section-intro {
+  max-width: var(--reading-max);
+  margin-bottom: var(--db-space-xxl);
+}
+.section-intro p {
+  font-size: var(--db-font-size-lg);
+  color: var(--db-text-muted);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: var(--db-space-sm);
+  font-size: var(--db-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--db-text-muted);
+}
+
+.lead {
+  font-size: var(--db-font-size-lg);
+}
+
+.muted {
+  color: var(--db-text-muted);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gutter);
+}
+@media (min-width: 600px) {
+  .grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Components (match kit/design-tokens/base.css) ---------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--db-space-sm);
+  min-height: var(--db-touch-target);
+  padding: 0 var(--db-space-xl);
+  border: 2px solid transparent;
+  border-radius: var(--db-radius-md);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+/* One per section: "Start free". Dark Slate label; white on orange is unreadable. */
+.button--primary {
+  background: var(--db-action);
+  color: var(--db-on-action);
+}
+.button--primary:hover {
+  background: var(--db-action-hover);
+}
+.button--primary:active {
+  background: var(--db-action-pressed);
+}
+.button--secondary {
+  background: var(--db-surface);
+  color: var(--db-text);
+  border-color: var(--db-border);
+}
+.button--secondary:hover {
+  background: var(--db-surface-raised);
+}
+.button--large {
+  min-height: 60px;
+  padding: 0 var(--db-space-xxl);
+  font-size: var(--db-font-size-lg);
+  border-radius: var(--db-radius-lg);
+}
+.button--block {
+  width: 100%;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--db-link);
+  text-decoration: none;
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--db-space-md) var(--db-space-xl);
+}
+
+.card {
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-radius: var(--db-radius-lg);
+  padding: var(--db-space-xl);
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+.card h3 {
+  font-size: 26px;
+  margin-bottom: var(--db-space-sm);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--db-space-xxs) var(--db-space-sm);
+  border-radius: var(--db-radius-pill);
+  font-size: var(--db-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge--pending {
+  background: var(--db-tone-pending-bg);
+  color: var(--db-tone-pending-fg);
+}
+.badge--success {
+  background: var(--db-tone-success-bg);
+  color: var(--db-tone-success-fg);
+}
+.badge--neutral {
+  background: var(--db-tone-neutral-bg);
+  color: var(--db-tone-neutral-fg);
+}
+
+.alert {
+  padding: var(--db-space-lg);
+  border-radius: var(--db-radius-md);
+  border-left: 6px solid var(--db-alert-border);
+  background: var(--db-alert-bg);
+  color: var(--db-alert-text);
+}
+.alert > :last-child {
+  margin-bottom: 0;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: var(--db-space-sm);
+}
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.45em;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.prose {
+  max-width: var(--reading-max);
+}
+.prose h2 {
+  font-size: 36px;
+  margin-top: var(--db-space-xxxl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

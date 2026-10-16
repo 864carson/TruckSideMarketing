@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Base title="Crew app for drainage contractors" description="The DrainBid crew app for iPhone and Android: today's route, clock in, job timer and photos. Works with no signal, in English and Spanish.">
+  <Hero tone="light" eyebrow="Crew app" screen="D1-01" secondary={{ href: '/features/scheduling', label: 'See scheduling' }}>
+    <Fragment slot="headline">Works in the backyard with no signal</Fragment>
+    <Fragment slot="subhead">Big buttons, few words, and nothing lost when the phone drops out of range.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Saved on the phone, sent when you're back" screen="D1-03">
+      <p>Clock in, run the job timer, take photos and finish jobs with no signal. The app saves everything on the phone and sends it when you're back in range.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Clock in where the work is" screen="D1-02" flip>
+      <p>The crew clocks in and out from the app, and the time lands on the office timesheet.</p>
+    </FeatureBlock>
+    <FeatureBlock title="English or Spanish, one tap" screen="D7-03">
+      <p>Every screen switches between English and Spanish, so each crew member works in the language they prefer.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

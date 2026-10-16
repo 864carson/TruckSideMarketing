@@ -1,0 +1,37 @@
+# Site plan and links into the app
+
+## Pages (from the style guide)
+
+Home · Features (Estimates, Payments, Scheduling and crews, Crew app, Reports) · Pricing · Customers · Resources · Log in · **Start free** (primary, orange). Footer: product links, company, support, privacy, terms, SMS terms.
+
+Suggested mapping of pages to content in this kit:
+
+| Page | Content | Screenshots (`../screenshots/product-flows/`) |
+|---|---|---|
+| Home | Promise, 4 pillars, proof band, pricing teaser, final CTA | D3-03 or D3-05 (hero, phone), D4-02, D1-01, D7-04 |
+| Features › Estimates | Pillar 1 | D3-03, D3-04, D3-05, D5-04, D5-06, D4-01 |
+| Features › Payments | Pillar 2, plus QuickBooks (one way on Solo Founder, two-way on Crew Pro) | D4-03, D7-04, D7-05, D6-05, admin-quickbooks-two-way.png |
+| Features › Scheduling and crews | Pillar 3, plus the automatic customer updates from deposit to first day (a strong "no more 'when are you coming?' calls" block) | D1-01, D8-02, D2-03, D2-04, D2-06, admin-customer-updates-log.png, admin-schedule-update-settings.png |
+| Features › Crew app | Offline, English/Spanish, big buttons | D1-01, D1-02, D1-03, D7-03 |
+| Features › Reports | Pillar 4 | (none yet: capture the Rate audit and Dashboard pages) |
+| Pricing | `pricing-and-plans.md`, `../data/plans.json` | — |
+| Switching from Jobber/Yardbook | Import flow | S1-14 |
+
+Spanish: the product is fully bilingual and many crews and homeowners prefer Spanish. Consider a Spanish version of at least Home and Pricing.
+
+## Links into the app
+
+Production domains aren't set anywhere in the app repo yet (the README uses `admin.drainbid.com` and `app.drainbid.com` only as examples). Decide them, then:
+
+| Button | Goes to |
+|---|---|
+| Start free | `https://<admin domain>/signup`. Self-serve sign-up: company name, company ID, sign in with Google or GitHub; starts on Free Starter |
+| Log in | `https://<admin domain>/` (sign in with Google, GitHub, or a texted/emailed 6-digit code). `?tenant=<company-id>` pre-fills the company ID |
+| Get the app | App Store / Google Play once published |
+| Pricing "Choose plan" | Sign-up first; paid plans are bought inside the app (Settings › Plan & billing, Stripe Checkout). There's no public checkout link |
+
+App-side settings to update when the domains are chosen: `OAUTH_REDIRECT_URIS`, `BILLING_RETURN_URLS`, `PUBLIC_APP_URL` (see the app repo's README and `.env.example`). The admin site's "Powered by DrainBid" footer on homeowner pages should link to the marketing site.
+
+## SEO starting points
+
+drainage contractor software, French drain estimate app, drainage estimating software, landscaping estimate app, yard drainage bid, contractor text-to-pay, Jobber alternative for drainage, Yardbook alternative, 811 locate photo log, software para contratistas de drenaje.

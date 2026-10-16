@@ -1,0 +1,126 @@
+---
+import Logo from './Logo.astro';
+import { links, mainNav } from '../config/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo"><Logo on="dark" /></a>
+
+    <nav aria-label="Main" class="site-nav site-nav--wide">
+      <ul>
+        {mainNav.map((item) => (
+          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a href={links.login}>Log in</a></li>
+      </ul>
+      <a class="button button--primary" href={links.signup}>Start free</a>
+    </nav>
+
+    <details class="site-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main" class="site-nav">
+        <ul>
+          {mainNav.map((item) => (
+            <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+          <li><a href={links.login}>Log in</a></li>
+        </ul>
+        <a class="button button--primary button--block" href={links.signup}>Start free</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--db-chrome);
+    color: var(--db-on-chrome);
+    --db-focus: var(--db-action);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--db-space-xl);
+    min-height: 76px;
+    position: relative;
+  }
+  .site-header__logo {
+    display: block;
+    /* Clear space: half the height of the D on every side. */
+    padding: var(--db-space-lg) 0;
+  }
+  .site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav a:not(.button) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--db-on-chrome);
+    text-decoration: none;
+  }
+  .site-nav a:not(.button):hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--db-action);
+  }
+
+  .site-nav--wide {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .site-nav--wide {
+      display: flex;
+      align-items: center;
+      gap: var(--db-space-xxl);
+    }
+    .site-nav--wide ul {
+      display: flex;
+      gap: var(--db-space-xl);
+    }
+    .site-menu {
+      display: none;
+    }
+  }
+
+  .site-menu summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--db-space-lg);
+    border: 2px solid var(--db-on-chrome-muted);
+    border-radius: var(--db-radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .site-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .site-menu[open] summary {
+    border-color: var(--db-action);
+  }
+  .site-menu .site-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 5;
+    padding: var(--db-space-sm) var(--edge) var(--db-space-xl);
+    background: var(--db-chrome);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .site-menu li a {
+    min-height: 52px;
+    font-size: var(--db-font-size-lg);
+  }
+  .site-menu .button {
+    margin-top: var(--db-space-lg);
+  }
+</style>

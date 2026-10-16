@@ -1,0 +1,50 @@
+---
+/**
+ * Proof band: three numbers we can show in the product today
+ * (kit/brief/product-brief.md, "Proof points you can show today").
+ * Swap for a customer quote with photo, name, company and town once there are real ones.
+ */
+const proof = [
+  { value: '1 tap', label: 'to text a quote, with the link to approve and pay.' },
+  { value: '4 taps', label: 'for your customer to sign and pay the deposit.' },
+  { value: '3 taps', label: "to move a rain day and text every customer on the route." },
+];
+---
+
+<section class="band band--white" aria-labelledby="proof-title">
+  <div class="container">
+    <h2 id="proof-title" class="visually-hidden">DrainBid by the numbers</h2>
+    <ul class="proof grid grid--3">
+      {proof.map((p) => (
+        <li>
+          <span class="proof__value tabular">{p.value}</span>
+          <span class="proof__label">{p.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .proof li {
+    display: grid;
+    gap: var(--db-space-xs);
+    padding-left: var(--db-space-lg);
+    border-left: 4px solid var(--db-action);
+  }
+  .proof__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1.1;
+  }
+  .proof__label {
+    font-size: var(--db-font-size-lg);
+    color: var(--db-text-muted);
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FeatureBlock from '../components/FeatureBlock.astro';
+import FinalCta from '../components/FinalCta.astro';
+---
+
+<Base title="Switch from Jobber or Yardbook" description="Move your customers to DrainBid from Jobber, Yardbook, QuickBooks, GorillaDesk or a spreadsheet.">
+  <Hero tone="light" eyebrow="Switching" screen="S1-14" secondary={{ href: '/features', label: 'See the features' }}>
+    <Fragment slot="headline">Bring your customers with you</Fragment>
+    <Fragment slot="subhead">Import your customer list from Jobber, Yardbook, QuickBooks, GorillaDesk, or a CSV or Excel file.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Built for drainage work" plan="Free Starter">
+      <p>General field service apps make you build drainage estimates by hand. DrainBid's takeoff turns trench length, depth and width into pipe, gravel and fabric from your own prices.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Your customer list, not a fresh start" flip>
+      <p>Pick where your list lives today and DrainBid brings the customers over. On Free Starter you can import up to 25 active customers; paid plans have no limit.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

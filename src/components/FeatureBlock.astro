@@ -1,0 +1,58 @@
+---
+/**
+ * Feature block (style guide): the benefit as the headline, two sentences, one screenshot.
+ * Blocks alternate left/right; pass `flip` on every other one.
+ */
+import Screenshot from './Screenshot.astro';
+import type { ScreenId } from '../lib/screens';
+
+interface Props {
+  title: string;
+  screen?: ScreenId;
+  flip?: boolean;
+  /** Which plan the feature starts on, shown as a small badge. */
+  plan?: string;
+  id?: string;
+}
+
+const { title, screen, flip = false, plan, id } = Astro.props;
+---
+
+<section class:list={['feature', { 'feature--flip': flip, 'feature--text': !screen }]} id={id}>
+  <div class="feature__copy">
+    {plan && <span class="badge badge--pending">{plan}</span>}
+    <h2>{title}</h2>
+    <slot />
+  </div>
+  {screen && <div class="feature__media"><Screenshot id={screen} /></div>}
+</section>
+
+<style>
+  .feature {
+    display: grid;
+    gap: var(--db-space-xxl);
+    align-items: center;
+    padding: var(--db-space-xxxl) 0;
+  }
+  .feature + .feature {
+    border-top: 1px solid var(--db-border);
+  }
+  @media (min-width: 1024px) {
+    .feature {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--db-space-xxxl);
+    }
+    .feature--flip .feature__copy {
+      order: 2;
+    }
+    .feature--text {
+      grid-template-columns: 1fr;
+    }
+  }
+  .feature .badge {
+    margin-bottom: var(--db-space-md);
+  }
+  .feature__copy :global(p) {
+    font-size: var(--db-font-size-lg);
+  }
+</style>

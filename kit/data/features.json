@@ -1,0 +1,1318 @@
+{
+  "generatedFrom": "864carson/RightHandyman (branch with PR #211, customer schedule updates), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
+  "generatedAt": "2026-10-16",
+  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
+  "count": 131,
+  "features": [
+    {
+      "id": "F001",
+      "app": "Admin site",
+      "area": "Account & sign-in",
+      "name": "Self-serve company sign-up",
+      "feature": null,
+      "description": "Name your company, pick a company ID and sign in with Google or GitHub; the account starts on Free Starter.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F002",
+      "app": "Admin site",
+      "area": "Account & sign-in",
+      "name": "Google / GitHub sign-in",
+      "feature": null,
+      "description": "One-tap sign-in with Google or GitHub; sessions refresh automatically and can be signed out on every device.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F003",
+      "app": "Crew app",
+      "area": "Account & sign-in",
+      "name": "Google / GitHub sign-in",
+      "feature": null,
+      "description": "Sign in from the phone with Google or GitHub; session kept in the phone's secure keychain.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F004",
+      "app": "Admin site",
+      "area": "Account & sign-in",
+      "name": "English & Spanish",
+      "feature": null,
+      "description": "Every admin screen switches between English and Spanish with a flag button.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F005",
+      "app": "Crew app",
+      "area": "Account & sign-in",
+      "name": "English & Spanish",
+      "feature": null,
+      "description": "Every crew app screen in English or Spanish; quotes can be texted in the customer's language.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F006",
+      "app": "Admin site",
+      "area": "Settings",
+      "name": "Company settings",
+      "feature": null,
+      "description": "Company name, alert phone for business texts, estimate validity (days), logo URL and contract terms.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F007",
+      "app": "Admin site",
+      "area": "Settings",
+      "name": "Logo & colors (branding)",
+      "feature": null,
+      "description": "Upload a logo; brand colors are pulled from it (or picked) and applied to the admin, crew app, website, estimate pages and emails, with contrast rules that keep everything readable in sunlight.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F008",
+      "app": "Admin site",
+      "area": "Settings",
+      "name": "Proof of insurance",
+      "feature": null,
+      "description": "Upload certificates of insurance (PDF/photo); tracks expiry, warns before renewal, and shows current certificates on estimates.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F009",
+      "app": "Crew app",
+      "area": "Settings",
+      "name": "Show insurance on site",
+      "feature": null,
+      "description": "Crew can show the company's insurance certificates to a homeowner, even with no signal (saved on the phone).",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F010",
+      "app": "Admin site",
+      "area": "Team",
+      "name": "Team members & invites",
+      "feature": "multi_seat_access",
+      "description": "Invite people by email, set role and pay/billing rates, cancel invites, remove people.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F011",
+      "app": "Admin site",
+      "area": "Team",
+      "name": "Per-person 'can see costs' grant",
+      "feature": null,
+      "description": "Let one trusted lead see costs and margins without making them an admin.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F012",
+      "app": "Admin site",
+      "area": "Team",
+      "name": "Custom role permissions",
+      "feature": "role_based_permissions",
+      "description": "Choose what Admins and Members can do (e.g. members can't delete customers, can't see costs); takes effect on the next click.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F013",
+      "app": "Admin site",
+      "area": "Team",
+      "name": "Costs & margins hidden from crew",
+      "feature": null,
+      "description": "By default crew members see only customer prices, never costs, markup or margins.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F014",
+      "app": "Admin site",
+      "area": "Plan & billing",
+      "name": "Plan & billing tab",
+      "feature": null,
+      "description": "Current plan, customer usage bar ('18 / 25 Free Properties Used'), seats, upgrade, Stripe billing portal and extra-seat allocator.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F015",
+      "app": "Crew app",
+      "area": "Plan & billing",
+      "name": "Plan & billing screen",
+      "feature": null,
+      "description": "Same plan, usage, upgrade, billing portal and seat controls from the phone.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F016",
+      "app": "Admin site",
+      "area": "Plan & billing",
+      "name": "Upgrade prompt",
+      "feature": null,
+      "description": "Any plan-limited action opens an upgrade dialog with plan comparison, monthly vs annual (2 months free) and one click into checkout.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F017",
+      "app": "Admin site",
+      "area": "Settings",
+      "name": "Support access log",
+      "feature": null,
+      "description": "Owners see every time DrainBid support opened their account and what sensitive data was revealed.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F018",
+      "app": "Company website",
+      "area": "Leads",
+      "name": "Company website with bid request form",
+      "feature": null,
+      "description": "A branded public site with a 'Request a bid' form; spam-protected, files a lead and texts the company's alert phone.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F019",
+      "app": "Admin site",
+      "area": "Leads",
+      "name": "Leads pipeline",
+      "feature": null,
+      "description": "Open leads with count and estimated value, filtered by stage (New, Qualified, Proposal sent, Won, Lost); website requests badged and sorted to the top.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F020",
+      "app": "Admin site",
+      "area": "Leads",
+      "name": "Add a lead",
+      "feature": null,
+      "description": "Record a phone-in lead for a new or existing customer.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F021",
+      "app": "Admin site",
+      "area": "Leads",
+      "name": "Lead detail & convert to job",
+      "feature": null,
+      "description": "Move a lead through stages, mark lost with reason, reopen, or convert it into a prefilled job.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F022",
+      "app": "Crew app",
+      "area": "Leads",
+      "name": "Leads list",
+      "feature": null,
+      "description": "See open bid requests and where they stand.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F023",
+      "app": "Crew app",
+      "area": "Leads",
+      "name": "Add lead / 'Neighbor wants a bid'",
+      "feature": null,
+      "description": "Capture a new lead on site; matches existing customers by phone.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F024",
+      "app": "Admin site",
+      "area": "Customers",
+      "name": "Customer list & search",
+      "feature": null,
+      "description": "Search by name, company, email or phone; Needs-review badges for imported records.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F025",
+      "app": "Admin site",
+      "area": "Customers",
+      "name": "Customer detail",
+      "feature": null,
+      "description": "Contact details, jobs, properties, messages, billing and activity timeline in one place; duplicate email/phone warning.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F026",
+      "app": "Admin site",
+      "area": "Customers",
+      "name": "Properties (multiple sites per customer)",
+      "feature": null,
+      "description": "Each customer can have several properties (home, rental, church) with their own address and map location; jobs point at a property.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F027",
+      "app": "Admin site",
+      "area": "Customers",
+      "name": "Activity timeline",
+      "feature": null,
+      "description": "Per-customer history: follow-up texts, rain moves, change orders, site logs, imports, payments synced.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F028",
+      "app": "Crew app",
+      "area": "Customers",
+      "name": "Customer list",
+      "feature": null,
+      "description": "Customer list with Needs-review badges and Mark reviewed.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F029",
+      "app": "Crew app",
+      "area": "Customers",
+      "name": "Import customers from another CRM",
+      "feature": "crm_import",
+      "description": "One-tap import from Yardbook, Jobber, QuickBooks, GorillaDesk or any CSV/Excel file; auto column matching, 3-customer preview, duplicate handling (skip / overwrite / keep both).",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F030",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Jobs list",
+      "feature": null,
+      "description": "All jobs by status.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F031",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Create / edit job",
+      "feature": null,
+      "description": "Customer, title, site/property, description, fixed price or time & materials, crew hours per visit, type of work, 811 locate required, weather sensitive, crew notes.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F032",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Job detail",
+      "feature": null,
+      "description": "Details, schedule, pre-work status, pricing (quoted vs actual labor), change orders, estimates, site logs, time, messages and activity; start/complete/cancel.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F033",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Production kickoff checklist",
+      "feature": "production_kickoff",
+      "description": "Approved estimate becomes a kickoff: signed contract, payment schedule / progress billing, 811 locate, permits, equipment rentals, materials order list, site plan, and a ready-to-mobilize checklist.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F034",
+      "app": "Crew app",
+      "area": "Jobs",
+      "name": "Job kickoff (read-only)",
+      "feature": "production_kickoff",
+      "description": "Crew sees the office's mobilize checklist, 811 locate, permits, equipment, materials and site plan.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F035",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Job costing vs estimate",
+      "feature": "job_costing",
+      "description": "Compare the estimate's cost by category with actual expenses and crew labor.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F036",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Delete customers / jobs",
+      "feature": null,
+      "description": "Delete with a clear warning of everything that goes with it.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F037",
+      "app": "Crew app",
+      "area": "Jobs",
+      "name": "Job screen",
+      "feature": null,
+      "description": "Directions, call, text, clock in, start job, change order, complete, balance due and 'Text the bill again'.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F038",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Estimates list",
+      "feature": "basic_estimator",
+      "description": "Drafts, sent, approved, declined and expired estimates.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F039",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Estimate editor",
+      "feature": "basic_estimator",
+      "description": "Line items (materials, labor, equipment, subcontract, travel) with cost, markup and live margin; tax, deposit, payment terms, scope included/excluded, internal notes.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F040",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Estimate from template or price book",
+      "feature": null,
+      "description": "Start from a template (e.g. 'French drain, 50 ft') or add catalog items.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F041",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "'Customer sees' preview",
+      "feature": null,
+      "description": "Toggle to preview exactly what the customer's link shows (no costs).",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F042",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Revisions & version history",
+      "feature": null,
+      "description": "Revise sent/declined/expired estimates into new versions; full version chain kept.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F043",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Record approval / rejection by staff",
+      "feature": null,
+      "description": "Record a verbal yes or signed paper copy.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F044",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Share links: new link / turn off link",
+      "feature": null,
+      "description": "Issue a fresh link (old one stops working) or switch a link off; links expire after the validity period.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F045",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Deposit settings & record deposit",
+      "feature": "50_percent_deposits",
+      "description": "None / percent / fixed deposit with live preview and terms-mismatch warning; record check or cash deposits.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F046",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Contract terms",
+      "feature": null,
+      "description": "Standard terms (access, buried utilities, site conditions, warranty) on every estimate; replace with your own.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F047",
+      "app": "Admin site",
+      "area": "Price book",
+      "name": "Price book items",
+      "feature": null,
+      "description": "Searchable catalog with cost, markup and customer price; add, edit, hide items; starter set of ~15 items.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F048",
+      "app": "Admin site",
+      "area": "Price book",
+      "name": "Estimate templates",
+      "feature": null,
+      "description": "Reusable line-item packages with totals as you type.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F049",
+      "app": "Admin site",
+      "area": "Price book",
+      "name": "Material prices for takeoffs",
+      "feature": "material_takeoffs",
+      "description": "Your costs for pipe per ft, gravel per ton, fabric per roll and dump per cu yd; defaults used until set.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F050",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Drainage takeoff estimator",
+      "feature": "material_takeoffs",
+      "description": "Tap a job type (French drain, catch basin line, downspout extension, curtain drain), type the length; pipe, gravel, fabric and haul-off totals update live.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F051",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Sight-level slope measurement",
+      "feature": null,
+      "description": "Camera viewfinder with crosshair and bubble level measures the yard's fall (in / 10 ft) with a pass/fail badge; freeze the reading with GPS.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F052",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Slope-aware takeoff & pump/catch-basin suggestions",
+      "feature": null,
+      "description": "Trench deepens automatically for insufficient fall; offers catch basin or sump pump add-ons from the price book.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F053",
+      "app": "Customer pages",
+      "area": "Estimating",
+      "name": "Watermarked 'Site gravity & elevation check' photo",
+      "feature": null,
+      "description": "Customer sees the slope photo stamped with fall, pitch, GPS, date and company name as proof.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F054",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Quote review & one-tap text send",
+      "feature": "text_invoicing",
+      "description": "Subtotals by materials/labor/disposal, deposit choice, editable text with link, reminder toggle, send by text from the company number.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F055",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Estimates tab",
+      "feature": null,
+      "description": "Drafts to send and quotes waiting on the customer; offline-created estimates shown as 'Not sent yet'.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F056",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Minimum charge floor",
+      "feature": "minimum_charge_floor",
+      "description": "Holds estimates to a minimum (default $350) with a 'Mobilization & Base Service Fee' line; per job type amounts; itemized or bundled; optional terms note; waive or set a custom minimum per estimate.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F057",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Minimum charge banner",
+      "feature": "minimum_charge_floor",
+      "description": "Below / above / waived strip on the quote with enforce switch and per-job minimum.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F058",
+      "app": "Customer pages",
+      "area": "Estimating",
+      "name": "Customer estimate page",
+      "feature": "text_invoicing",
+      "description": "Mobile page with company logo, line items, tax, deposit, balance, scope, terms, proof of insurance; Accept / Decline.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F059",
+      "app": "Customer pages",
+      "area": "Estimating",
+      "name": "E-signature (typed + drawn)",
+      "feature": null,
+      "description": "Typed name plus finger-drawn signature; permanent acceptance record (name, IP, time).",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F060",
+      "app": "Customer pages",
+      "area": "Estimating",
+      "name": "Pay deposit online",
+      "feature": "50_percent_deposits",
+      "description": "Card, Apple Pay, Google Pay on the estimate page (Stripe); confirms the job and texts both sides.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F061",
+      "app": "Customer pages",
+      "area": "Estimating",
+      "name": "Signed copy & receipt (print / PDF)",
+      "feature": null,
+      "description": "Printable signed estimate with signature and deposit receipt.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F062",
+      "app": "Customer pages",
+      "area": "Estimating",
+      "name": "Customer pages in English & Spanish",
+      "feature": null,
+      "description": "Estimate, change order, invoice, billing and site log pages switch language.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F063",
+      "app": "Automated texts & email",
+      "area": "Follow-ups",
+      "name": "Automatic estimate follow-up texts",
+      "feature": "estimate_follow_ups",
+      "description": "Two reminder texts (48 h and 5 days by default) with the estimate link; stop automatically on approve, decline, deposit, revision or STOP.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F064",
+      "app": "Admin site",
+      "area": "Follow-ups",
+      "name": "Follow-up text settings",
+      "feature": "estimate_follow_ups",
+      "description": "Turn on/off, set 1-2 touchpoints, delays and message templates with live preview.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F065",
+      "app": "Admin site",
+      "area": "Follow-ups",
+      "name": "Follow-up status & stop",
+      "feature": "estimate_follow_ups",
+      "description": "See when each reminder goes out or what happened; stop by hand.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F066",
+      "app": "Crew app",
+      "area": "Follow-ups",
+      "name": "Reminder toggle & stop reminders",
+      "feature": "estimate_follow_ups",
+      "description": "Turn reminders on/off per quote; see next reminder; stop them.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F067",
+      "app": "Crew app",
+      "area": "Change orders",
+      "name": "Photo change orders",
+      "feature": "photo_change_orders",
+      "description": "Photograph unexpected work (roots, rock) or an add-on, price it and text the homeowner a one-tap approval link in under 60 seconds.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F068",
+      "app": "Customer pages",
+      "area": "Change orders",
+      "name": "One-tap change order approval page",
+      "feature": "photo_change_orders",
+      "description": "Homeowner sees photos and price, taps Approve or Declines; permanent evidence record.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F069",
+      "app": "Admin site",
+      "area": "Change orders",
+      "name": "Change orders on job",
+      "feature": "photo_change_orders",
+      "description": "See, resend or withdraw change orders; approved amounts added to the job total and invoice.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F070",
+      "app": "Admin site",
+      "area": "Estimating",
+      "name": "Change order by estimate revision",
+      "feature": null,
+      "description": "Revise an approved estimate as a change order (new version, original approval kept).",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F071",
+      "app": "Crew app",
+      "area": "Site safety",
+      "name": "Pre-work site photo log",
+      "feature": "pre_work_site_log",
+      "description": "Before digging, crew logs 3+ GPS/time-stamped photos of existing conditions.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F072",
+      "app": "Crew app",
+      "area": "Site safety",
+      "name": "811 markout verification",
+      "feature": "pre_work_site_log",
+      "description": "811 ticket number, expiry date and a photo from each required angle (dig zone, property line, equipment path); warns on expired tickets.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F073",
+      "app": "Crew app",
+      "area": "Site safety",
+      "name": "Watermarked 811 markout photos",
+      "feature": "pre_work_site_log",
+      "description": "Ticket number, angle, GPS, time and address burned into markout photos.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F074",
+      "app": "Crew app",
+      "area": "Site safety",
+      "name": "Job start gate (no log, no start)",
+      "feature": "crew_enforcement_gate",
+      "description": "Crew can't start a job until the pre-work log (and 811 check) is done; owner/admin emergency override with reason.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F075",
+      "app": "Customer pages",
+      "area": "Site safety",
+      "name": "Homeowner baseline report",
+      "feature": "pre_work_site_log",
+      "description": "Optional text/email to the homeowner with a read-only page of the pre-work photos and 811 ticket.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F076",
+      "app": "Admin site",
+      "area": "Site safety",
+      "name": "Site log rules",
+      "feature": "pre_work_site_log",
+      "description": "Require log or not, minimum photos, max distance from site, homeowner copy by text/email.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F077",
+      "app": "Admin site",
+      "area": "Site safety",
+      "name": "Site logs on job / customer file",
+      "feature": null,
+      "description": "Every log for a job or customer for dispute protection.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F078",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "Weekly schedule board",
+      "feature": "single_route",
+      "description": "Each crew's Mon-Fri with stops and hours booked against capacity (over capacity in red).",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F079",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "Crews",
+      "feature": "single_route",
+      "description": "Add, edit, deactivate or delete crews with daily hours and yard location.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F080",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "Smart scheduling recommendations",
+      "feature": null,
+      "description": "Ranks every crew and weekday by the driving the new job adds; weekly, bi-weekly or one-time; capacity warnings.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F081",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "Day route view",
+      "feature": null,
+      "description": "Stops in driving order with miles, drive time, work hours.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F082",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "One-tap route optimization",
+      "feature": "route_optimization",
+      "description": "Reorder a day for shortest drive time or distance; respects locked stops and customer time windows; reports savings. Live traffic with Google/Mapbox.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F083",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "Manual re-sequencing & lock / set time",
+      "feature": null,
+      "description": "Move stops up/down, lock in place, pin to a requested time.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F084",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "Schedule history",
+      "feature": "schedule_history",
+      "description": "Who scheduled, moved, reordered or locked what and when.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F085",
+      "app": "Admin site",
+      "area": "Scheduling",
+      "name": "Rain day: batch reschedule",
+      "feature": "rain_batch_shift",
+      "description": "Move a whole day's stops for all/selected crews to another date in one step, keeping order, and text every customer the new date.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F086",
+      "app": "Crew app",
+      "area": "Scheduling",
+      "name": "Rain Day button",
+      "feature": "rain_batch_shift",
+      "description": "Same batch move from the Today screen; queued if offline.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F087",
+      "app": "Automated texts & email",
+      "area": "Scheduling",
+      "name": "Rain delay customer texts",
+      "feature": "rain_batch_shift",
+      "description": "One text per affected customer with old and new date; respects opt-outs.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F088",
+      "app": "Crew app",
+      "area": "Scheduling",
+      "name": "Today: crew's route",
+      "feature": null,
+      "description": "Today's stops for your crew in order, everything saved for offline use.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F089",
+      "app": "Crew app",
+      "area": "Time tracking",
+      "name": "Clock in / out",
+      "feature": null,
+      "description": "Clock in on a job, see today's hours.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F090",
+      "app": "Admin site",
+      "area": "Time tracking",
+      "name": "Timesheets",
+      "feature": null,
+      "description": "Who's on the clock now; weekly timesheet by person with total and billable hours.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F091",
+      "app": "Admin site",
+      "area": "Time tracking",
+      "name": "Manage time entries",
+      "feature": null,
+      "description": "Add time after the fact, edit, clock out someone who forgot, delete; overlap checks.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F092",
+      "app": "Admin site",
+      "area": "Time tracking",
+      "name": "Quoted vs actual labor",
+      "feature": "job_costing",
+      "description": "Compare quoted labor hours/cost with actual tracked time on a job.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F093",
+      "app": "Admin site",
+      "area": "Time tracking",
+      "name": "Time & materials true-up / finalize pricing",
+      "feature": null,
+      "description": "T&M jobs bill actual hours x billing rate; finalize locks the price and time entries.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F094",
+      "app": "Crew app",
+      "area": "Profitability",
+      "name": "1-tap job timer on route stops",
+      "feature": "profitability_timer",
+      "description": "Start Job Timer / live ticker / Clock Out on each stop; adjust time if Start was forgotten.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F095",
+      "app": "Admin site",
+      "area": "Profitability",
+      "name": "Target hourly rate",
+      "feature": "profitability_timer",
+      "description": "Set target revenue per labor hour (default $60), per job type.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F096",
+      "app": "Admin site",
+      "area": "Profitability",
+      "name": "Stop profitability badges",
+      "feature": "profitability_timer",
+      "description": "Green / yellow / red $/hr badge on each timed stop in the schedule; correct a stop's time with a reason.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F097",
+      "app": "Admin site",
+      "area": "Profitability",
+      "name": "Job hourly rate section",
+      "feature": "profitability_timer",
+      "description": "Job page shows revenue per labor hour vs target.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F098",
+      "app": "Admin site",
+      "area": "Profitability",
+      "name": "'Stops under your hourly target' dashboard card",
+      "feature": "profitability_timer",
+      "description": "Stops under target, money left on the table, worst stops/customers, weekly stops to reprice with suggested price.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F099",
+      "app": "Admin site",
+      "area": "Profitability",
+      "name": "Rate audit report",
+      "feature": "rate_audit",
+      "description": "Every timed stop grouped by customer and property; lowest $/hr first; 'Reprice or drop' flags for recurring clients.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F100",
+      "app": "Crew app",
+      "area": "Getting paid",
+      "name": "Complete job with photos",
+      "feature": "text_invoicing",
+      "description": "Finished-work photos, then the customer is texted the bill automatically.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F101",
+      "app": "Automated texts & email",
+      "area": "Getting paid",
+      "name": "Text-to-pay invoice",
+      "feature": "text_invoicing",
+      "description": "On completion, customer gets a text with photos and a Pay link for the balance (deposit already credited).",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F102",
+      "app": "Customer pages",
+      "area": "Getting paid",
+      "name": "Invoice page & sign-off",
+      "feature": "text_invoicing",
+      "description": "Completion photos, bill, Pay (Stripe), optional 'work is complete' sign-off.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F103",
+      "app": "Admin site",
+      "area": "Getting paid",
+      "name": "Job invoice",
+      "feature": null,
+      "description": "See invoice, record check/cash payment, resend link.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F104",
+      "app": "Admin site",
+      "area": "Getting paid",
+      "name": "Card on file (save-a-card link)",
+      "feature": "card_on_file",
+      "description": "Text the customer a link to save a card for recurring visits; card details never touch DrainBid.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F105",
+      "app": "Crew app",
+      "area": "Getting paid",
+      "name": "Complete today's visit (weekly stops)",
+      "feature": null,
+      "description": "Photos, then the visit is billed automatically: pre-pay plan, card on file, or text-to-pay.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F106",
+      "app": "Admin site",
+      "area": "Getting paid",
+      "name": "Pre-pay season plans",
+      "feature": "prepay_plans",
+      "description": "Offer a season of visits with up to 25% discount; customer pays by link; visits draw down automatically.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F107",
+      "app": "Customer pages",
+      "area": "Getting paid",
+      "name": "Save-a-card & pre-pay pages",
+      "feature": null,
+      "description": "Customer authorizes card for visits, or pays a pre-pay plan.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F108",
+      "app": "Admin site",
+      "area": "Getting paid",
+      "name": "Customer billing section",
+      "feature": null,
+      "description": "Card on file, price per visit, plans remaining, visit charges.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F109",
+      "app": "Automated texts & email",
+      "area": "Getting paid",
+      "name": "Payment confirmation texts",
+      "feature": null,
+      "description": "Deposit received, payment received, card receipts to the customer; 'collected for 1428 Elm St!' to the company.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F110",
+      "app": "Admin site",
+      "area": "Accounting",
+      "name": "QuickBooks Online sync",
+      "feature": "quickbooks_sync",
+      "description": "Every card payment posted as a journal entry split into net, Stripe fee and revenue; payouts posted as one bank deposit so the bank feed reconciles line for line. Account mapping and sync log.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F111",
+      "app": "Admin site",
+      "area": "Accounting",
+      "name": "QuickBooks sync badges & Retry Sync",
+      "feature": "quickbooks_sync",
+      "description": "Synced / Pending / Failed / Needs review badge on every payment, one-tap retry.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F112",
+      "app": "Crew app",
+      "area": "Accounting",
+      "name": "QuickBooks screen",
+      "feature": "quickbooks_sync",
+      "description": "Connect QuickBooks and fix sync issues from the phone.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F113",
+      "app": "Admin site",
+      "area": "Accounting",
+      "name": "QuickBooks two-way sync",
+      "feature": "quickbooks_net_sync",
+      "description": "Customers and price book items sync both ways (newer edit wins); bills become QuickBooks invoices, payments become QuickBooks payments, and a payment recorded in QuickBooks marks the bill paid. First match links customers by email or phone and asks about the rest.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
+      "id": "F114",
+      "app": "Admin site",
+      "area": "Accounting",
+      "name": "Books: accounting & tax export",
+      "feature": null,
+      "description": "Ledger of money in (with Stripe fees, net, sales tax, deposits, refunds) and expenses for any date range, as CSV or formatted Excel for your CPA.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F115",
+      "app": "Admin site",
+      "area": "Accounting",
+      "name": "Expenses",
+      "feature": null,
+      "description": "Log and edit expenses (materials, rentals, fuel, dump fees, permits) with vendor, tax and job.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F116",
+      "app": "Crew app",
+      "area": "Accounting",
+      "name": "Log expense with receipt photo",
+      "feature": null,
+      "description": "Crew snaps a receipt and logs vendor, total, tax, category on a job.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F117",
+      "app": "Admin site",
+      "area": "Messages",
+      "name": "Two-way texting",
+      "feature": null,
+      "description": "Text a customer from the company number; replies show in the conversation; delivery status and errors; STOP handling.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F118",
+      "app": "Admin site",
+      "area": "Messages",
+      "name": "Email customers",
+      "feature": null,
+      "description": "Send branded emails (company name, logo, colors) with delivery status.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F119",
+      "app": "Crew app",
+      "area": "Messages",
+      "name": "Call / text from job",
+      "feature": null,
+      "description": "Call or text the customer from the job screen.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F120",
+      "app": "Admin site",
+      "area": "Dashboard",
+      "name": "Dashboard",
+      "feature": null,
+      "description": "Job counts by status, new website requests, open jobs.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F121",
+      "app": "Admin site",
+      "area": "Dashboard",
+      "name": "'How it's going' business overview",
+      "feature": null,
+      "description": "Leads, win and close rates, approved estimates, change orders, completed work, hours, what's waiting on customers; 7/30/90 days or year.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F122",
+      "app": "Admin site",
+      "area": "Dashboard",
+      "name": "Minimum charge report",
+      "feature": "minimum_charge_floor",
+      "description": "Estimates raised to the minimum and dollars captured.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F123",
+      "app": "Admin site",
+      "area": "Dashboard",
+      "name": "Follow-up text report",
+      "feature": null,
+      "description": "Texts sent, % of reminded estimates approved, recovered revenue.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F124",
+      "app": "Crew app",
+      "area": "Field reliability",
+      "name": "Works with no signal (offline outbox)",
+      "feature": null,
+      "description": "Clock in/out, start/complete jobs, visits, site logs, change orders, expenses and new estimates save on the phone and send when signal returns; never recorded twice.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F125",
+      "app": "Crew app",
+      "area": "Field reliability",
+      "name": "Waiting to Send screen",
+      "feature": null,
+      "description": "See unsent actions, retry or discard.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F126",
+      "app": "Crew app",
+      "area": "Field reliability",
+      "name": "Photo capture",
+      "feature": null,
+      "description": "Photos compressed, GPS/time stamped and uploaded automatically.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F127",
+      "app": "Crew app",
+      "area": "Field reliability",
+      "name": "Light / dark mode",
+      "feature": null,
+      "description": "Follows the phone's setting; high-contrast for sunlight.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F128",
+      "app": "Automated texts & email",
+      "area": "Scheduling",
+      "name": "Booking confirmation",
+      "feature": null,
+      "description": "When the deposit lands (online or recorded by staff), the customer is texted and emailed a receipt naming the scheduled date or target week; the email lists the approved scope.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F129",
+      "app": "Automated texts & email",
+      "area": "Scheduling",
+      "name": "Automatic schedule updates",
+      "feature": "customer_schedule_updates",
+      "description": "\"Still on the schedule\" every 7-10 days while the start is 2+ weeks out, the site-prep checklist a week before (text and email), and the 48-hour confirmation with the start time and the National Weather Service forecast.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F130",
+      "app": "Crew app",
+      "area": "Scheduling",
+      "name": "On my way",
+      "feature": "customer_schedule_updates",
+      "description": "The crew lead taps On my way on a stop and the customer gets a text with an ETA in minutes from the phone's location.",
+      "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F131",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Target week & customer updates",
+      "feature": "customer_schedule_updates",
+      "description": "Set the week a job should start before it's on the route; see every schedule update the customer got and what goes out next.",
+      "plan": "Solo Founder",
+      "built": true
+    }
+  ]
+}

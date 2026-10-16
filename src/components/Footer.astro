@@ -1,0 +1,103 @@
+---
+import Logo from './Logo.astro';
+import { footerNav, links } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo on="light" width={140} />
+        <p class="muted">Bid it before you leave the driveway, and get paid the day you finish.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2 class="eyebrow">Product</h2>
+        <ul>{footerNav.product.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2 class="eyebrow">Company</h2>
+        <ul>{footerNav.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Support">
+        <h2 class="eyebrow">Support</h2>
+        <ul>
+          <li><a href={links.login}>Log in</a></li>
+          <li><a href="/resources">Help and guides</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p class="muted">© {year} DrainBid</p>
+      <ul>{footerNav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--db-surface);
+    border-top: 1px solid var(--db-border);
+    padding: var(--db-space-xxxl) 0 var(--db-space-xl);
+    font-size: var(--db-font-size-sm);
+  }
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--db-text);
+    font-weight: 400;
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: var(--db-link);
+    text-decoration: underline;
+  }
+  .site-footer__top {
+    display: grid;
+    gap: var(--db-space-xxl);
+  }
+  .site-footer__brand img {
+    margin-bottom: var(--db-space-lg);
+  }
+  @media (min-width: 600px) {
+    .site-footer__top {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__top {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+    .site-footer__brand {
+      grid-column: auto;
+    }
+  }
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--db-space-lg);
+    margin-top: var(--db-space-xxl);
+    padding-top: var(--db-space-lg);
+    border-top: 1px solid var(--db-border);
+  }
+  .site-footer__bottom p {
+    margin: 0;
+  }
+  .site-footer__bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--db-space-xl);
+  }
+</style>

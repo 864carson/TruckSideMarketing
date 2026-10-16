@@ -1,0 +1,18 @@
+---
+// The logo artwork from kit/brand, used as supplied (never redrawn or recolored).
+import light from '../../kit/brand/logo/drainbid-logo-light.svg?url';
+import dark from '../../kit/brand/logo/drainbid-logo-dark.svg?url';
+
+interface Props {
+  /** "dark" for Dark Slate backgrounds, "light" for white and Off-White. */
+  on: 'dark' | 'light';
+  /** Display width in px; the full logo's minimum is 120. */
+  width?: number;
+}
+
+const { on, width = 148 } = Astro.props;
+// The artwork is 604.4 x 180.
+const height = Math.round((width * 180) / 604.4);
+---
+
+<img src={on === 'dark' ? dark : light} alt="DrainBid" width={width} height={height} />

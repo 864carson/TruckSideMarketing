@@ -1,0 +1,91 @@
+---
+/**
+ * A product screen from kit/screenshots: phone screens in a phone frame (cropped to the
+ * top of the screen), desktop screens in a browser window. Alt text comes from src/lib/screens.ts.
+ */
+import { Image } from 'astro:assets';
+import { screen, type ScreenId } from '../lib/screens';
+
+interface Props {
+  id: ScreenId;
+  /** Load right away (the hero); everything else loads lazily. */
+  eager?: boolean;
+}
+
+const { id, eager = false } = Astro.props;
+const { src, alt, kind } = screen(id);
+const loading = eager ? 'eager' : 'lazy';
+---
+
+{
+  kind === 'phone' ? (
+    <figure class="phone">
+      <div class="phone__screen">
+        <Image src={src} alt={alt} widths={[300, 390, 600, 780]} sizes="(min-width: 600px) 340px, 78vw" loading={loading} />
+      </div>
+    </figure>
+  ) : (
+    <figure class="window">
+      <div class="window__bar" aria-hidden="true"><span /><span /><span /></div>
+      <div class="window__screen">
+        <Image src={src} alt={alt} widths={[400, 640, 960, 1280]} sizes="(min-width: 1024px) 600px, 92vw" loading={loading} />
+      </div>
+    </figure>
+  )
+}
+
+<style>
+  figure {
+    margin: 0;
+  }
+  .phone {
+    width: min(78vw, 340px);
+    margin-inline: auto;
+    padding: 12px;
+    background: var(--db-text);
+    border-radius: 44px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  /* The kit's phone screens are 1170 x 1992; taller ones are cropped to their top. */
+  .phone__screen {
+    aspect-ratio: 1170 / 1992;
+    overflow: hidden;
+    border-radius: 32px;
+    border: 1px solid var(--db-border);
+    background: var(--db-background);
+  }
+  .phone__screen img {
+    width: 100%;
+  }
+
+  .window {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--db-border);
+    border-radius: var(--db-radius-lg);
+    background: var(--db-surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  .window__bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--db-surface-raised);
+    border-bottom: 1px solid var(--db-border);
+  }
+  .window__bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--db-border);
+  }
+  .window__screen {
+    max-height: 560px;
+    overflow: hidden;
+  }
+  .window__screen img {
+    width: 100%;
+  }
+</style>

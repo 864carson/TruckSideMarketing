@@ -1,0 +1,139 @@
+# Screenshots
+
+Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-15 on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
+
+Notes before using them:
+- The sample company uploaded its own logo and brown brand color, so the app chrome is brown, not DrainBid Dark Slate. That is the white-label feature working; for DrainBid-branded hero shots, re-run the click-through with the branding step skipped or recolor in design.
+- S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
+- Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
+
+## Best candidates for the site
+
+| File | Use |
+|---|---|
+| admin-customer-updates-log.png | Scheduling / Solo Founder: a job's "Customer updates" log on the admin site, showing the real booking and "still on the schedule" texts the customer got. Desktop, sample data, rendered from the PR #211 build. Best image for the "no more 'when are you coming?' calls" block |
+| admin-schedule-update-settings.png | Scheduling: Settings › Job rules, "Customer schedule updates" (on/off, usual start time, time zone, how often). Desktop, PR #211 build |
+| admin-target-week.png | Scheduling: a job's target week in the Schedule card, before it's on a crew's route. Desktop, PR #211 build |
+| admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
+| product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
+| product-flows/D3-05.png | Estimates: quote texted from the driveway |
+| product-flows/D4-01.png | Homeowner view: estimate page from the text |
+| product-flows/D4-02.png | Homeowner view: e-signature |
+| product-flows/D5-04.png | Estimates (desktop): line items, cost, markup, margin |
+| product-flows/D5-06.png | Estimates (desktop): Send quote |
+| product-flows/D1-01.png | Crew app: today's route |
+| product-flows/D1-03.png | Profitability: 1-tap job timer |
+| product-flows/D2-03.png | Site safety: 811 ticket |
+| product-flows/D2-04.png | Site safety: markout photos |
+| product-flows/D6-02.png | Change orders: photo + price |
+| product-flows/D6-05.png | Homeowner approves a change order |
+| product-flows/D7-03.png | Get paid: complete job with photos |
+| product-flows/D7-04.png | Get paid: homeowner bill |
+| product-flows/D8-02.png | Scheduling: rain day |
+| product-flows/S1-14.png | Onboarding: import from Jobber |
+| product-flows/D5-01.png | Company website bid request form |
+| product-flows/S1-05.png | Branding: company logo & colors |
+
+## S1 · Owner sets up the company
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/S1-01.png | 1. Open the sign-up page | Sign in › Create a company |
+| product-flows/S1-02.png | 2. Name the company | Create your company |
+| product-flows/S1-03.png | 3. Sign up with Google | Google account chooser › Dashboard |
+| product-flows/S1-04.png | 4. Set the alert phone | Settings › Company |
+| product-flows/S1-05.png | 5. Upload the logo | Settings › Logo & colors |
+| product-flows/S1-06.png | 6. Load the starter price book | Price book › Items |
+| product-flows/S1-07.png | 7. Set material prices | Price book › Material prices |
+| product-flows/S1-08.png | 8. Add a crew | Schedule › Crews |
+| product-flows/S1-09.png | 9. Upload proof of insurance | Settings › Insurance |
+| product-flows/S1-10.png | 10. Invite a crew member (hits the seat limit) | Settings › Team |
+| product-flows/S1-11.png | 11. Upgrade to Crew Pro | Upgrade dialog › Stripe Checkout (stand-in) |
+| product-flows/S1-12.png | 12. Send the invite again | Settings › Team |
+| product-flows/S1-13.png | 13. Sign in to the crew app | Crew app › Account |
+| product-flows/S1-14.png | 14. Import customers from Jobber | Crew app › Import customers |
+
+## S2 · A crew member joins
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/S2-01.png | 1. Tap the link in the invite text | Text message › join page |
+| product-flows/S2-02.png | 2. Open the app from the join page | Join page › crew app |
+| product-flows/S2-03.png | 3. Pick your crew | Crew app › Today |
+
+## D5 · Office: bid request to booked job
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D5-01.png | 1. Homeowner requests a bid on the website | Company website › Request a bid |
+| product-flows/D5-02.png | 2. Open the new bid request | Admin › Leads › lead |
+| product-flows/D5-03.png | 3. Convert the lead to a job | Lead › Convert to job › Job |
+| product-flows/D5-04.png | 4. Start an estimate from a template | Job › New estimate › Estimate |
+| product-flows/D5-05.png | 5. Set a 50% deposit | Estimate › Edit |
+| product-flows/D5-06.png | 6. Text the customer the quote | Estimate › Send quote |
+| product-flows/D5-07.png | 7. Book the job on today's route | Job › Schedule |
+
+## D4 · Homeowner signs and pays the deposit
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D4-01.png | 1. Open the estimate from the text | Text message › estimate page |
+| product-flows/D4-02.png | 2. Sign and accept | Estimate page › Ready to go ahead? |
+| product-flows/D4-03.png | 3. Deposit | Estimate page › Deposit |
+
+## D1 · Crew starts the day
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D1-01.png | 1. Open today's route | Crew app › Today |
+| product-flows/D1-02.png | 2. Clock in | Crew app › Clock |
+| product-flows/D1-03.png | 3. Start the job timer | Crew app › Today › stop |
+| product-flows/D1-04.png | 4. Open the job | Crew app › Job |
+
+## D2 · Pre-work site log, then start
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D2-01.png | 1. Open the site log | Crew app › Job › Pre-Work Site Log |
+| product-flows/D2-02.png | 2. Photograph the site as found | Site log › 1. The site as you found it |
+| product-flows/D2-03.png | 3. Enter the 811 ticket | Site log › 2. 811 utility marks |
+| product-flows/D2-04.png | 4. Photograph the marks from each angle | Site log › 811 angles |
+| product-flows/D2-05.png | 5. Save the log | Site log › Save |
+| product-flows/D2-06.png | 6. Start the job | Crew app › Job |
+
+## D6 · Photo change order
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D6-01.png | 1. Open a change order | Crew app › Job › Change Order |
+| product-flows/D6-02.png | 2. Photograph and price the extra work | Change Order |
+| product-flows/D6-03.png | 3. Send it for approval | Change Order › sent |
+| product-flows/D6-04.png | 4. Homeowner opens the text | Text message › change order page |
+| product-flows/D6-05.png | 5. Homeowner approves | Change order page |
+
+## D7 · Finish the job and get paid
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D7-01.png | 1. Stop the job timer | Crew app › Today › stop |
+| product-flows/D7-02.png | 2. Clock out | Crew app › Job |
+| product-flows/D7-03.png | 3. Complete the job with photos | Crew app › Complete Job |
+| product-flows/D7-04.png | 4. Homeowner opens the bill | Text message › invoice page |
+| product-flows/D7-05.png | 5. Homeowner signs off | Invoice page › Happy with the work? |
+
+## D3 · Quote a drain on site
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D3-01.png | 1. Start a new estimate in the app | Crew app › Estimates › New Estimate |
+| product-flows/D3-02.png | 2. Start a job for the neighbor | New Estimate › Quote a New Job |
+| product-flows/D3-03.png | 3. Take off the trench | New Estimate › takeoff |
+| product-flows/D3-04.png | 4. Price the labor and create the estimate | New Estimate › labor |
+| product-flows/D3-05.png | 5. Send the quote by text | Estimate › quote review |
+
+## D8 · Rain day
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D8-01.png | 1. Open today's route | Crew app › Today |
+| product-flows/D8-02.png | 2. Move the day for rain | Crew app › Today › Rain day |
