@@ -2,7 +2,8 @@
  * Product screenshots from kit/screenshots, with their alt text.
  * Only screens listed here can be used on the site, so every one has alt text and
  * the ones the kit says not to publish (S1-03, S1-11) can't slip in.
- * Sample data: "Acme Drainage", Knoxville TN. The app chrome is the sample company's brown.
+ * Sample data: "Acme Drainage", Knoxville TN. The app chrome is DrainBid Dark Slate, except S1-05,
+ * which shows the sample company's own logo and brown brand color (white-label branding).
  */
 import type { ImageMetadata } from 'astro';
 
@@ -15,7 +16,7 @@ export const screens = {
   'D3-04': { kind: 'phone', alt: 'DrainBid crew app pricing the labor for a new estimate' },
   'D3-05': { kind: 'phone', alt: 'DrainBid crew app reviewing a quote before texting it to the customer' },
   'D4-01': { kind: 'phone', alt: "A homeowner's estimate page, opened from a text from Acme Drainage" },
-  'D4-02': { kind: 'phone', alt: 'A homeowner signing an estimate on their phone' },
+  'D4-02': { kind: 'phone', alt: 'A homeowner\'s estimate on their phone, signed and accepted' },
   'D4-03': { kind: 'phone', alt: 'A homeowner paying the deposit by card on the estimate page' },
   'D5-01': { kind: 'desktop', alt: "Acme Drainage's company website with the Request a bid form" },
   'D5-04': { kind: 'desktop', alt: 'DrainBid admin site estimate with line items, cost, markup and margin' },
@@ -29,7 +30,7 @@ export const screens = {
   'D6-02': { kind: 'phone', alt: 'DrainBid crew app pricing a change order with a photo of the extra work' },
   'D6-05': { kind: 'phone', alt: 'A homeowner approving a photo change order on their phone' },
   'D7-03': { kind: 'phone', alt: 'DrainBid crew app completing a job with photos' },
-  'D7-04': { kind: 'phone', alt: "A homeowner's bill with completion photos and a pay button" },
+  'D7-04': { kind: 'phone', alt: "A homeowner's bill with completion photos and the balance due" },
   'D7-05': { kind: 'phone', alt: 'A homeowner signing off on finished work' },
   'D8-02': { kind: 'phone', alt: "DrainBid crew app moving a whole day's route to a rain date" },
   'S1-05': { kind: 'desktop', alt: 'DrainBid admin site settings for the company logo and colors' },

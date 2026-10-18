@@ -1,9 +1,9 @@
 # Screenshots
 
-Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-15 on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
+Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-18 with `node clickthrough/run.js --no-branding` on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
 
 Notes before using them:
-- The sample company uploaded its own logo and brown brand color, so the app chrome is brown, not DrainBid Dark Slate. That is the white-label feature working; for DrainBid-branded hero shots, re-run the click-through with the branding step skipped or recolor in design.
+- The sample company skipped the logo upload, so the app chrome is DrainBid Dark Slate and the homeowner pages show no company logo. The one exception is S1-05 (from the 2026-10-15 run), where the sample company has uploaded its own logo and brown brand color: that's the white-label feature, kept on purpose.
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
 
@@ -42,7 +42,7 @@ Notes before using them:
 | product-flows/S1-02.png | 2. Name the company | Create your company |
 | product-flows/S1-03.png | 3. Sign up with Google | Google account chooser › Dashboard |
 | product-flows/S1-04.png | 4. Set the alert phone | Settings › Company |
-| product-flows/S1-05.png | 5. Upload the logo | Settings › Logo & colors |
+| product-flows/S1-05.png | 5. Upload the logo (2026-10-15 run, branded) | Settings › Logo & colors |
 | product-flows/S1-06.png | 6. Load the starter price book | Price book › Items |
 | product-flows/S1-07.png | 7. Set material prices | Price book › Material prices |
 | product-flows/S1-08.png | 8. Add a crew | Schedule › Crews |
