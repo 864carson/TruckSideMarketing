@@ -2,8 +2,9 @@
  * Product screenshots from kit/screenshots, with their alt text.
  * Only screens listed here can be used on the site, so every one has alt text and
  * the ones the kit says not to publish (S1-03, S1-11) can't slip in.
- * Sample data: "Acme Drainage", Knoxville TN. The app chrome is DrainBid Dark Slate, except S1-05,
- * which shows the sample company's own logo and brown brand color (white-label branding).
+ * Sample data: "Acme Drainage", Knoxville TN. The app chrome is DrainBid Dark Slate. The homeowner
+ * pages and company website (D4-*, D5-01, D6-04, D6-05, D7-04, D7-05) and S1-05 show the sample
+ * company's own logo and brown brand color (white-label branding).
  */
 import type { ImageMetadata } from 'astro';
 

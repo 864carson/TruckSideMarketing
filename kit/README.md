@@ -33,7 +33,7 @@ UT Orange #FF8200 (actions) · Dark Slate #1C242B · Night Slate #121826 · Off-
 2. When the iOS and Android apps will be in the stores (no badges until then).
 3. Privacy policy, terms and SMS terms text (none exist yet).
 4. Customer quotes and photos for the proof band (none yet; don't invent them).
-5. ~~Screenshots in DrainBid's own colors~~: done. The product-flow screens were re-run with `--no-branding` (all but S1-05, which shows the white-label branding on purpose).
+5. ~~Screenshots in DrainBid's own colors~~: done. The product-flow screens were re-run with `--no-branding` (all but the homeowner pages, the company website and S1-05, which show the white-label branding on purpose).
 6. When to headline QuickBooks two-way sync (Crew Pro). It's merged (PR #209); wait until it's deployed and run once against a real QuickBooks sandbox company. `brief/claims-and-compliance.md` says how to describe it.
 7. When to headline customer schedule updates. Built (PR #211); wait until it's merged and deployed. Good candidate for a home page block: "No more 'when are you coming?' calls."
 

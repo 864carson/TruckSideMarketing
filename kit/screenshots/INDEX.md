@@ -3,7 +3,8 @@
 Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-18 with `node clickthrough/run.js --no-branding` on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
 
 Notes before using them:
-- The sample company skipped the logo upload, so the app chrome is DrainBid Dark Slate and the homeowner pages show no company logo. The one exception is S1-05 (from the 2026-10-15 run), where the sample company has uploaded its own logo and brown brand color: that's the white-label feature, kept on purpose.
+- The sample company skipped the logo upload, so the app chrome (admin site and crew app) is DrainBid Dark Slate.
+- Kept from the 2026-10-15 run on purpose, with the sample company's own logo and brown brand color (the white-label feature): the homeowner pages (D4-01, D4-02, D4-03, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
 
