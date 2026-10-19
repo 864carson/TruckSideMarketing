@@ -14,7 +14,7 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 
 - The app's own text is in Spanish; the sample data the flows type (job names such as "French drain, back yard", price book items, the change order reason) stays in English. D3-05's text to Rosa is in English because it goes out in the customer's language.
 - S1-10 (upgrade dialog over Settings › Team) is from a later run with the app's fixes for plan-limit text in Spanish (RightHandyman PR #215).
-- admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). The other admin-*.png screens have no Spanish version yet.
+- admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). admin-es/ also has both review request screens (admin-review-request-sent.png, admin-review-request-settings.png), rendered in the same run with the admin site and the company's text language in Spanish, so the customer's text is in Spanish too. The other admin-*.png screens have no Spanish version yet.
 
 ## Best candidates for the site
 
@@ -27,6 +27,8 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 | admin-business-overview.png | Reports (every plan): the dashboard's "How it's going" tiles for the last 30 days. Crop of D9-01 |
 | admin-rate-audit.png | Reports (Crew Pro): the rate audit, recurring customers lowest $/hr first, two flagged "Reprice or drop". Crop of D9-02 |
 | admin-stop-rate-badges.png | Reports / Scheduling: a crew's day route with a green $85/hr and a yellow $57/hr "Low margin" badge. Crop of D9-03 |
+| admin-review-request-sent.png | Payments (every plan): a completed job's "Review request" card on the admin site, with the Google review request text the customer got. Admin site in a 520 px wide window at 2x (976 px), so the text stays readable at site sizes; sample data, rendered 2026-10-19 from the RightHandyman branch `ccr-fd15399f-v449lm` build. Best image for the review request block |
+| admin-review-request-settings.png | Payments / Settings (every plan): Settings › Job rules, "Google review requests" (review link, on/off, when to send, language). Same window and build |
 | admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |

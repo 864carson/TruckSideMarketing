@@ -1,8 +1,8 @@
 {
-  "generatedFrom": "864carson/RightHandyman (branch with PR #211, customer schedule updates), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
-  "generatedAt": "2026-10-16",
+  "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
+  "generatedAt": "2026-10-19",
   "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
-  "count": 131,
+  "count": 134,
   "features": [
     {
       "id": "F001",
@@ -1312,6 +1312,36 @@
       "feature": "customer_schedule_updates",
       "description": "Set the week a job should start before it's on the route; see every schedule update the customer got and what goes out next.",
       "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F132",
+      "app": "Automated texts & email",
+      "area": "Getting paid",
+      "name": "Google review request",
+      "feature": "google_review_requests",
+      "description": "At the end of every project (2 hours after it's completed by default, 9 AM to 6 PM), the customer is texted a link to the company's Google review page, in English or Spanish; once per job, never after STOP.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F133",
+      "app": "Admin site",
+      "area": "Settings",
+      "name": "Google review requests",
+      "feature": "google_review_requests",
+      "description": "Turn the automatic review request on or off, paste the Google review link, and pick the delay and the language. Every plan.",
+      "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F134",
+      "app": "Admin site",
+      "area": "Jobs",
+      "name": "Review request",
+      "feature": "google_review_requests",
+      "description": "On a completed job: when the review request goes out or went out, the text, and Send now or Cancel.",
+      "plan": "Free Starter",
       "built": true
     }
   ]

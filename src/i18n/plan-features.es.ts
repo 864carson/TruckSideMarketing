@@ -9,6 +9,10 @@ export const planFeaturesEs: Record<string, { name: string; description: string 
     name: 'Cotizador de drenaje',
     description: 'Cotizaciones con líneas de zanja, tubo, grava, tela y pendiente/caída.',
   },
+  google_review_requests: {
+    name: 'Solicitudes automáticas de reseñas en Google',
+    description: 'Envíe al cliente por mensaje un enlace a su página de reseñas de Google al terminar cada proyecto (se activa en Configuración con su enlace de reseñas).',
+  },
   material_takeoffs: {
     name: 'Cálculo de materiales',
     description: 'El tubo, las toneladas de grava y la tela filtrante, calculados según el tramo.',

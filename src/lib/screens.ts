@@ -167,6 +167,16 @@ export const screens = {
     alt: "A crew's day route in DrainBid with a green $85/hr badge on one stop and a yellow $57/hr low margin badge on the next",
     altEs: 'La ruta del día de una cuadrilla en DrainBid con un indicador verde de $85/h en una parada y uno amarillo de $57/h, margen bajo, en la siguiente',
   },
+  'admin-review-request-sent': {
+    kind: 'desktop',
+    alt: "DrainBid admin site job page showing the Google review request texted to the customer when the job was completed",
+    altEs: 'Página de un trabajo en el sitio de la oficina de DrainBid con la solicitud de reseña en Google enviada por mensaje al cliente al completar el trabajo',
+  },
+  'admin-review-request-settings': {
+    kind: 'desktop',
+    alt: 'DrainBid admin site settings for Google review requests: the review link, on or off, when to send it and the language of the text',
+    altEs: 'Configuración de las solicitudes de reseñas en Google en el sitio de la oficina de DrainBid: el enlace de reseñas, activadas o no, cuándo se envía y el idioma del mensaje',
+  },
   'admin-quickbooks-two-way': {
     kind: 'desktop',
     alt: 'DrainBid admin site QuickBooks two-way sync settings, with a customer match to review',

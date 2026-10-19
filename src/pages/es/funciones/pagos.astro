@@ -35,6 +35,12 @@ import { launch } from '../../../config/site';
         <p class="muted">Se sincroniza cada pocos minutos. Los cambios y anulaciones de facturas hechos en QuickBooks no regresan, y borrar algo en un lado no lo borra en el otro.</p>
       </FeatureBlock>
     )}
+    {launch.googleReviewRequests && (
+      <FeatureBlock title="Pida la reseña cuando están contentos" screen="admin-review-request-sent" flip={!launch.quickbooksTwoWay} plan="Todos los planes" id="resenas-google">
+        <p>Al completar un trabajo, DrainBid le envía a su cliente un mensaje de agradecimiento con el enlace a su página de reseñas de Google. Sale una vez por trabajo, 2 horas después por defecto, en inglés o español.</p>
+        <p class="muted">Actívelo en Configuración con su enlace de reseñas de Google. Los mensajes salen entre 9 AM y 6 PM, y nunca a un cliente que respondió STOP.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />
