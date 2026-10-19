@@ -14,7 +14,7 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 
 - The app's own text is in Spanish; the sample data the flows type (job names such as "French drain, back yard", price book items, the change order reason) stays in English. D3-05's text to Rosa is in English because it goes out in the customer's language.
 - S1-10 (upgrade dialog over Settings › Team) is from a later run with the app's fixes for plan-limit text in Spanish (RightHandyman PR #215).
-- admin-es/ has Spanish crops of the D9 report screens (stops under target, rate audit, stop rate badges). The others have no Spanish version yet. "How it's going" has none on purpose: the app's Spanish there has plural mistakes ("1 ganados") and an English "Minimum charge" row. The day route's crop is the stop rows only, because its title and date buttons are still in English.
+- admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). The other admin-*.png screens have no Spanish version yet.
 
 ## Best candidates for the site
 
