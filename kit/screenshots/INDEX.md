@@ -8,13 +8,13 @@ Notes before using them:
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
 
-## Spanish (product-flows-es/)
+## Spanish (product-flows-es/, admin-es/)
 
-The same 54 screens, same file names, with the app in Spanish: run 2026-10-19 with `node clickthrough/run.js --no-branding --spanish`. The homeowner pages, company website and S1-05 come from a branded `--spanish` run, like their English versions. The flows tap in English and switch each screen to Spanish for its picture, so the state on each screen is the same as in English.
+The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 with `node clickthrough/run.js --no-branding --spanish`. The homeowner pages, company website and S1-05 come from a branded `--spanish` run, like their English versions. The flows tap in English and switch each screen to Spanish for its picture, so the state on each screen is the same as in English.
 
 - The app's own text is in Spanish; the sample data the flows type (job names such as "French drain, back yard", price book items, the change order reason) stays in English. D3-05's text to Rosa is in English because it goes out in the customer's language.
 - S1-10 (upgrade dialog over Settings › Team) is from a later run with the app's fixes for plan-limit text in Spanish (RightHandyman PR #215).
-- The admin-*.png screens have no Spanish version yet.
+- admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). The other admin-*.png screens have no Spanish version yet.
 
 ## Best candidates for the site
 
@@ -23,6 +23,10 @@ The same 54 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 | admin-customer-updates-log.png | Scheduling / Solo Founder: a job's "Customer updates" log on the admin site, showing the real booking and "still on the schedule" texts the customer got. Desktop, sample data, rendered from the PR #211 build. Best image for the "no more 'when are you coming?' calls" block |
 | admin-schedule-update-settings.png | Scheduling: Settings › Job rules, "Customer schedule updates" (on/off, usual start time, time zone, how often). Desktop, PR #211 build |
 | admin-target-week.png | Scheduling: a job's target week in the Schedule card, before it's on a crew's route. Desktop, PR #211 build |
+| admin-stops-under-target.png | Reports (Solo Founder): the dashboard's "Stops under your hourly target" card, with weekly stops to reprice and the worst stops. Crop of D9-01 |
+| admin-business-overview.png | Reports (every plan): the dashboard's "How it's going" tiles for the last 30 days. Crop of D9-01 |
+| admin-rate-audit.png | Reports (Crew Pro): the rate audit, recurring customers lowest $/hr first, two flagged "Reprice or drop". Crop of D9-02 |
+| admin-stop-rate-badges.png | Reports / Scheduling: a crew's day route with a green $85/hr and a yellow $57/hr "Low margin" badge. Crop of D9-03 |
 | admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |
@@ -146,3 +150,13 @@ The same 54 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 |---|---|---|
 | product-flows/D8-01.png | 1. Open today's route | Crew app › Today |
 | product-flows/D8-02.png | 2. Move the day for rain | Crew app › Today › Rain day |
+
+## D9 · Which jobs make money
+
+Setup books four weekly yard drain checks for the imported customers (two on each of two weekdays last week, $60 to $120 a visit) and works four weeks of past visits on them through the API: clock in, job timer, clock out, with some visits running long. Times are the crew's job timer; the target is the default $60/hr.
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D9-01.png | 1. Open the dashboard | Dashboard › How it's going, Stops under your hourly target |
+| product-flows/D9-02.png | 2. Open the rate audit | Rate audit |
+| product-flows/D9-03.png | 3. Open a day's route | Schedule › crew day |

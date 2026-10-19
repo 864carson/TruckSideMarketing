@@ -5,8 +5,8 @@
  * Sample data: "Acme Drainage", Knoxville TN. The app chrome is DrainBid Dark Slate. The homeowner
  * pages and company website (D4-*, D5-01, D6-04, D6-05, D7-04, D7-05) and S1-05 show the sample
  * company's own logo and brown brand color (white-label branding).
- * Spanish pages use the same screen in Spanish from kit/screenshots/product-flows-es when there is
- * one (every product-flows screen has one; the admin-*.png screens don't yet).
+ * Spanish pages use the same screen in Spanish when there is one: product-flows-es/ (every
+ * product-flows screen) and admin-es/ (some of the admin-*.png crops).
  */
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
@@ -147,6 +147,26 @@ export const screens = {
     alt: "DrainBid admin site setting a job's target week before it's on a route",
     altEs: 'El sitio de la oficina de DrainBid fijando la semana objetivo de un trabajo antes de que esté en una ruta',
   },
+  'admin-business-overview': {
+    kind: 'desktop',
+    alt: "DrainBid dashboard's How it's going tiles: new leads, win and close rates, approved estimates, completed work and hours for the last 30 days",
+    altEs: 'Los recuadros de Cómo va el negocio en el panel de DrainBid: prospectos nuevos, tasas de éxito y de cierre, cotizaciones aprobadas, trabajo terminado y horas de los últimos 30 días',
+  },
+  'admin-stops-under-target': {
+    kind: 'desktop',
+    alt: 'DrainBid dashboard card of stops under the $60 hourly target, with two weekly stops to reprice and a suggested price for each',
+    altEs: 'Tarjeta del panel de DrainBid con las paradas debajo de la meta de $60 por hora, dos paradas semanales para ajustar precio y el precio sugerido para cada una',
+  },
+  'admin-rate-audit': {
+    kind: 'desktop',
+    alt: 'DrainBid rate audit listing recurring customers from lowest to highest $/hr, with two flagged to reprice or drop',
+    altEs: 'Auditoría de tarifas de DrainBid con los clientes recurrentes del $/h más bajo al más alto, dos marcados para ajustar precio o dejar',
+  },
+  'admin-stop-rate-badges': {
+    kind: 'desktop',
+    alt: "A crew's day route in DrainBid with a green $85/hr badge on one stop and a yellow $57/hr low margin badge on the next",
+    altEs: 'La ruta del día de una cuadrilla en DrainBid con un indicador verde de $85/h en una parada y uno amarillo de $57/h, margen bajo, en la siguiente',
+  },
   'admin-quickbooks-two-way': {
     kind: 'desktop',
     alt: 'DrainBid admin site QuickBooks two-way sync settings, with a customer match to review',
@@ -156,14 +176,15 @@ export const screens = {
 
 export type ScreenId = keyof typeof screens;
 
-const SPANISH_DIR = '/product-flows-es/';
+/** Spanish screens live in a folder ending in -es (product-flows-es/, admin-es/). */
+const SPANISH_DIR = /-es\//;
 
 /** A screen's image and alt text in a language: the Spanish screenshot on Spanish pages, when there is one. */
 export function screen(id: ScreenId, lang: Lang = 'en') {
   const paths = Object.keys(files).filter((p) => p.endsWith(`/${id}.png`));
-  const english = paths.find((p) => !p.includes(SPANISH_DIR));
+  const english = paths.find((p) => !SPANISH_DIR.test(p));
   if (!english) throw new Error(`Screenshot ${id}.png isn't in kit/screenshots`);
-  const path = (lang === 'es' && paths.find((p) => p.includes(SPANISH_DIR))) || english;
+  const path = (lang === 'es' && paths.find((p) => SPANISH_DIR.test(p))) || english;
   const { alt, altEs, kind } = screens[id] as Screen;
   return { src: files[path].default, alt: lang === 'es' ? altEs : alt, kind };
 }

@@ -53,5 +53,4 @@ The Spanish copy uses "usted" and the app's own words (`packages/i18n` in the ap
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
 - Privacy, terms and SMS terms text. The pages exist as noindex placeholders, left out of the sitemap.
 - A Spanish speaker's review of the Spanish copy.
-- Reports page screenshots (Rate audit, Dashboard).
 - Hosting and deploy.
