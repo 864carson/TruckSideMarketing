@@ -22,6 +22,12 @@ const pagePairs: { en: string; es: string }[] = [
   { en: '/features/crew-app', es: '/es/funciones/app-de-la-cuadrilla' },
   { en: '/features/reports', es: '/es/funciones/reportes' },
   { en: '/features/all', es: '/es/funciones/todas' },
+  { en: '/resources', es: '/es/recursos' },
+  { en: '/switch', es: '/es/cambiarse' },
+  { en: '/customers', es: '/es/clientes' },
+  { en: '/legal/privacy', es: '/es/legal/privacidad' },
+  { en: '/legal/terms', es: '/es/legal/terminos' },
+  { en: '/legal/sms-terms', es: '/es/legal/terminos-sms' },
 ];
 
 /** "/pricing/" and "/pricing" are the same page. */
@@ -58,7 +64,6 @@ export const ui = {
     footerCompany: 'Company',
     footerSupport: 'Support',
     footerHelp: 'Help and guides',
-    footerEnglishOnly: '',
     finalCtaTitle: 'Send your next bid from the driveway',
     finalCtaLead: 'Free Starter is $0 a month. Sign up with Google or GitHub and send your first estimate today.',
     comparePlans: 'Compare plans',
@@ -97,7 +102,6 @@ export const ui = {
     footerCompany: 'Empresa',
     footerSupport: 'Ayuda',
     footerHelp: 'Ayuda y guías',
-    footerEnglishOnly: 'Por ahora, la página principal, las funciones y los precios están en español. Las demás páginas están en inglés.',
     finalCtaTitle: 'Envíe su próxima cotización desde la entrada',
     finalCtaLead: 'Free Starter cuesta $0 al mes. Regístrese con Google o GitHub y envíe su primera cotización hoy.',
     comparePlans: 'Compare los planes',
