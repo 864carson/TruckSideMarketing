@@ -1,0 +1,38 @@
+---
+/** Scheduling in Spanish: the same sections as src/pages/features/scheduling.astro. Keep the two in step. */
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureBlock from '../../../components/FeatureBlock.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import { launch } from '../../../config/site';
+---
+
+<Base title="Agenda y cuadrillas" description="Tablero de agenda, rutas del día y días de lluvia con un toque, con registros del 811 y permisos para la cuadrilla, para contratistas de drenaje y jardinería.">
+  <Hero tone="light" eyebrow="Agenda y cuadrillas" screen="D8-02" secondary={{ href: '/es/precios', label: 'Vea los precios' }}>
+    <Fragment slot="headline">¿Día de lluvia? Muévalo en 3 toques.</Fragment>
+    <Fragment slot="subhead">Mueva la ruta de todo un día a otra fecha y avise por mensaje a cada cliente, desde su teléfono.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="El día de cada cuadrilla en un tablero" screen="D1-01" plan="Free Starter">
+      <p>Asigne trabajos a cuadrillas y rutas del día, y arrastre las paradas para ordenarlas. Crew Pro reordena un día en la ruta más rápida con tiempos de manejo reales, con un toque.</p>
+    </FeatureBlock>
+    {launch.customerScheduleUpdates && (
+      <FeatureBlock title="Menos llamadas de '¿cuándo vienen?'" screen="admin-customer-updates-log" flip plan="Solo Founder">
+        <p>Cuando entra el depósito, el cliente recibe una confirmación de la reserva por mensaje y por correo. Después DrainBid envía mensajes de que el trabajo "sigue en la agenda", una lista para preparar el sitio la semana anterior, una confirmación 1 a 2 días antes con la hora de inicio y el pronóstico, y el mensaje "En camino" de su cuadrilla con la hora estimada de llegada.</p>
+        <p class="muted">Usted pone la fecha o una semana objetivo; los mensajes la siguen. Se envían de 9 a. m. a 6 p. m. en su hora, nunca después de un STOP. Los pronósticos son solo para EE. UU. La confirmación de la reserva está en todos los planes.</p>
+      </FeatureBlock>
+    )}
+    <FeatureBlock title="Las marcas del 811 registradas antes de excavar" screen="D2-04" flip={!launch.customerScheduleUpdates} plan="Solo Founder">
+      <p>La cuadrilla registra el ticket del 811 y fotografía el sitio y las marcas desde cada ángulo. Las fotos llevan sello y el propietario recibe un reporte inicial. En Crew Pro, la cuadrilla no puede empezar el trabajo hasta completar el registro.</p>
+    </FeatureBlock>
+    <FeatureBlock title="La cuadrilla ve el trabajo, no sus márgenes" flip={launch.customerScheduleUpdates} plan="Todos los planes">
+      <p>Los costos y márgenes están ocultos para los miembros de la cuadrilla en todos los planes. Crew Pro le deja cambiar lo que cada rol puede ver y hacer.</p>
+    </FeatureBlock>
+    <FeatureBlock title="De aprobado a movilizado" plan="Crew Pro" flip={!launch.customerScheduleUpdates}>
+      <p>La lista de arranque de producción cubre el contrato, el calendario de pagos, los permisos, el equipo, los materiales y el plano del sitio. El historial de la agenda muestra quién programó, movió o fijó cada parada, y cuándo.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

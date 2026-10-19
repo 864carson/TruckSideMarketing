@@ -1,0 +1,32 @@
+---
+/** Reports in Spanish: the same sections as src/pages/features/reports.astro. Keep the two in step. */
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureBlock from '../../../components/FeatureBlock.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+---
+
+<!-- No screenshots of the Rate audit or Dashboard yet (kit/brief/site-plan-and-app-links.md). Add them when captured. -->
+<Base title="Reportes de rentabilidad por trabajo" description="Vea el $/h de cada trabajo contra su tarifa objetivo, el costeo del trabajo contra la cotización y qué clientes recurrentes conviene subir de precio.">
+  <Hero tone="light" eyebrow="Reportes" secondary={{ href: '/es/precios', label: 'Vea los precios' }}>
+    <Fragment slot="headline">Sepa qué trabajos dejan ganancia</Fragment>
+    <Fragment slot="subhead">Vea cuánto ganó cada trabajo por hora contra su objetivo, y qué conviene subir de precio.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="$/h en cada trabajo" plan="Solo Founder">
+      <p>La cuadrilla toca el cronómetro del trabajo, y cada trabajo recibe un indicador de $/h contra su tarifa por hora objetivo. Una tarjeta en el panel muestra las paradas bajo el objetivo y las paradas semanales que conviene subir de precio.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Lo cotizado contra lo que de verdad tomó" flip plan="Solo Founder">
+      <p>El costeo del trabajo pone los costos estimados junto a lo que se gastó, y las horas de mano de obra cotizadas junto a las reales.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Encuentre las paradas que pierden dinero" plan="Crew Pro">
+      <p>La auditoría de tarifas muestra qué clientes recurrentes ganan menos que su tarifa por hora objetivo, y qué conviene subir de precio o dejar.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Su negocio de un vistazo" flip plan="Todos los planes">
+      <p>El panel muestra prospectos, tasas de éxito, cotizaciones aprobadas y trabajo terminado de los últimos 7, 30 o 90 días, además de lo que espera respuesta de los clientes.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

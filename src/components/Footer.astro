@@ -37,7 +37,6 @@ const help = localizeLink({ href: '/resources', label: s.footerHelp }, lang);
       <p class="muted">© {year} DrainBid</p>
       <ul>{local(footerNav.legal).map((l) => <li><a href={l.href} hreflang={l.hreflang}>{l.label}</a></li>)}</ul>
     </div>
-    {s.footerEnglishOnly && <p class="muted site-footer__note">{s.footerEnglishOnly}</p>}
   </div>
 </footer>
 
@@ -97,9 +96,6 @@ const help = localizeLink({ href: '/resources', label: s.footerHelp }, lang);
     margin-top: var(--db-space-xxl);
     padding-top: var(--db-space-lg);
     border-top: 1px solid var(--db-border);
-  }
-  .site-footer__note {
-    margin: var(--db-space-lg) 0 0;
   }
   .site-footer__bottom p {
     margin: 0;

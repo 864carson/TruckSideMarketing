@@ -24,8 +24,8 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/styles/global.css` | Imports `kit/design-tokens/tokens.css` and the self-hosted fonts from `kit/fonts` |
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
 | `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal placeholders, 404 |
-| `src/pages/es/` | Spanish Home (`/es`) and Pricing (`/es/precios`) |
-| `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features in Spanish |
+| `src/pages/es/` | Every page in Spanish, under `/es` with Spanish slugs (`/es/precios`, `/es/funciones/...`, `/es/recursos`, `/es/cambiarse`, `/es/clientes`, `/es/legal/...`). The 404 is one page in both languages |
+| `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features and every feature (`features.es.ts`) in Spanish |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
 ## Launch switches
@@ -41,11 +41,10 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 
 ## Spanish pages
 
-Spanish pages live under `/es` with Spanish slugs. To translate another page:
+Every page has a Spanish version under `/es` with a Spanish slug; each Spanish page names its English page at the top, and the two are kept in step. To add a page:
 
-1. Add `src/pages/es/<slug>.astro` with the same sections as the English page.
-2. Add the pair to `pagePairs` in `src/i18n/index.ts`. That adds the `hreflang` links, points the header's language switch at it, and makes Spanish nav links go to it.
-3. Update the footer note (`footerEnglishOnly`) that lists the pages in Spanish.
+1. Add the English page and `src/pages/es/<slug>.astro` with the same sections.
+2. Add the pair to `pagePairs` in `src/i18n/index.ts`. That adds the `hreflang` links, points the header's language switch at it, and makes Spanish nav links go to it. Until a page has a pair, Spanish pages link to the English one with `hreflang="en"`.
 
 The Spanish copy uses "usted" and the app's own words (`packages/i18n` in the app repo): cotización, cuadrilla, lista de precios, puestos. Plan names stay in English. Screenshots on Spanish pages come from `kit/screenshots/product-flows-es` (the app in Spanish), with Spanish alt text (`altEs`) from `src/lib/screens.ts`.
 
