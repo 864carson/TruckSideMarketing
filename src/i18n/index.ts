@@ -15,6 +15,13 @@ export const langs: Lang[] = ['en', 'es'];
 const pagePairs: { en: string; es: string }[] = [
   { en: '/', es: '/es' },
   { en: '/pricing', es: '/es/precios' },
+  { en: '/features', es: '/es/funciones' },
+  { en: '/features/estimates', es: '/es/funciones/cotizaciones' },
+  { en: '/features/payments', es: '/es/funciones/pagos' },
+  { en: '/features/scheduling', es: '/es/funciones/agenda' },
+  { en: '/features/crew-app', es: '/es/funciones/app-de-la-cuadrilla' },
+  { en: '/features/reports', es: '/es/funciones/reportes' },
+  { en: '/features/all', es: '/es/funciones/todas' },
 ];
 
 /** "/pricing/" and "/pricing" are the same page. */
@@ -90,7 +97,7 @@ export const ui = {
     footerCompany: 'Empresa',
     footerSupport: 'Ayuda',
     footerHelp: 'Ayuda y guías',
-    footerEnglishOnly: 'Por ahora, solo la página principal y los precios están en español. Las demás páginas están en inglés.',
+    footerEnglishOnly: 'Por ahora, la página principal, las funciones y los precios están en español. Las demás páginas están en inglés.',
     finalCtaTitle: 'Envíe su próxima cotización desde la entrada',
     finalCtaLead: 'Free Starter cuesta $0 al mes. Regístrese con Google o GitHub y envíe su primera cotización hoy.',
     comparePlans: 'Compare los planes',

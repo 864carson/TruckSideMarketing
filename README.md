@@ -24,8 +24,8 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/styles/global.css` | Imports `kit/design-tokens/tokens.css` and the self-hosted fonts from `kit/fonts` |
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
 | `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal placeholders, 404 |
-| `src/pages/es/` | Spanish Home (`/es`) and Pricing (`/es/precios`) |
-| `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features in Spanish |
+| `src/pages/es/` | Spanish Home (`/es`), Pricing (`/es/precios`) and Features (`/es/funciones`, the five feature pages and every feature) |
+| `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features and every feature (`features.es.ts`) in Spanish |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
 ## Launch switches

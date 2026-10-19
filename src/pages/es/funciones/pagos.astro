@@ -1,0 +1,41 @@
+---
+/** Payments in Spanish: the same sections as src/pages/features/payments.astro. Keep the two in step. */
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureBlock from '../../../components/FeatureBlock.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import { launch } from '../../../config/site';
+---
+
+<Base title="Cobros y depósitos por mensaje para contratistas" description="Cobre depósitos cuando el cliente firma, envíe la factura final por mensaje con fotos del trabajo terminado y guarde tarjetas para las paradas recurrentes.">
+  <Hero tone="light" eyebrow="Pagos" screen="D4-03" secondary={{ href: '/es/precios', label: 'Vea los precios' }}>
+    <Fragment slot="headline">Cobre el día que termina</Fragment>
+    <Fragment slot="subhead">Depósitos al firmar, facturas por mensaje y tarjetas guardadas para las paradas de cada semana.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Depósito y firma en un solo paso" screen="D4-02" plan="Free Starter">
+      <p>Su cliente firma la cotización en su teléfono, escrita o dibujada, y paga el depósito con tarjeta en la misma página. Es 50% por defecto, y usted lo puede cambiar.</p>
+    </FeatureBlock>
+    <FeatureBlock title="La factura muestra el trabajo terminado" screen="D7-04" flip plan="Free Starter">
+      <p>Complete el trabajo con fotos y el cliente recibe la factura por mensaje. Ve el trabajo, da su visto bueno y paga.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Trabajo extra, aprobado antes de excavar" screen="D6-05" plan="Solo Founder">
+      <p>¿Encontró raíces o roca? Envíe por mensaje una orden de cambio con foto y precio. El cliente la aprueba con un toque, y no hay discusiones al final.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Tarjetas guardadas y temporadas prepagadas" flip plan="Solo Founder">
+      <p>Envíe al cliente un enlace para guardar su tarjeta y cóbrele cada visita. O venda una temporada de visitas por adelantado, con el descuento que usted elija.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Su contabilidad, sin volver a escribir" plan="Solo Founder">
+      <p>Los pagos y los depósitos de Stripe se registran solos en QuickBooks Online. En todos los planes, exporte sus cuentas en CSV o Excel, con las comisiones del procesador en líneas aparte.</p>
+    </FeatureBlock>
+    {launch.quickbooksTwoWay && (
+      <FeatureBlock title="QuickBooks y DrainBid siempre iguales" screen="admin-quickbooks-two-way" flip plan="Crew Pro">
+        <p>Los clientes y los conceptos de la lista de precios se sincronizan en ambos sentidos. Las facturas de DrainBid pasan a ser facturas de QuickBooks con sus pagos aplicados, y un cheque registrado en QuickBooks marca la factura de DrainBid como pagada.</p>
+        <p class="muted">Se sincroniza cada pocos minutos. Los cambios y anulaciones de facturas hechos en QuickBooks no regresan, y borrar algo en un lado no lo borra en el otro.</p>
+      </FeatureBlock>
+    )}
+  </div>
+
+  <FinalCta />
+</Base>

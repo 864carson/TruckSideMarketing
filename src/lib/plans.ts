@@ -8,6 +8,7 @@ import featuresData from '../../kit/data/features.json';
 import { heldBackFeatureKeys } from '../config/site';
 import type { Lang } from '../i18n';
 import { planFeaturesEs } from '../i18n/plan-features.es';
+import { appsEs, areasEs, featuresEs } from '../i18n/features.es';
 
 export type Plan = (typeof plansData.plans)[number];
 export type PlanFeature = (typeof planFeaturesData.planFeatures)[number];
@@ -45,6 +46,16 @@ export const featuresForPlan = (planKey: string, lang: Lang = 'en'): PlanFeature
 };
 
 export const features: Feature[] = featuresData.features.filter((f) => f.built && shown(f.feature));
+
+/** Every feature, with Spanish names, descriptions, apps and areas on Spanish pages. */
+export const featuresFor = (lang: Lang): Feature[] => {
+  if (lang === 'en') return features;
+  return features.map((f) => {
+    const es = featuresEs[f.id];
+    if (!es) console.warn(`No Spanish for feature ${f.id} "${f.name}": add it to src/i18n/features.es.ts`);
+    return { ...f, name: es?.[0] ?? f.name, description: es?.[1] ?? f.description, app: appsEs[f.app] ?? f.app, area: areasEs[f.area] ?? f.area };
+  });
+};
 
 /** Whole dollars, as marketing headlines use them: $0, $39, $1,200. */
 export const dollars = (amount: number) => `$${amount.toLocaleString('en-US')}`;
