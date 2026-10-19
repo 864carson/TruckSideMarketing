@@ -24,6 +24,8 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/styles/global.css` | Imports `kit/design-tokens/tokens.css` and the self-hosted fonts from `kit/fonts` |
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
 | `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal placeholders, 404 |
+| `src/pages/es/` | Spanish Home (`/es`) and Pricing (`/es/precios`) |
+| `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features in Spanish |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
 ## Launch switches
@@ -37,11 +39,20 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
 
+## Spanish pages
+
+Spanish pages live under `/es` with Spanish slugs. To translate another page:
+
+1. Add `src/pages/es/<slug>.astro` with the same sections as the English page.
+2. Add the pair to `pagePairs` in `src/i18n/index.ts`. That adds the `hreflang` links, points the header's language switch at it, and makes Spanish nav links go to it.
+3. Update the footer note (`footerEnglishOnly`) that lists the pages in Spanish.
+
+The Spanish copy uses "usted" and the app's own words (`packages/i18n` in the app repo): cotización, cuadrilla, lista de precios, puestos. Plan names stay in English. Screenshot alt text has a Spanish version (`altEs`) in `src/lib/screens.ts`.
+
 ## Still to do
 
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
 - Privacy, terms and SMS terms text. The pages exist as noindex placeholders, left out of the sitemap.
-- Spanish pages (at least Home and Pricing).
-- Screenshots in DrainBid's own colors. The kit's screens show the sample company's brown chrome.
+- A Spanish speaker's review of the Spanish copy, and Spanish screenshots (the kit's screens are of the app in English).
 - Reports page screenshots (Rate audit, Dashboard).
 - Hosting and deploy.
