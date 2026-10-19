@@ -2,57 +2,189 @@
  * Product screenshots from kit/screenshots, with their alt text.
  * Only screens listed here can be used on the site, so every one has alt text and
  * the ones the kit says not to publish (S1-03, S1-11) can't slip in.
- * Sample data: "Acme Drainage", Knoxville TN. The app chrome is the sample company's brown.
+ * Sample data: "Acme Drainage", Knoxville TN. The app chrome is DrainBid Dark Slate. The homeowner
+ * pages and company website (D4-*, D5-01, D6-04, D6-05, D7-04, D7-05) and S1-05 show the sample
+ * company's own logo and brown brand color (white-label branding).
+ * Spanish pages use the same screen in Spanish when there is one: product-flows-es/ (every
+ * product-flows screen) and admin-es/ (some of the admin-*.png crops).
  */
 import type { ImageMetadata } from 'astro';
+import type { Lang } from '../i18n';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../kit/screenshots/**/*.png', { eager: true });
 
-type Screen = { alt: string; kind: 'phone' | 'desktop' };
+/** `altEs` is the alt text on Spanish pages. */
+type Screen = { alt: string; altEs: string; kind: 'phone' | 'desktop' };
 
 export const screens = {
-  'D3-03': { kind: 'phone', alt: 'DrainBid crew app taking off a 40 ft downspout extension trench, with depth and width in inches' },
-  'D3-04': { kind: 'phone', alt: 'DrainBid crew app pricing the labor for a new estimate' },
-  'D3-05': { kind: 'phone', alt: 'DrainBid crew app reviewing a quote before texting it to the customer' },
-  'D4-01': { kind: 'phone', alt: "A homeowner's estimate page, opened from a text from Acme Drainage" },
-  'D4-02': { kind: 'phone', alt: 'A homeowner signing an estimate on their phone' },
-  'D4-03': { kind: 'phone', alt: 'A homeowner paying the deposit by card on the estimate page' },
-  'D5-01': { kind: 'desktop', alt: "Acme Drainage's company website with the Request a bid form" },
-  'D5-04': { kind: 'desktop', alt: 'DrainBid admin site estimate with line items, cost, markup and margin' },
-  'D5-06': { kind: 'desktop', alt: 'DrainBid admin site sending a quote to the customer by text' },
-  'D1-01': { kind: 'phone', alt: "DrainBid crew app showing today's route of stops" },
-  'D1-02': { kind: 'phone', alt: 'DrainBid crew app clock in screen' },
-  'D1-03': { kind: 'phone', alt: 'DrainBid crew app with the job timer running on a stop' },
-  'D2-03': { kind: 'phone', alt: 'DrainBid crew app recording the 811 ticket number before digging' },
-  'D2-04': { kind: 'phone', alt: 'DrainBid crew app with photos of the 811 utility marks from each angle' },
-  'D2-06': { kind: 'phone', alt: 'DrainBid crew app starting a job after the site log is saved' },
-  'D6-02': { kind: 'phone', alt: 'DrainBid crew app pricing a change order with a photo of the extra work' },
-  'D6-05': { kind: 'phone', alt: 'A homeowner approving a photo change order on their phone' },
-  'D7-03': { kind: 'phone', alt: 'DrainBid crew app completing a job with photos' },
-  'D7-04': { kind: 'phone', alt: "A homeowner's bill with completion photos and a pay button" },
-  'D7-05': { kind: 'phone', alt: 'A homeowner signing off on finished work' },
-  'D8-02': { kind: 'phone', alt: "DrainBid crew app moving a whole day's route to a rain date" },
-  'S1-05': { kind: 'desktop', alt: 'DrainBid admin site settings for the company logo and colors' },
-  'S1-14': { kind: 'phone', alt: 'DrainBid crew app importing customers from Jobber' },
+  'D3-03': {
+    kind: 'phone',
+    alt: 'DrainBid crew app taking off a 40 ft downspout extension trench, with depth and width in inches',
+    altEs: 'App de la cuadrilla de DrainBid midiendo una zanja de 40 pies para extender un bajante, con la profundidad y el ancho en pulgadas',
+  },
+  'D3-04': {
+    kind: 'phone',
+    alt: 'DrainBid crew app pricing the labor for a new estimate',
+    altEs: 'App de la cuadrilla de DrainBid poniendo precio a la mano de obra de una nueva cotización',
+  },
+  'D3-05': {
+    kind: 'phone',
+    alt: 'DrainBid crew app reviewing a quote before texting it to the customer',
+    altEs: 'App de la cuadrilla de DrainBid revisando una cotización antes de enviarla por mensaje al cliente',
+  },
+  'D4-01': {
+    kind: 'phone',
+    alt: "A homeowner's estimate page, opened from a text from Acme Drainage",
+    altEs: 'La página de la cotización de un cliente, abierta desde un mensaje de Acme Drainage',
+  },
+  'D4-02': {
+    kind: 'phone',
+    alt: 'A homeowner\'s estimate on their phone, signed and accepted',
+    altEs: 'La cotización de un cliente en su teléfono, firmada y aceptada',
+  },
+  'D4-03': {
+    kind: 'phone',
+    alt: 'A homeowner paying the deposit by card on the estimate page',
+    altEs: 'Un cliente pagando el depósito con tarjeta en la página de la cotización',
+  },
+  'D5-01': {
+    kind: 'desktop',
+    alt: "Acme Drainage's company website with the Request a bid form",
+    altEs: 'El sitio web de Acme Drainage con el formulario para pedir una cotización',
+  },
+  'D5-04': {
+    kind: 'desktop',
+    alt: 'DrainBid admin site estimate with line items, cost, markup and margin',
+    altEs: 'Cotización en el sitio de la oficina de DrainBid, con conceptos, costo, recargo y margen',
+  },
+  'D5-06': {
+    kind: 'desktop',
+    alt: 'DrainBid admin site sending a quote to the customer by text',
+    altEs: 'El sitio de la oficina de DrainBid enviando una cotización al cliente por mensaje',
+  },
+  'D1-01': {
+    kind: 'phone',
+    alt: "DrainBid crew app showing today's route of stops",
+    altEs: 'App de la cuadrilla de DrainBid con la ruta de paradas de hoy',
+  },
+  'D1-02': {
+    kind: 'phone',
+    alt: 'DrainBid crew app clock in screen',
+    altEs: 'Pantalla para registrar la entrada en la app de la cuadrilla de DrainBid',
+  },
+  'D1-03': {
+    kind: 'phone',
+    alt: 'DrainBid crew app with the job timer running on a stop',
+    altEs: 'App de la cuadrilla de DrainBid con el cronómetro del trabajo corriendo en una parada',
+  },
+  'D2-03': {
+    kind: 'phone',
+    alt: 'DrainBid crew app recording the 811 ticket number before digging',
+    altEs: 'App de la cuadrilla de DrainBid registrando el número de ticket del 811 antes de excavar',
+  },
+  'D2-04': {
+    kind: 'phone',
+    alt: 'DrainBid crew app with photos of the 811 utility marks from each angle',
+    altEs: 'App de la cuadrilla de DrainBid con fotos de las marcas de servicios públicos del 811 desde cada ángulo',
+  },
+  'D2-06': {
+    kind: 'phone',
+    alt: 'DrainBid crew app starting a job after the site log is saved',
+    altEs: 'App de la cuadrilla de DrainBid empezando un trabajo después de guardar el registro del sitio',
+  },
+  'D6-02': {
+    kind: 'phone',
+    alt: 'DrainBid crew app pricing a change order with a photo of the extra work',
+    altEs: 'App de la cuadrilla de DrainBid poniendo precio a una orden de cambio con una foto del trabajo extra',
+  },
+  'D6-05': {
+    kind: 'phone',
+    alt: 'A homeowner approving a photo change order on their phone',
+    altEs: 'Un cliente aprobando en su teléfono una orden de cambio con foto',
+  },
+  'D7-03': {
+    kind: 'phone',
+    alt: 'DrainBid crew app completing a job with photos',
+    altEs: 'App de la cuadrilla de DrainBid completando un trabajo con fotos',
+  },
+  'D7-04': {
+    kind: 'phone',
+    alt: "A homeowner's bill with completion photos and the balance due",
+    altEs: 'La factura de un cliente con fotos del trabajo terminado y el saldo pendiente',
+  },
+  'D7-05': {
+    kind: 'phone',
+    alt: 'A homeowner signing off on finished work',
+    altEs: 'Un cliente dando su visto bueno al trabajo terminado',
+  },
+  'D8-02': {
+    kind: 'phone',
+    alt: "DrainBid crew app moving a whole day's route to a rain date",
+    altEs: 'App de la cuadrilla de DrainBid moviendo la ruta de todo un día a otra fecha por lluvia',
+  },
+  'S1-05': {
+    kind: 'desktop',
+    alt: 'DrainBid admin site settings for the company logo and colors',
+    altEs: 'Configuración del logo y los colores de la empresa en el sitio de la oficina de DrainBid',
+  },
+  'S1-14': {
+    kind: 'phone',
+    alt: 'DrainBid crew app importing customers from Jobber',
+    altEs: 'App de la cuadrilla de DrainBid importando clientes desde Jobber',
+  },
   'admin-customer-updates-log': {
     kind: 'desktop',
     alt: 'DrainBid admin site job page listing the booking and "still on the schedule" texts a customer got',
+    altEs: 'Página de un trabajo en el sitio de la oficina de DrainBid con los mensajes de reserva y de "sigue en la agenda" que recibió un cliente',
   },
   'admin-schedule-update-settings': {
     kind: 'desktop',
     alt: 'DrainBid admin site settings for customer schedule updates: on or off, usual start time, time zone and how often',
+    altEs: 'Configuración de los avisos de la agenda en el sitio de la oficina de DrainBid: activados o no, hora de inicio habitual, zona horaria y frecuencia',
   },
-  'admin-target-week': { kind: 'desktop', alt: "DrainBid admin site setting a job's target week before it's on a route" },
+  'admin-target-week': {
+    kind: 'desktop',
+    alt: "DrainBid admin site setting a job's target week before it's on a route",
+    altEs: 'El sitio de la oficina de DrainBid fijando la semana objetivo de un trabajo antes de que esté en una ruta',
+  },
+  'admin-business-overview': {
+    kind: 'desktop',
+    alt: "DrainBid dashboard's How it's going tiles: new leads, win and close rates, approved estimates, completed work and hours for the last 30 days",
+    altEs: 'Los recuadros de Cómo va el negocio en el panel de DrainBid: prospectos nuevos, tasas de éxito y de cierre, cotizaciones aprobadas, trabajo terminado y horas de los últimos 30 días',
+  },
+  'admin-stops-under-target': {
+    kind: 'desktop',
+    alt: 'DrainBid dashboard card of stops under the $60 hourly target, with two weekly stops to reprice and a suggested price for each',
+    altEs: 'Tarjeta del panel de DrainBid con las paradas debajo de la meta de $60 por hora, dos paradas semanales para ajustar precio y el precio sugerido para cada una',
+  },
+  'admin-rate-audit': {
+    kind: 'desktop',
+    alt: 'DrainBid rate audit listing recurring customers from lowest to highest $/hr, with two flagged to reprice or drop',
+    altEs: 'Auditoría de tarifas de DrainBid con los clientes recurrentes del $/h más bajo al más alto, dos marcados para ajustar precio o dejar',
+  },
+  'admin-stop-rate-badges': {
+    kind: 'desktop',
+    alt: "A crew's day route in DrainBid with a green $85/hr badge on one stop and a yellow $57/hr low margin badge on the next",
+    altEs: 'La ruta del día de una cuadrilla en DrainBid con un indicador verde de $85/h en una parada y uno amarillo de $57/h, margen bajo, en la siguiente',
+  },
   'admin-quickbooks-two-way': {
     kind: 'desktop',
     alt: 'DrainBid admin site QuickBooks two-way sync settings, with a customer match to review',
+    altEs: 'Configuración de la sincronización bidireccional con QuickBooks en el sitio de la oficina de DrainBid, con una coincidencia de cliente por revisar',
   },
 } satisfies Record<string, Screen>;
 
 export type ScreenId = keyof typeof screens;
 
-export function screen(id: ScreenId) {
-  const path = Object.keys(files).find((p) => p.endsWith(`/${id}.png`));
-  if (!path) throw new Error(`Screenshot ${id}.png isn't in kit/screenshots`);
-  return { src: files[path].default, ...(screens[id] as Screen) };
+/** Spanish screens live in a folder ending in -es (product-flows-es/, admin-es/). */
+const SPANISH_DIR = /-es\//;
+
+/** A screen's image and alt text in a language: the Spanish screenshot on Spanish pages, when there is one. */
+export function screen(id: ScreenId, lang: Lang = 'en') {
+  const paths = Object.keys(files).filter((p) => p.endsWith(`/${id}.png`));
+  const english = paths.find((p) => !SPANISH_DIR.test(p));
+  if (!english) throw new Error(`Screenshot ${id}.png isn't in kit/screenshots`);
+  const path = (lang === 'es' && paths.find((p) => SPANISH_DIR.test(p))) || english;
+  const { alt, altEs, kind } = screens[id] as Screen;
+  return { src: files[path].default, alt: lang === 'es' ? altEs : alt, kind };
 }

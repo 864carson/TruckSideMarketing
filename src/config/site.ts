@@ -37,31 +37,34 @@ export const heldBackFeatureKeys = new Set<string>([
   ...(launch.googleReviewRequests ? [] : ['google_review_requests']),
 ]);
 
-export const featurePages = [
-  { href: '/features/estimates', label: 'Estimates' },
-  { href: '/features/payments', label: 'Payments' },
-  { href: '/features/scheduling', label: 'Scheduling and crews' },
-  { href: '/features/crew-app', label: 'Crew app' },
-  { href: '/features/reports', label: 'Reports' },
+/** Links take an `es` label for Spanish pages (see src/i18n). */
+type NavLink = { href: string; label: string; es?: string };
+
+export const featurePages: NavLink[] = [
+  { href: '/features/estimates', label: 'Estimates', es: 'Cotizaciones' },
+  { href: '/features/payments', label: 'Payments', es: 'Pagos' },
+  { href: '/features/scheduling', label: 'Scheduling and crews', es: 'Agenda y cuadrillas' },
+  { href: '/features/crew-app', label: 'Crew app', es: 'App de la cuadrilla' },
+  { href: '/features/reports', label: 'Reports', es: 'Reportes' },
 ];
 
-export const mainNav = [
-  { href: '/features', label: 'Features' },
-  { href: '/pricing', label: 'Pricing' },
-  ...(launch.customerStories ? [{ href: '/customers', label: 'Customers' }] : []),
-  { href: '/resources', label: 'Resources' },
+export const mainNav: NavLink[] = [
+  { href: '/features', label: 'Features', es: 'Funciones' },
+  { href: '/pricing', label: 'Pricing', es: 'Precios' },
+  ...(launch.customerStories ? [{ href: '/customers', label: 'Customers', es: 'Clientes' }] : []),
+  { href: '/resources', label: 'Resources', es: 'Recursos' },
 ];
 
 export const footerNav = {
-  product: [...featurePages, { href: '/features/all', label: 'Every feature' }, { href: '/pricing', label: 'Pricing' }],
+  product: [...featurePages, { href: '/features/all', label: 'Every feature', es: 'Todas las funciones' }, { href: '/pricing', label: 'Pricing', es: 'Precios' }],
   company: [
-    ...(launch.customerStories ? [{ href: '/customers', label: 'Customers' }] : []),
-    { href: '/resources', label: 'Resources' },
-    { href: '/switch', label: 'Switch from Jobber or Yardbook' },
+    ...(launch.customerStories ? [{ href: '/customers', label: 'Customers', es: 'Clientes' }] : []),
+    { href: '/resources', label: 'Resources', es: 'Recursos' },
+    { href: '/switch', label: 'Switch from Jobber or Yardbook', es: 'Cámbiese desde Jobber o Yardbook' },
   ],
   legal: [
-    { href: '/legal/privacy', label: 'Privacy' },
-    { href: '/legal/terms', label: 'Terms' },
-    { href: '/legal/sms-terms', label: 'SMS terms' },
+    { href: '/legal/privacy', label: 'Privacy', es: 'Privacidad' },
+    { href: '/legal/terms', label: 'Terms', es: 'Términos' },
+    { href: '/legal/sms-terms', label: 'SMS terms', es: 'Términos de SMS' },
   ],
 };

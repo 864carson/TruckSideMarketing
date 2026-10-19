@@ -34,11 +34,11 @@ UT Orange #FF8200 (actions) · Dark Slate #1C242B · Night Slate #121826 · Off-
 2. When the iOS and Android apps will be in the stores (no badges until then).
 3. Privacy policy, terms and SMS terms text (none exist yet).
 4. Customer quotes and photos for the proof band (none yet; don't invent them).
-5. Screenshots in DrainBid's own colors: the sample company in these uses its own brown brand color.
+5. ~~Screenshots in DrainBid's own colors~~: done. The product-flow screens were re-run with `--no-branding` (all but the homeowner pages, the company website and S1-05, which show the white-label branding on purpose).
 6. When to headline QuickBooks two-way sync (Crew Pro). It's merged (PR #209); wait until it's deployed and run once against a real QuickBooks sandbox company. `brief/claims-and-compliance.md` says how to describe it.
 7. When to headline customer schedule updates. Built (PR #211); wait until it's merged and deployed. Good candidate for a home page block: "No more 'when are you coming?' calls."
 8. When to headline Google review requests. Built on the RightHandyman branch `ccr-fd15399f-v449lm`; wait until it's merged and deployed. Then capture screenshots of its settings card and the job page's Review request card.
 
 ## Keeping it current
 
-Pricing and features change in the app repo. To refresh: `src/config/subscriptionTiers.js` (prices), `src/lib/billing/featureGating.js` (which plan has what), `src/config/featureInventory.js` (the feature list), `assets/brand/`, `docs/style-guide/`, `packages/theme/`, and `node clickthrough/run.js` for new screenshots (`clickthrough/output/screens/`). DrainBid staff can also move features between plans on the admin site (Platform › Plan features), so check there before changing the pricing page.
+Pricing and features change in the app repo. To refresh: `src/config/subscriptionTiers.js` (prices), `src/lib/billing/featureGating.js` (which plan has what), `src/config/featureInventory.js` (the feature list), `assets/brand/`, `docs/style-guide/`, `packages/theme/`, and `node clickthrough/run.js` for new screenshots (`clickthrough/output/screens/`; add `--spanish` for the same screens in Spanish in `screens-es/`, which go in `screenshots/product-flows-es/`). DrainBid staff can also move features between plans on the admin site (Platform › Plan features), so check there before changing the pricing page.
