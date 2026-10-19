@@ -22,6 +22,8 @@ export const launch = {
   quickbooksTwoWay: false,
   /** PR #211: flip once merged and deployed. */
   customerScheduleUpdates: false,
+  /** Every plan, RightHandyman branch ccr-fd15399f-v449lm: flip once merged and deployed. */
+  googleReviewRequests: false,
   /** No customer quotes yet: keep the Customers page out of the nav until there are real ones. */
   customerStories: false,
   /** iOS and Android apps: no store badges until both are published. */
@@ -32,6 +34,7 @@ export const launch = {
 export const heldBackFeatureKeys = new Set<string>([
   ...(launch.quickbooksTwoWay ? [] : ['quickbooks_net_sync']),
   ...(launch.customerScheduleUpdates ? [] : ['customer_schedule_updates']),
+  ...(launch.googleReviewRequests ? [] : ['google_review_requests']),
 ]);
 
 export const featurePages = [

@@ -16,6 +16,7 @@ const everyPlan = [
   'Proof of insurance shown to customers',
   'Books export (CSV or Excel, with processor fees)',
   'Costs and margins hidden from crew members',
+  ...(launch.googleReviewRequests ? ['A Google review request texted at the end of every job'] : []),
 ];
 
 const faqs = [
@@ -45,6 +46,14 @@ const faqs = [
       ? 'Solo Founder posts payments and payout deposits to QuickBooks Online. Crew Pro adds two-way sync: customers, price book, invoices and payments kept the same in both apps.'
       : 'Solo Founder posts payments and payout deposits to QuickBooks Online. Every plan can export your books as CSV or Excel.',
   },
+  ...(launch.googleReviewRequests
+    ? [
+        {
+          q: 'Can DrainBid ask my customers for Google reviews?',
+          a: 'Yes, on every plan, Free Starter included. Add your Google review link in Settings and each customer gets one text asking for a review when you complete their job.',
+        },
+      ]
+    : []),
 ];
 ---
 

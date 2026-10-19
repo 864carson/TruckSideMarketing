@@ -19,6 +19,12 @@ import { launch } from '../../config/site';
     <FeatureBlock title="The bill shows the finished work" screen="D7-04" flip plan="Free Starter">
       <p>Complete the job with photos and the customer gets a bill by text. They see the work, sign off and pay.</p>
     </FeatureBlock>
+    {launch.googleReviewRequests && (
+      <FeatureBlock title="Ask for the review while they're happy" plan="Every plan" id="google-reviews">
+        <p>When you complete a job, DrainBid texts your customer a thank-you with a link to your Google review page. It goes out once per job, 2 hours later by default, in English or Spanish.</p>
+        <p class="muted">Turn it on in Settings with your Google review link. Texts go out between 9 AM and 6 PM, and never to a customer who replied STOP.</p>
+      </FeatureBlock>
+    )}
     <FeatureBlock title="Extra work, approved before you dig" screen="D6-05" plan="Solo Founder">
       <p>Hit roots or rock? Text a photo change order with the price. The customer approves it with one tap, so there's no argument at the end.</p>
     </FeatureBlock>
