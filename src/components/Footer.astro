@@ -1,8 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import { footerNav, links } from '../config/site';
+import { langFromPath, localizeLink, t } from '../i18n';
 
 const year = new Date().getFullYear();
+const lang = langFromPath(Astro.url.pathname);
+const s = t(lang);
+const local = (list: typeof footerNav.product) => list.map((l) => localizeLink(l, lang));
+const help = localizeLink({ href: '/resources', label: s.footerHelp }, lang);
 ---
 
 <footer class="site-footer">
@@ -10,28 +15,29 @@ const year = new Date().getFullYear();
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <Logo on="light" width={140} />
-        <p class="muted">Bid it before you leave the driveway, and get paid the day you finish.</p>
+        <p class="muted">{s.footerTagline}</p>
       </div>
-      <nav aria-label="Product">
-        <h2 class="eyebrow">Product</h2>
-        <ul>{footerNav.product.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <nav aria-label={s.footerProduct}>
+        <h2 class="eyebrow">{s.footerProduct}</h2>
+        <ul>{local(footerNav.product).map((l) => <li><a href={l.href} hreflang={l.hreflang}>{l.label}</a></li>)}</ul>
       </nav>
-      <nav aria-label="Company">
-        <h2 class="eyebrow">Company</h2>
-        <ul>{footerNav.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <nav aria-label={s.footerCompany}>
+        <h2 class="eyebrow">{s.footerCompany}</h2>
+        <ul>{local(footerNav.company).map((l) => <li><a href={l.href} hreflang={l.hreflang}>{l.label}</a></li>)}</ul>
       </nav>
-      <nav aria-label="Support">
-        <h2 class="eyebrow">Support</h2>
+      <nav aria-label={s.footerSupport}>
+        <h2 class="eyebrow">{s.footerSupport}</h2>
         <ul>
-          <li><a href={links.login}>Log in</a></li>
-          <li><a href="/resources">Help and guides</a></li>
+          <li><a href={links.login}>{s.logIn}</a></li>
+          <li><a href={help.href} hreflang={help.hreflang}>{help.label}</a></li>
         </ul>
       </nav>
     </div>
     <div class="site-footer__bottom">
       <p class="muted">© {year} DrainBid</p>
-      <ul>{footerNav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <ul>{local(footerNav.legal).map((l) => <li><a href={l.href} hreflang={l.hreflang}>{l.label}</a></li>)}</ul>
     </div>
+    {s.footerEnglishOnly && <p class="muted site-footer__note">{s.footerEnglishOnly}</p>}
   </div>
 </footer>
 
@@ -91,6 +97,9 @@ const year = new Date().getFullYear();
     margin-top: var(--db-space-xxl);
     padding-top: var(--db-space-lg);
     border-top: 1px solid var(--db-border);
+  }
+  .site-footer__note {
+    margin: var(--db-space-lg) 0 0;
   }
   .site-footer__bottom p {
     margin: 0;
