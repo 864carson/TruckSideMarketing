@@ -8,6 +8,14 @@ Notes before using them:
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
 
+## Spanish (product-flows-es/)
+
+The same 54 screens, same file names, with the app in Spanish: run 2026-10-19 with `node clickthrough/run.js --no-branding --spanish`. The homeowner pages, company website and S1-05 come from a branded `--spanish` run, like their English versions. The flows tap in English and switch each screen to Spanish for its picture, so the state on each screen is the same as in English.
+
+- The app's own text is in Spanish; the sample data the flows type (job names such as "French drain, back yard", price book items, the change order reason) stays in English. D3-05's text to Rosa is in English because it goes out in the customer's language.
+- S1-10 (upgrade dialog): the plan features list is still in English in the app.
+- The admin-*.png screens have no Spanish version yet.
+
 ## Best candidates for the site
 
 | File | Use |

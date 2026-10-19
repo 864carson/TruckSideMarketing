@@ -5,8 +5,11 @@
  * Sample data: "Acme Drainage", Knoxville TN. The app chrome is DrainBid Dark Slate. The homeowner
  * pages and company website (D4-*, D5-01, D6-04, D6-05, D7-04, D7-05) and S1-05 show the sample
  * company's own logo and brown brand color (white-label branding).
+ * Spanish pages use the same screen in Spanish from kit/screenshots/product-flows-es when there is
+ * one (every product-flows screen has one; the admin-*.png screens don't yet).
  */
 import type { ImageMetadata } from 'astro';
+import type { Lang } from '../i18n';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../kit/screenshots/**/*.png', { eager: true });
 
@@ -153,8 +156,14 @@ export const screens = {
 
 export type ScreenId = keyof typeof screens;
 
-export function screen(id: ScreenId) {
-  const path = Object.keys(files).find((p) => p.endsWith(`/${id}.png`));
-  if (!path) throw new Error(`Screenshot ${id}.png isn't in kit/screenshots`);
-  return { src: files[path].default, ...(screens[id] as Screen) };
+const SPANISH_DIR = '/product-flows-es/';
+
+/** A screen's image and alt text in a language: the Spanish screenshot on Spanish pages, when there is one. */
+export function screen(id: ScreenId, lang: Lang = 'en') {
+  const paths = Object.keys(files).filter((p) => p.endsWith(`/${id}.png`));
+  const english = paths.find((p) => !p.includes(SPANISH_DIR));
+  if (!english) throw new Error(`Screenshot ${id}.png isn't in kit/screenshots`);
+  const path = (lang === 'es' && paths.find((p) => p.includes(SPANISH_DIR))) || english;
+  const { alt, altEs, kind } = screens[id] as Screen;
+  return { src: files[path].default, alt: lang === 'es' ? altEs : alt, kind };
 }

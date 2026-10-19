@@ -47,12 +47,12 @@ Spanish pages live under `/es` with Spanish slugs. To translate another page:
 2. Add the pair to `pagePairs` in `src/i18n/index.ts`. That adds the `hreflang` links, points the header's language switch at it, and makes Spanish nav links go to it.
 3. Update the footer note (`footerEnglishOnly`) that lists the pages in Spanish.
 
-The Spanish copy uses "usted" and the app's own words (`packages/i18n` in the app repo): cotización, cuadrilla, lista de precios, puestos. Plan names stay in English. Screenshot alt text has a Spanish version (`altEs`) in `src/lib/screens.ts`.
+The Spanish copy uses "usted" and the app's own words (`packages/i18n` in the app repo): cotización, cuadrilla, lista de precios, puestos. Plan names stay in English. Screenshots on Spanish pages come from `kit/screenshots/product-flows-es` (the app in Spanish), with Spanish alt text (`altEs`) from `src/lib/screens.ts`.
 
 ## Still to do
 
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
 - Privacy, terms and SMS terms text. The pages exist as noindex placeholders, left out of the sitemap.
-- A Spanish speaker's review of the Spanish copy, and Spanish screenshots (the kit's screens are of the app in English).
+- A Spanish speaker's review of the Spanish copy.
 - Reports page screenshots (Rate audit, Dashboard).
 - Hosting and deploy.
