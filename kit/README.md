@@ -17,7 +17,7 @@ Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketin
 
 ## What changed in this version
 
-- **Google review requests (RightHandyman branch `ccr-fd15399f-v449lm`, 2026-10-19).** At the end of every project the customer gets one text with the company's Google review link, on every plan. Added to the product brief (pillar 2), pricing (Free Starter, so every plan), the feature list (3 new features, 134 in all), the site plan, and claims-and-compliance (no review gating or incentives, no promised results). No screenshot yet.
+- **Google review requests (RightHandyman branch `ccr-fd15399f-v449lm`, 2026-10-19).** At the end of every project the customer gets one text with the company's Google review link, on every plan. Added to the product brief (pillar 2), pricing (Free Starter, so every plan), the feature list (3 new features, 134 in all), the site plan, and claims-and-compliance (no review gating or incentives, no promised results). Two new admin screenshots, in English and Spanish (`admin-review-request-sent.png`, `admin-review-request-settings.png`).
 
 ### Earlier
 
@@ -37,7 +37,7 @@ UT Orange #FF8200 (actions) · Dark Slate #1C242B · Night Slate #121826 · Off-
 5. ~~Screenshots in DrainBid's own colors~~: done. The product-flow screens were re-run with `--no-branding` (all but the homeowner pages, the company website and S1-05, which show the white-label branding on purpose).
 6. When to headline QuickBooks two-way sync (Crew Pro). It's merged (PR #209); wait until it's deployed and run once against a real QuickBooks sandbox company. `brief/claims-and-compliance.md` says how to describe it.
 7. When to headline customer schedule updates. Built (PR #211); wait until it's merged and deployed. Good candidate for a home page block: "No more 'when are you coming?' calls."
-8. When to headline Google review requests. Built on the RightHandyman branch `ccr-fd15399f-v449lm`; wait until it's merged and deployed. Then capture screenshots of its settings card and the job page's Review request card.
+8. When to headline Google review requests. Built on the RightHandyman branch `ccr-fd15399f-v449lm`; wait until it's merged and deployed. Screenshots of its settings card and the job page's Review request card are in `screenshots/` and `screenshots/admin-es/`.
 
 ## Keeping it current
 

@@ -136,6 +136,9 @@ export const featuresEs: Record<string, [name: string, description: string]> = {
   F129: ['Avisos automáticos de la agenda', "'Sigue en la agenda' cada 7 a 10 días mientras falten 2 semanas o más para el inicio, la lista para preparar el sitio una semana antes (por mensaje y correo) y la confirmación 48 horas antes con la hora de inicio y el pronóstico del Servicio Meteorológico Nacional."],
   F130: ['En camino', 'El encargado de la cuadrilla toca En camino en una parada y el cliente recibe un mensaje con la hora estimada de llegada en minutos, según la ubicación del teléfono.'],
   F131: ['Semana objetivo y avisos al cliente', 'Ponga la semana en que debe empezar un trabajo antes de que esté en una ruta; vea cada aviso de la agenda que recibió el cliente y el que sigue.'],
+  F132: ['Solicitud de reseña en Google', 'Al terminar cada proyecto (2 horas después de completarlo por defecto, de 9 AM a 6 PM), el cliente recibe por mensaje el enlace a la página de reseñas de Google de la empresa, en inglés o español; una vez por trabajo, nunca después de STOP.'],
+  F133: ['Solicitudes de reseñas en Google', 'Active o desactive la solicitud automática de reseña, pegue el enlace de reseñas de Google y elija cuándo se envía y en qué idioma. Todos los planes.'],
+  F134: ['Solicitud de reseña', 'En un trabajo completado: cuándo sale o salió la solicitud de reseña, el mensaje, y Enviar ahora o Cancelar.'],
 };
 
 /** App and area names in features.json, in Spanish. */
