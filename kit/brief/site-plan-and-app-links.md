@@ -10,10 +10,10 @@ Suggested mapping of pages to content in this kit:
 |---|---|---|
 | Home | Promise, 4 pillars, proof band, pricing teaser, final CTA | D3-03 or D3-05 (hero, phone), D4-02, D1-01, D7-04 |
 | Features › Estimates | Pillar 1 | D3-03, D3-04, D3-05, D5-04, D5-06, D4-01 |
-| Features › Payments | Pillar 2, plus QuickBooks (one way on Solo Founder, two-way on Crew Pro) | D4-03, D7-04, D7-05, D6-05, admin-quickbooks-two-way.png |
+| Features › Payments | Pillar 2, plus QuickBooks (one way on Solo Founder, two-way on Crew Pro) and the Google review request at the end of every project (every plan) | D4-03, D7-04, D7-05, D6-05, admin-quickbooks-two-way.png, admin-review-request-sent.png |
 | Features › Scheduling and crews | Pillar 3, plus the automatic customer updates from deposit to first day (a strong "no more 'when are you coming?' calls" block) | D1-01, D8-02, D2-03, D2-04, D2-06, admin-customer-updates-log.png, admin-schedule-update-settings.png |
 | Features › Crew app | Offline, English/Spanish, big buttons | D1-01, D1-02, D1-03, D7-03 |
-| Features › Reports | Pillar 4 | (none yet: capture the Rate audit and Dashboard pages) |
+| Features › Reports | Pillar 4 | D9-01 to D9-03; crops: `../screenshots/admin-stops-under-target.png`, `admin-stop-rate-badges.png`, `admin-rate-audit.png`, `admin-business-overview.png` |
 | Pricing | `pricing-and-plans.md`, `../data/plans.json` | — |
 | Switching from Jobber/Yardbook | Import flow | S1-14 |
 

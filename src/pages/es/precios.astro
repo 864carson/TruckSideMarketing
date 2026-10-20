@@ -1,0 +1,105 @@
+---
+/** Pricing in Spanish: the same sections as src/pages/pricing.astro. Keep the two in step. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import PricingCards from '../../components/PricingCards.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
+import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat } from '../../lib/plans';
+
+const everyPlan = [
+  'Inglés y español en todo: app de la cuadrilla, oficina y páginas para clientes',
+  'App de la cuadrilla que funciona sin señal',
+  'Sitio web de su empresa con un formulario para pedir cotización',
+  'Mensajes de texto en ambos sentidos con sus clientes',
+  'Lista de precios y plantillas de cotización',
+  'Firmas electrónicas en cotizaciones y facturas',
+  'Comprobante de seguro visible para sus clientes',
+  'Exportación contable (CSV o Excel, con las comisiones del procesador de pagos)',
+  'Costos y márgenes ocultos para los miembros del equipo',
+  ...(launch.googleReviewRequests ? ['Una solicitud de reseña en Google por mensaje al terminar cada trabajo'] : []),
+];
+
+const faqs = [
+  {
+    q: '¿Cómo compro un plan de pago?',
+    a: 'Primero regístrese gratis. Los planes de pago se compran dentro de la app, en Configuración › Plan y facturación.',
+  },
+  {
+    q: '¿Qué pasa si falla un pago?',
+    a: `Su plan sigue funcionando durante ${paymentGracePeriodDays} días mientras actualiza su tarjeta.`,
+  },
+  {
+    q: '¿Qué pasa si paso de 25 clientes en Free Starter?',
+    a: 'Las solicitudes de cotización de su sitio web se siguen guardando, así que nunca pierde un cliente nuevo.',
+  },
+  {
+    q: '¿Puedo agregar más personas?',
+    a: `Solo Founder incluye 2 puestos y Crew Pro 5. Agregue más por ${dollars(extraSeat.monthlyPrice)}/mes cada uno.`,
+  },
+  {
+    q: '¿Cómo funcionan los pagos con tarjeta?',
+    a: 'Sus clientes pagan con tarjeta a través de Stripe. Las comisiones de Stripe aparecen en la exportación contable.',
+  },
+  {
+    q: '¿Funciona con QuickBooks?',
+    a: launch.quickbooksTwoWay
+      ? 'Solo Founder registra en QuickBooks Online los pagos y los depósitos de Stripe. Crew Pro agrega la sincronización en ambos sentidos: clientes, lista de precios, facturas y pagos iguales en las dos aplicaciones.'
+      : 'Solo Founder registra en QuickBooks Online los pagos y los depósitos de Stripe. Todos los planes pueden exportar sus cuentas en CSV o Excel.',
+  },
+  ...(launch.googleReviewRequests
+    ? [
+        {
+          q: '¿DrainBid puede pedirles reseñas en Google a mis clientes?',
+          a: 'Sí, en todos los planes, incluido Free Starter. Agregue su enlace de reseñas de Google en Configuración y cada cliente recibe un mensaje pidiéndole una reseña cuando usted completa su trabajo.',
+        },
+      ]
+    : []),
+];
+---
+
+<Base title="Precios" description={`Planes de DrainBid para contratistas de drenaje y jardinería. Empiece gratis; planes de pago desde ${dollars(lowestPaidMonthly)}/mes.`}>
+  <Hero tone="light" eyebrow="Precios" secondary={{ href: '#plans', label: 'Compare los planes' }}>
+    <Fragment slot="headline">Empiece gratis. Mejore su plan al crecer.</Fragment>
+    <Fragment slot="subhead">Free Starter cuesta $0 para hasta 25 clientes. Los planes de pago empiezan en {dollars(lowestPaidMonthly)}/mes, y con el pago anual obtiene 2 meses gratis.</Fragment>
+  </Hero>
+
+  <section class="band band--white" id="plans" aria-label="Planes">
+    <div class="container">
+      <PricingCards />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="every-plan-title">
+    <div class="container grid grid--2">
+      <div>
+        <h2 id="every-plan-title">En todos los planes</h2>
+        <ul class="checklist">{everyPlan.map((item) => <li>{item}</li>)}</ul>
+        <p><a href="/es/funciones/todas">Vea todas las funciones</a></p>
+      </div>
+      <div>
+        <h2>Preguntas</h2>
+        <dl class="faq">
+          {faqs.map((f) => (
+            <>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .faq dt {
+    font-weight: 600;
+    margin-top: var(--db-space-xl);
+  }
+  .faq dd {
+    margin: var(--db-space-xs) 0 0;
+  }
+</style>

@@ -38,7 +38,8 @@ export const privacy: LegalDocument = {
       id: 'cookies',
       heading: '2. Cookies and browser storage',
       body: [
-        'The admin site keeps your sign-in in your browser\'s storage, and our pages remember your language choice in a cookie. The crew app keeps your sign-in in your phone\'s secure keychain (iOS) or keystore (Android). We don\'t use advertising cookies, and we don\'t use third-party analytics or tracking. The DrainBid marketing website doesn\'t set cookies.',
+        'The admin site keeps your sign-in in your browser\'s storage, and our pages remember your language choice in a cookie. The crew app keeps your sign-in in your phone\'s secure keychain (iOS) or keystore (Android). We don\'t use advertising cookies, and the admin site, crew app and customer pages don\'t use third-party analytics or tracking.',
+        'The DrainBid marketing website doesn\'t set cookies. It counts visits with Plausible Analytics, which doesn\'t use cookies or store personal data: it records the page, the website a visit came from, the country, and the kind of device and browser, and clicks on "Start free", "Log in" and links to other websites.',
         'To see how the Service is used, DrainBid counts page and screen views and a few key actions (such as a bid request sent or an estimate approved) on its own servers. We keep only totals by day: which page, which app, the kind of device, the language, the website a visit came from and the company it was for. We don\'t keep IP addresses, user IDs or anything else that tells people apart for this. To tell a first visit of the day from the rest, the browser or phone remembers the date it last opened the site or app, and nothing else. Browsers that send Do Not Track or Global Privacy Control aren\'t counted.'
       ]
     },
@@ -69,7 +70,8 @@ export const privacy: LegalDocument = {
           'Maps and routes: a mapping provider, such as Google Maps Platform, Mapbox, the U.S. Census Bureau geocoder or OpenRouteService, to place addresses on the map and work out routes and travel times.',
           'Photo storage: Amazon S3 or a compatible storage service.',
           'Sign-in: Google and GitHub, when you choose to sign in with them.',
-          'Accounting: QuickBooks Online (Intuit), only when a contractor connects it.'
+          'Accounting: QuickBooks Online (Intuit), only when a contractor connects it.',
+          'Website analytics: Plausible Analytics, for counts of visits to the DrainBid marketing website.'
         ],
         "We may also share information when the law requires it, to protect people's safety or our rights, or as part of a merger, acquisition or sale of our business, in which case this Policy continues to apply to it."
       ]

@@ -12,8 +12,9 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
-      // Legal pages stay out until src/legal/details.ts has no placeholders left.
-      filter: (page) => !(legalDraft && page.includes('/legal/')),
+      // Legal pages stay out until src/legal/details.ts has no placeholders left; the Spanish
+      // ones (placeholders until legal supplies its own translation) stay out until then too.
+      filter: (page) => !page.includes('/es/legal/') && !(legalDraft && page.includes('/legal/')),
     }),
   ],
 });

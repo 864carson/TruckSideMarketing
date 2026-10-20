@@ -34,6 +34,12 @@ import { launch } from '../../config/site';
         <p class="muted">Syncs every few minutes. Invoice edits and voids made in QuickBooks don't come back, and deleting on one side doesn't delete on the other.</p>
       </FeatureBlock>
     )}
+    {launch.googleReviewRequests && (
+      <FeatureBlock title="Ask for the review while they're happy" screen="admin-review-request-sent" flip={!launch.quickbooksTwoWay} plan="Every plan" id="google-reviews">
+        <p>When you complete a job, DrainBid texts your customer a thank-you with a link to your Google review page. It goes out once per job, 2 hours later by default, in English or Spanish.</p>
+        <p class="muted">Turn it on in Settings with your Google review link. Texts go out between 9 AM and 6 PM, and never to a customer who replied STOP.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />
