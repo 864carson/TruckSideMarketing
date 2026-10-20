@@ -6,12 +6,16 @@
  */
 import { links } from '../config/site';
 import { plans, featuresForPlan, extraSeat, recommendedPlanKey, dollars } from '../lib/plans';
+import { langFromPath, t } from '../i18n';
 
 interface Props {
   /** Show each plan's feature list (pricing page) or just the headline numbers (teaser). */
   detailed?: boolean;
 }
 const { detailed = true } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const s = t(lang);
+const p = s.plans;
 ---
 
 <ul class="plans grid grid--3">
@@ -20,32 +24,29 @@ const { detailed = true } = Astro.props;
     const previous = plans[i - 1];
     return (
       <li class:list={['plan', 'card', { 'plan--recommended': recommended }]}>
-        {recommended && <span class="badge badge--pending plan__flag">Recommended</span>}
+        {recommended && <span class="badge badge--pending plan__flag">{p.recommended}</span>}
         <h3>{plan.name}</h3>
         <p class="plan__price tabular">
           <span class="plan__amount">{dollars(plan.monthlyPrice)}</span>
-          <span class="muted">/month</span>
+          <span class="muted">{p.perMonth}</span>
         </p>
         <p class="muted plan__yearly">
-          {plan.annualPrice > 0 ? `or ${dollars(plan.annualPrice)}/year billed yearly (2 months free)` : 'Free, for as long as you like'}
+          {plan.annualPrice > 0 ? p.yearly(dollars(plan.annualPrice)) : p.freeForever}
         </p>
         <ul class="plan__facts">
-          <li>{plan.activeCustomerLimit ? `Up to ${plan.activeCustomerLimit} active customers` : 'Unlimited customers'}</li>
-          <li>
-            {plan.includedSeats} {plan.includedSeats === 1 ? 'seat' : 'seats'} included
-            {plan.extraSeatsAvailable && `, more at ${dollars(extraSeat.monthlyPrice)}/month each`}
-          </li>
+          <li>{plan.activeCustomerLimit ? p.customerLimit(plan.activeCustomerLimit) : p.unlimitedCustomers}</li>
+          <li>{p.seats(plan.includedSeats)}{plan.extraSeatsAvailable && p.extraSeats(dollars(extraSeat.monthlyPrice))}</li>
         </ul>
         {detailed && (
           <>
-            <p class="plan__includes">{previous ? `Everything in ${previous.name}, plus:` : 'Includes:'}</p>
+            <p class="plan__includes">{previous ? p.everythingIn(previous.name) : p.includes}</p>
             <ul class="checklist">
-              {featuresForPlan(plan.key).map((f) => <li><strong>{f.name}.</strong> {f.description}</li>)}
+              {featuresForPlan(plan.key, lang).map((f) => <li><strong>{f.name}.</strong> {f.description}</li>)}
             </ul>
           </>
         )}
         <a class:list={['button', 'button--block', recommended ? 'button--primary' : 'button--secondary']} href={links.signup} data-cta={`pricing-${plan.key}`}>
-          Start free
+          {s.startFree}
         </a>
       </li>
     );

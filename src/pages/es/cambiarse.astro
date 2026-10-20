@@ -1,0 +1,25 @@
+---
+/** Switching in Spanish: the same sections as src/pages/switch.astro. Keep the two in step. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Base title="Cámbiese desde Jobber o Yardbook" description="Traiga sus clientes a DrainBid desde Jobber, Yardbook, QuickBooks, GorillaDesk o una hoja de cálculo.">
+  <Hero tone="light" eyebrow="Cambiarse" screen="S1-14" secondary={{ href: '/es/funciones', label: 'Vea las funciones' }}>
+    <Fragment slot="headline">Traiga a sus clientes con usted</Fragment>
+    <Fragment slot="subhead">Importe su lista de clientes desde Jobber, Yardbook, QuickBooks, GorillaDesk o un archivo CSV o Excel.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Hecho para trabajos de drenaje" plan="Free Starter">
+      <p>Las apps generales de servicio en campo le hacen armar las cotizaciones de drenaje a mano. El cálculo de DrainBid convierte el largo, la profundidad y el ancho de la zanja en tubo, grava y tela con sus propios precios.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Su lista de clientes, no empezar de cero" flip>
+      <p>Elija dónde tiene hoy su lista y DrainBid trae a sus clientes. En Free Starter puede importar hasta 25 clientes activos; los planes de pago no tienen límite.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

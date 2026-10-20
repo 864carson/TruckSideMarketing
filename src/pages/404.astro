@@ -2,11 +2,16 @@
 import Base from '../layouts/Base.astro';
 ---
 
+<!-- One 404 for the whole site, so it says it in both languages. -->
 <Base title="Page not found" description="This page doesn't exist." noindex>
   <section class="band">
     <div class="container">
       <h1>Page not found</h1>
       <p class="lead">This page moved or never existed. Try the <a href="/">home page</a> or <a href="/features">features</a>.</p>
+      <div lang="es">
+        <h2>Página no encontrada</h2>
+        <p class="lead">Esta página cambió de lugar o nunca existió. Pruebe la <a href="/es" hreflang="es">página principal</a> o las <a href="/es/funciones" hreflang="es">funciones</a>.</p>
+      </div>
     </div>
   </section>
 </Base>

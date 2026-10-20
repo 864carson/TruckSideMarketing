@@ -24,6 +24,8 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/styles/global.css` | Imports `kit/design-tokens/tokens.css` and the self-hosted fonts from `kit/fonts` |
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
 | `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal placeholders, 404 |
+| `src/pages/es/` | Every page in Spanish, under `/es` with Spanish slugs (`/es/precios`, `/es/funciones/...`, `/es/recursos`, `/es/cambiarse`, `/es/clientes`, `/es/legal/...`). The 404 is one page in both languages |
+| `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features and every feature (`features.es.ts`) in Spanish |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
 ## Launch switches
@@ -34,8 +36,18 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 |---|---|---|
 | `quickbooksTwoWay` | PR #209 is deployed and run against a real QuickBooks sandbox company | Payments page block and the pricing row for Crew Pro two-way sync |
 | `customerScheduleUpdates` | PR #211 is merged and deployed | The "No more 'when are you coming?' calls" block on Home and Scheduling, and the pricing row |
+| `googleReviewRequests` | The RightHandyman branch `ccr-fd15399f-v449lm` (Google review requests) is merged and deployed | The "Ask for the review while they're happy" block (with its screenshot) on Payments and Pagos, the "On every plan" item and FAQ on Pricing and Precios, and the plan and feature rows |
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
+
+## Spanish pages
+
+Every page has a Spanish version under `/es` with a Spanish slug; each Spanish page names its English page at the top, and the two are kept in step. To add a page:
+
+1. Add the English page and `src/pages/es/<slug>.astro` with the same sections.
+2. Add the pair to `pagePairs` in `src/i18n/index.ts`. That adds the `hreflang` links, points the header's language switch at it, and makes Spanish nav links go to it. Until a page has a pair, Spanish pages link to the English one with `hreflang="en"`.
+
+The Spanish copy uses "usted" and the app's own words (`packages/i18n` in the app repo): cotización, cuadrilla, lista de precios, puestos. Plan names stay in English. Screenshots on Spanish pages come from `kit/screenshots/product-flows-es` (the app in Spanish), with Spanish alt text (`altEs`) from `src/lib/screens.ts`.
 
 ## Analytics
 
@@ -52,7 +64,7 @@ What you get:
 | Clicks to other sites | Goal "Outbound Link: Click" |
 | "Start free" and "Log in" clicks, by `placement` | Goals "Start free" and "Log in" |
 
-`placement` is the link's `data-cta` attribute: `header`, `menu` (phone menu), `hero`, `final-cta`, `pricing-<plan key>`, `footer`. Give any new "Start free" or "Log in" link one.
+`placement` is the link's `data-cta` attribute: `header`, `menu` (phone menu), `hero`, `final-cta`, `pricing-<plan key>`, `footer`. Give any new "Start free" or "Log in" link one. Spanish visits are the pages under `/es`; filter Top pages by `/es` to see them.
 
 To turn it on:
 
@@ -67,8 +79,6 @@ Plausible ignores `localhost`, so `npm run dev` doesn't count. Sign-ups themselv
 
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
 - Privacy, terms and SMS terms text. The pages exist as noindex placeholders, left out of the sitemap.
-- Spanish pages (at least Home and Pricing).
-- Screenshots in DrainBid's own colors. The kit's screens show the sample company's brown chrome.
-- Reports page screenshots (Rate audit, Dashboard).
+- A Spanish speaker's review of the Spanish copy.
 - Hosting and deploy.
 - A Plausible account and `PUBLIC_PLAUSIBLE_SCRIPT_URL` (see Analytics).

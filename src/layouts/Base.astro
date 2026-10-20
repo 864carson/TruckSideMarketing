@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
+import { langFromPath, langs, pageInEachLang, t } from '../i18n';
 
 interface Props {
   /** Page title, without the "DrainBid" suffix. Omit on the home page. */
@@ -10,12 +11,17 @@ interface Props {
   description: string;
   /** Keep placeholder pages (legal drafts) out of search results. */
   noindex?: boolean;
-  lang?: 'en' | 'es';
 }
 
-const { title, description, noindex = false, lang = 'en' } = Astro.props;
-const fullTitle = title ? `${title} | DrainBid` : 'DrainBid: drainage contractor software for estimates, payments and crews';
+const { title, description, noindex = false } = Astro.props;
+// Spanish pages live under /es (src/i18n).
+const lang = langFromPath(Astro.url.pathname);
+const s = t(lang);
+const fullTitle = title ? `${title} | DrainBid` : s.defaultTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// hreflang links between the languages, on pages that have both, in the canonical URL's form.
+const versions = pageInEachLang(Astro.url.pathname);
+const alternate = (path: string) => new URL(canonical.pathname.endsWith('/') && !path.endsWith('/') ? `${path}/` : path, Astro.site);
 ---
 
 <!doctype html>
@@ -27,12 +33,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    {versions && langs.map((l) => <link rel="alternate" hreflang={l} href={alternate(versions[l])} />)}
+    {versions && <link rel="alternate" hreflang="x-default" href={alternate(versions.en)} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DrainBid" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={s.ogLocale} />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -43,7 +52,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Analytics />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{s.skipLink}</a>
     <Header />
     <main id="main">
       <slot />

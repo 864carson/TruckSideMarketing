@@ -1,6 +1,6 @@
 {
-  "generatedFrom": "864carson/RightHandyman (branch with PR #211, customer schedule updates), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
-  "generatedAt": "2026-10-16",
+  "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
+  "generatedAt": "2026-10-19",
   "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
   "planFeatures": [
     {
@@ -56,6 +56,15 @@
       "planKey": "free_starter",
       "built": true,
       "checkedByApp": true
+    },
+    {
+      "key": "google_review_requests",
+      "name": "Automatic Google review requests",
+      "description": "Text the customer a link to your Google review page at the end of every project (turned on in Settings with your review link).",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": false
     },
     {
       "key": "multi_seat_access",
