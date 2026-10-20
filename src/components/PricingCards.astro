@@ -44,7 +44,7 @@ const { detailed = true } = Astro.props;
             </ul>
           </>
         )}
-        <a class:list={['button', 'button--block', recommended ? 'button--primary' : 'button--secondary']} href={links.signup}>
+        <a class:list={['button', 'button--block', recommended ? 'button--primary' : 'button--secondary']} href={links.signup} data-cta={`pricing-${plan.key}`}>
           Start free
         </a>
       </li>

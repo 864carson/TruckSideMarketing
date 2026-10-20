@@ -15,9 +15,9 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
         {mainNav.map((item) => (
           <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        <li><a href={links.login}>Log in</a></li>
+        <li><a href={links.login} data-cta="header">Log in</a></li>
       </ul>
-      <a class="button button--primary" href={links.signup}>Start free</a>
+      <a class="button button--primary" href={links.signup} data-cta="header">Start free</a>
     </nav>
 
     <details class="site-menu">
@@ -27,9 +27,9 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
           {mainNav.map((item) => (
             <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
-          <li><a href={links.login}>Log in</a></li>
+          <li><a href={links.login} data-cta="menu">Log in</a></li>
         </ul>
-        <a class="button button--primary button--block" href={links.signup}>Start free</a>
+        <a class="button button--primary button--block" href={links.signup} data-cta="menu">Start free</a>
       </nav>
     </details>
   </div>

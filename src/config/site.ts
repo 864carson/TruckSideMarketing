@@ -13,6 +13,14 @@ export const links = {
 };
 
 /**
+ * Plausible (cookieless, so no cookie banner). Off until PUBLIC_PLAUSIBLE_SCRIPT_URL is set
+ * to the site's script from Plausible (Site settings › Site installation). See README, "Analytics".
+ */
+export const analytics = {
+  plausibleScriptUrl: (import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL as string | undefined) || undefined,
+};
+
+/**
  * Features that are built but not ready to headline (kit/brief/claims-and-compliance.md).
  * While a switch is false, its blocks are left off the pages and its rows off the pricing
  * and feature lists. Flip one only when the condition next to it is met.
