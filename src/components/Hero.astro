@@ -27,7 +27,7 @@ const s = t(langFromPath(Astro.url.pathname));
       <h1><slot name="headline" /></h1>
       <p class="hero__sub"><slot name="subhead" /></p>
       <div class="actions">
-        <a class="button button--primary button--large" href={links.signup}>{s.startFree}</a>
+        <a class="button button--primary button--large" href={links.signup} data-cta="hero">{s.startFree}</a>
         {secondary && <a class="text-link" href={secondary.href}>{secondary.label} <span aria-hidden="true">→</span></a>}
       </div>
       <slot name="note" />

@@ -45,7 +45,7 @@ const p = s.plans;
             </ul>
           </>
         )}
-        <a class:list={['button', 'button--block', recommended ? 'button--primary' : 'button--secondary']} href={links.signup}>
+        <a class:list={['button', 'button--block', recommended ? 'button--primary' : 'button--secondary']} href={links.signup} data-cta={`pricing-${plan.key}`}>
           {s.startFree}
         </a>
       </li>

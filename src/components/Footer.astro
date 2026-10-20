@@ -28,7 +28,7 @@ const help = localizeLink({ href: '/resources', label: s.footerHelp }, lang);
       <nav aria-label={s.footerSupport}>
         <h2 class="eyebrow">{s.footerSupport}</h2>
         <ul>
-          <li><a href={links.login}>{s.logIn}</a></li>
+          <li><a href={links.login} data-cta="footer">{s.logIn}</a></li>
           <li><a href={help.href} hreflang={help.hreflang}>{help.label}</a></li>
         </ul>
       </nav>

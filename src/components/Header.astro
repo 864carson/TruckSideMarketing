@@ -24,10 +24,10 @@ const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/
         {nav.map((item) => (
           <li><a href={item.href} hreflang={item.hreflang} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        <li><a href={links.login}>{s.logIn}</a></li>
+        <li><a href={links.login} data-cta="header">{s.logIn}</a></li>
         <li><a href={switchHref} lang={other} hreflang={other} aria-label={s.switchToLabel}>{s.switchTo}</a></li>
       </ul>
-      <a class="button button--primary" href={links.signup}>{s.startFree}</a>
+      <a class="button button--primary" href={links.signup} data-cta="header">{s.startFree}</a>
     </nav>
 
     <details class="site-menu">
@@ -37,10 +37,10 @@ const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/
           {nav.map((item) => (
             <li><a href={item.href} hreflang={item.hreflang} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
-          <li><a href={links.login}>{s.logIn}</a></li>
+          <li><a href={links.login} data-cta="menu">{s.logIn}</a></li>
           <li><a href={switchHref} lang={other} hreflang={other} aria-label={s.switchToLabel}>{s.switchTo}</a></li>
         </ul>
-        <a class="button button--primary button--block" href={links.signup}>{s.startFree}</a>
+        <a class="button button--primary button--block" href={links.signup} data-cta="menu">{s.startFree}</a>
       </nav>
     </details>
   </div>

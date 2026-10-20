@@ -16,7 +16,7 @@ const { title = s.finalCtaTitle } = Astro.props;
     <h2>{title}</h2>
     <p class="lead">{s.finalCtaLead}</p>
     <div class="actions">
-      <a class="button button--primary button--large" href={links.signup}>{s.startFree}</a>
+      <a class="button button--primary button--large" href={links.signup} data-cta="final-cta">{s.startFree}</a>
       <a class="text-link" href={lang === 'es' ? '/es/precios' : '/pricing'}>{s.comparePlans} <span aria-hidden="true">→</span></a>
     </div>
   </div>

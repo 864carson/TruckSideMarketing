@@ -49,9 +49,36 @@ Every page has a Spanish version under `/es` with a Spanish slug; each Spanish p
 
 The Spanish copy uses "usted" and the app's own words (`packages/i18n` in the app repo): cotización, cuadrilla, lista de precios, puestos. Plan names stay in English. Screenshots on Spanish pages come from `kit/screenshots/product-flows-es` (the app in Spanish), with Spanish alt text (`altEs`) from `src/lib/screens.ts`.
 
+## Analytics
+
+The site uses [Plausible](https://plausible.io). It sets no cookies and stores no personal data, so there's no cookie banner. It shows who visits by country, device, browser, referrer and campaign (UTM tags), not by name.
+
+What you get:
+
+| Report | Where in Plausible |
+|---|---|
+| Visitors, page views, visit duration, bounce rate | Top graph |
+| Time on page and scroll depth per page | Top pages (built in, nothing to set up) |
+| Sources and campaigns | Top sources |
+| Countries, devices, browsers | Locations, Devices |
+| Clicks to other sites | Goal "Outbound Link: Click" |
+| "Start free" and "Log in" clicks, by `placement` | Goals "Start free" and "Log in" |
+
+`placement` is the link's `data-cta` attribute: `header`, `menu` (phone menu), `hero`, `final-cta`, `pricing-<plan key>`, `footer`. Give any new "Start free" or "Log in" link one. Spanish visits are the pages under `/es`; filter Top pages by `/es` to see them.
+
+To turn it on:
+
+1. Add the site in Plausible with the production domain.
+2. In Site settings › Site installation, turn on **Outbound links**, then copy the script URL (`https://plausible.io/js/pa-….js`).
+3. Set `PUBLIC_PLAUSIBLE_SCRIPT_URL` to it in the hosting environment and rebuild. Without it the site loads no analytics.
+4. In Site settings › Goals, add custom events `Start free` and `Log in`. In Site settings › Custom properties, add `placement`.
+
+Plausible ignores `localhost`, so `npm run dev` doesn't count. Sign-ups themselves happen in the app, so the site counts clicks on "Start free", not finished sign-ups. The privacy policy must name Plausible when it's written.
+
 ## Still to do
 
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
 - Privacy, terms and SMS terms text. The pages exist as noindex placeholders, left out of the sitemap.
 - A Spanish speaker's review of the Spanish copy.
 - Hosting and deploy.
+- A Plausible account and `PUBLIC_PLAUSIBLE_SCRIPT_URL` (see Analytics).
