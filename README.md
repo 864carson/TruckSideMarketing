@@ -22,8 +22,9 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/lib/plans.ts` | Prices and plan features, read from `kit/data/*.json`. No prices are typed anywhere else |
 | `src/lib/screens.ts` | Every screenshot the site may use, with its alt text. S1-03 and S1-11 aren't listed, so they can't be used |
 | `src/styles/global.css` | Imports `kit/design-tokens/tokens.css` and the self-hosted fonts from `kit/fonts` |
+| `src/legal/` | Terms of Service and Privacy Policy (copied from the app's `src/legal`, keep them the same) and the SMS terms. `details.ts` holds the company details still to fill in |
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
-| `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal placeholders, 404 |
+| `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal pages, 404 |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
 ## Launch switches
@@ -40,7 +41,7 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 ## Still to do
 
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
-- Privacy, terms and SMS terms text. The pages exist as noindex placeholders, left out of the sitemap.
+- Legal details: contact email, mailing address, governing-law state, court venue and retention period, in `src/legal/details.ts` and the app's `src/legal/details.js`. Until they're filled in, the legal pages show `[TBD: ...]`, say they're a draft, and stay noindex and out of the sitemap; filling in the last one publishes them. Have a lawyer review the text before launch.
 - Spanish pages (at least Home and Pricing).
 - Screenshots in DrainBid's own colors. The kit's screens show the sample company's brown chrome.
 - Reports page screenshots (Rate audit, Dashboard).
