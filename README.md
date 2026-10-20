@@ -22,8 +22,9 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/lib/plans.ts` | Prices and plan features, read from `kit/data/*.json`. No prices are typed anywhere else |
 | `src/lib/screens.ts` | Every screenshot the site may use, with its alt text. S1-03 and S1-11 aren't listed, so they can't be used |
 | `src/styles/global.css` | Imports `kit/design-tokens/tokens.css` and the self-hosted fonts from `kit/fonts` |
+| `src/legal/` | Terms of Service and Privacy Policy (copied from the app's `src/legal`, keep them the same) and the SMS terms. `details.ts` holds the company details still to fill in |
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
-| `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal placeholders, 404 |
+| `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal pages, 404 |
 | `src/pages/es/` | Every page in Spanish, under `/es` with Spanish slugs (`/es/precios`, `/es/funciones/...`, `/es/recursos`, `/es/cambiarse`, `/es/clientes`, `/es/legal/...`). The 404 is one page in both languages |
 | `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features and every feature (`features.es.ts`) in Spanish |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
@@ -73,12 +74,12 @@ To turn it on:
 3. Set `PUBLIC_PLAUSIBLE_SCRIPT_URL` to it in the hosting environment and rebuild. Without it the site loads no analytics.
 4. In Site settings › Goals, add custom events `Start free` and `Log in`. In Site settings › Custom properties, add `placement`.
 
-Plausible ignores `localhost`, so `npm run dev` doesn't count. Sign-ups themselves happen in the app, so the site counts clicks on "Start free", not finished sign-ups. The privacy policy must name Plausible when it's written.
+Plausible ignores `localhost`, so `npm run dev` doesn't count. Sign-ups themselves happen in the app, so the site counts clicks on "Start free", not finished sign-ups. The Privacy Policy names Plausible (section 2 and the providers in section 4).
 
 ## Still to do
 
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
-- Privacy, terms and SMS terms text. The pages exist as noindex placeholders, left out of the sitemap.
+- Legal details: contact email, mailing address, governing-law state, court venue and retention period, in `src/legal/details.ts` and the app's `src/legal/details.js`. Until they're filled in, the legal pages show `[TBD: ...]`, say they're a draft, and stay noindex and out of the sitemap; filling in the last one publishes them. The Spanish legal pages (`/es/legal/...`) stay placeholders, noindex and out of the sitemap until legal supplies its own translation. Have a lawyer review the text before launch.
 - A Spanish speaker's review of the Spanish copy.
 - Hosting and deploy.
 - A Plausible account and `PUBLIC_PLAUSIBLE_SCRIPT_URL` (see Analytics).

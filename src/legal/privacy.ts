@@ -1,0 +1,129 @@
+import type { LegalDocument } from './types';
+import { detail } from './details';
+
+/**
+ * DrainBid's Privacy Policy, copied from src/legal/privacy.js in the app repo
+ * (864carson/RightHandyman, #201). Keep the two the same, version included: change the
+ * app's first, then copy it here.
+ */
+const VERSION = '2026-10-20';
+
+export const privacy: LegalDocument = {
+  key: 'privacy',
+  title: 'Privacy Policy',
+  version: VERSION,
+  effectiveDate: VERSION,
+  intro: [
+    `This Privacy Policy explains what information ${detail('company')} d/b/a DrainBid ("DrainBid", "we", "us") collects through the DrainBid website, admin site, crew app, API and the pages we show contractors' customers (the "Service"), how we use it, and who we share it with.`,
+    "DrainBid is software for drainage and landscaping contractors. When a contractor uses DrainBid to keep records about their customers, the contractor decides what to collect and how to use it, and we handle that information on the contractor's behalf. If you're a homeowner or other customer of a contractor that uses DrainBid, please contact that contractor about your information; we'll help them respond."
+  ],
+  sections: [
+    {
+      id: 'collect',
+      heading: '1. Information we collect',
+      body: [
+        [
+          'Account information: your name, email address, mobile number, company name and company ID, and your role. If you sign in with Google or GitHub, we receive your account ID, name, email address and profile picture from them. We don\'t receive your Google or GitHub password.',
+          'Customer and property information contractors enter or import: customers\' names, service addresses, phone numbers and email addresses, gate codes, site hazards, job notes, estimates, jobs and schedules.',
+          'Photos and location: job site photos taken in the crew app, with the GPS location, the time (UTC), the job and, for slope readings, the phone\'s tilt sensor reading. The crew app asks for permission before it uses the phone\'s location or camera.',
+          'Work records: time entries (clock in and out), routes, stop times, expenses and the materials used on jobs.',
+          "Payments and accounting: invoice amounts, deposits, payment status and Stripe's references for each payment, and the records kept in step with QuickBooks Online when a contractor connects it. Card numbers are entered on Stripe's page and never reach DrainBid.",
+          'Messages: the texts and emails sent and received through the Service, with their delivery status, and whether a customer has opted out of texts.',
+          'Approvals: when a customer approves or declines an estimate or change order, the decision, the amount, the time, their IP address and their browser or device, and a signature if they drew one.',
+          'Technical information: IP addresses, browser and device type, and server logs of requests, which we use to run and secure the Service.'
+        ]
+      ]
+    },
+    {
+      id: 'cookies',
+      heading: '2. Cookies and browser storage',
+      body: [
+        'The admin site keeps your sign-in in your browser\'s storage, and our pages remember your language choice in a cookie. The crew app keeps your sign-in in your phone\'s secure keychain (iOS) or keystore (Android). We don\'t use advertising cookies, and the admin site, crew app and customer pages don\'t use third-party analytics or tracking.',
+        'The DrainBid marketing website doesn\'t set cookies. It counts visits with Plausible Analytics, which doesn\'t use cookies or store personal data: it records the page, the website a visit came from, the country, and the kind of device and browser, and clicks on "Start free", "Log in" and links to other websites.',
+        'To see how the Service is used, DrainBid counts page and screen views and a few key actions (such as a bid request sent or an estimate approved) on its own servers. We keep only totals by day: which page, which app, the kind of device, the language, the website a visit came from and the company it was for. We don\'t keep IP addresses, user IDs or anything else that tells people apart for this. To tell a first visit of the day from the rest, the browser or phone remembers the date it last opened the site or app, and nothing else. Browsers that send Do Not Track or Global Privacy Control aren\'t counted.'
+      ]
+    },
+    {
+      id: 'use',
+      heading: '3. How we use information',
+      body: [
+        [
+          'To run the Service: showing crews their routes, jobs, gate codes and hazard warnings; building estimates, invoices and site reports; and stamping photos with their location and time.',
+          'To send messages for contractors: estimate links, follow-ups, schedule and rain-day updates, change order requests, payment links and receipts.',
+          'To process payments and keep a contractor\'s books in step with QuickBooks Online when they connect it.',
+          'To bill contractors for their DrainBid plan and to tell them about their account, such as a failed payment.',
+          'To support, secure and improve the Service, prevent abuse, and meet our legal obligations.'
+        ],
+        "We don't sell or rent personal information, and we don't share contractors' customer lists with data brokers or advertisers.",
+        'We don\'t share or sell mobile phone numbers, or anyone\'s consent to get texts, with third parties or affiliates for their marketing. Text messaging providers get them only to deliver texts.'
+      ]
+    },
+    {
+      id: 'share',
+      heading: '4. Service providers we share information with',
+      body: [
+        'We share information only with providers that help us run the Service, and only what they need for that. Which provider handles each job can change; today they include:',
+        [
+          'Payments: Stripe, for card and bank payments from contractors\' customers and for DrainBid plan billing.',
+          'Texts: a text messaging provider, such as Twilio, Telnyx, Plivo, Bird or Amazon SNS, to send and receive texts.',
+          'Email: an email provider, such as Amazon SES, SendGrid or Resend.',
+          'Maps and routes: a mapping provider, such as Google Maps Platform, Mapbox, the U.S. Census Bureau geocoder or OpenRouteService, to place addresses on the map and work out routes and travel times.',
+          'Photo storage: Amazon S3 or a compatible storage service.',
+          'Sign-in: Google and GitHub, when you choose to sign in with them.',
+          'Accounting: QuickBooks Online (Intuit), only when a contractor connects it.',
+          'Website analytics: Plausible Analytics, for counts of visits to the DrainBid marketing website.'
+        ],
+        "We may also share information when the law requires it, to protect people's safety or our rights, or as part of a merger, acquisition or sale of our business, in which case this Policy continues to apply to it."
+      ]
+    },
+    {
+      id: 'security',
+      heading: '5. How we protect information',
+      body: [
+        [
+          "Each company's records are kept separate from every other company's, and people only see what their role allows.",
+          'Information travels over encrypted (HTTPS) connections.',
+          "DrainBid support staff can view a company's account only in a session that has a reason and lasts at most 10 minutes, and every session is logged where the company's owner can see it.",
+          'Payment card details are handled by Stripe and never stored by DrainBid.'
+        ],
+        'No system is perfectly secure. If we learn of a breach that affects your information, we will tell you as the law requires.'
+      ]
+    },
+    {
+      id: 'retention',
+      heading: '6. Keeping and deleting information',
+      body: [
+        `We keep a company's information while its account is open. Contractors can delete customers, jobs and other records in the Service at any time, and can export their records (for example, the accounting ledger and expenses as CSV or Excel). After a company is closed, we delete its information within ${detail('closedAccountRetention')}, except records the law requires us to keep, such as billing and tax records. Copies in backups are removed as the backups expire.`
+      ]
+    },
+    {
+      id: 'choices',
+      heading: '7. Your choices and rights',
+      body: [
+        [
+          'Texts: reply STOP to any text from the Service to stop getting texts sent through DrainBid, and START to get them again. The DrainBid SMS terms have the details.',
+          'Contractors and their teams can see and correct their own account information in the Service.',
+          "Customers of a contractor: ask the contractor to see, correct or delete your information. If you contact us instead, we'll pass your request to them.",
+          `Depending on where you live, you may have rights to access, correct, delete or get a copy of your personal information. To use them, email ${detail('contactEmail')}. We won't treat you differently for using them.`
+        ]
+      ]
+    },
+    {
+      id: 'children',
+      heading: '8. Children',
+      body: ['The Service is for businesses and is not meant for children under 16. We don\'t knowingly collect information from them.']
+    },
+    {
+      id: 'changes',
+      heading: '9. Changes to this Policy',
+      body: [
+        "We may update this Policy. When a change matters, we'll tell the owner of each company before it takes effect. The version and date at the top show which Policy is current."
+      ]
+    },
+    {
+      id: 'contact',
+      heading: '10. Contact',
+      body: [`${detail('company')} d/b/a DrainBid`, `Email: ${detail('contactEmail')}`, `Mail: ${detail('mailingAddress')}`]
+    }
+  ]
+};
