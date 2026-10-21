@@ -198,7 +198,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 ### Scheduling
 
-- **Rain Day button** (Solo Founder): Same batch move from the Today screen; queued if offline.
+- **Rain Day button** (Solo Founder): Same batch move from the Today screen; needs signal (with none, nothing moves and the app says so).
 - **Emergency call-out button** (Crew Pro): Two taps on the Today screen move the rest of your crew's day to the front of the next workday when an emergency pulls you off the route; stops already done or started stay, other crews keep their day.
 - **Today: crew's route** (All plans): Today's stops for your crew in order, everything saved for offline use.
 - **On my way** (Solo Founder): The crew lead taps On my way on a stop and the customer gets a text with an ETA in minutes from the phone's location.
