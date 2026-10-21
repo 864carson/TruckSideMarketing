@@ -35,7 +35,7 @@ export const launch = {
   /** Export your data (owner, every plan): flip once the app's export PR is merged and deployed. */
   dataExport: false,
   /** Emergency call-outs (Crew Pro), RightHandyman PRs #223 and #224: flip once #224 is merged and deployed. */
-  emergencyCallouts: false,
+  emergencyCallouts: true,
   /** No customer quotes yet: keep the Customers page out of the nav until there are real ones. */
   customerStories: false,
   /** iOS and Android apps: no store badges until both are published. */
