@@ -1,0 +1,93 @@
+---
+/**
+ * Markup and margin calculator: cost plus a markup, a target margin or the price you charge;
+ * price, profit, markup and margin out. Percent markup works as an estimate line does in the app.
+ */
+import Field from './Field.astro';
+import { langFromPath } from '../../i18n';
+import { calculatorStrings } from '../../i18n/calculators';
+
+const lang = langFromPath(Astro.url.pathname);
+const s = calculatorStrings[lang];
+const m = s.markup;
+const modes = [
+  { value: 'markup', label: m.modeMarkup },
+  { value: 'margin', label: m.modeMargin },
+  { value: 'price', label: m.modePrice },
+];
+---
+
+<div class="calc" data-calc="markup">
+  <form class="calc__form" onsubmit="return false" aria-label={s.list.cards.markup.title}>
+    <Field name="cost" label={m.cost} prefix="$" unitLabel={m.dollars} hint={m.costHint} placeholder="2,400" />
+    <fieldset>
+      <legend>{m.mode}</legend>
+      <div class="chips">
+        {modes.map((mode, i) => (
+          <label class="chip">
+            <input type="radio" name="mode" value={mode.value} checked={i === 0} />
+            <span>{mode.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div data-mode="markup"><Field name="markup" label={m.markupValue} unit="%" unitLabel={m.percent} value="50" /></div>
+    <div data-mode="margin" hidden><Field name="margin" label={m.marginValue} unit="%" unitLabel={m.percent} value="35" /></div>
+    <div data-mode="price" hidden><Field name="price" label={m.priceValue} prefix="$" unitLabel={m.dollars} /></div>
+  </form>
+
+  <section class="calc__results" aria-labelledby="calc-results-title">
+    <h2 id="calc-results-title">{s.results}</h2>
+    <noscript><p class="calc__message">{s.noscript}</p></noscript>
+    <div aria-live="polite">
+      <p class="calc__message" data-out="message">{m.enter}</p>
+      <div data-out="totals" hidden>
+        <dl class="tiles">
+          <div class="tile"><dt>{m.price}</dt><dd data-out="price"></dd></div>
+          <div class="tile"><dt>{m.profit}</dt><dd data-out="profit"></dd></div>
+          <div class="tile"><dt>{m.markupResult}</dt><dd><span data-out="markupPct"></span><small>%</small></dd></div>
+          <div class="tile"><dt>{m.marginResult}</dt><dd><span data-out="marginPct"></span><small>%</small></dd></div>
+        </dl>
+        <p class="calc__message" data-out="loss" hidden>{m.belowCost}</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { bind, formatters, live, strings } from '../../lib/calculators/client';
+  import { fromPrice, priceFromMargin, priceFromMarkup } from '../../lib/calculators/takeoff';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-calc="markup"]')) {
+    const ui = bind(root);
+    const m = strings().markup;
+    const f = formatters(ui.lang);
+
+    const update = () => {
+      const mode = ui.checked('mode') ?? 'markup';
+      root.querySelectorAll<HTMLElement>('[data-mode]').forEach((el) => (el.hidden = el.dataset.mode !== mode));
+
+      const cost = ui.value('cost');
+      const value = ui.value(mode);
+      let message: string | null = null;
+      if (cost === null || value === null) message = m.enter;
+      else if (cost <= 0) message = m.costPositive;
+      else if (value < 0) message = m.enter;
+      else if (mode === 'margin' && value >= 100) message = m.marginTooHigh;
+
+      ui.set('message', message ?? '');
+      ui.show('message', message !== null);
+      ui.show('totals', message === null);
+      if (message !== null) return;
+
+      const r = mode === 'markup' ? priceFromMarkup(cost!, value!) : mode === 'margin' ? priceFromMargin(cost!, value!) : fromPrice(cost!, value!);
+      ui.set('price', f.money(r.price));
+      ui.set('profit', f.money(r.profit));
+      ui.set('markupPct', r.markupPercent === null ? '–' : f.num(r.markupPercent, 1));
+      ui.set('marginPct', r.marginPercent === null ? '–' : f.num(r.marginPercent, 1));
+      ui.show('loss', r.profit < 0);
+    };
+
+    live(root, update);
+  }
+</script>

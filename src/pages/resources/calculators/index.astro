@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import CalculatorList from '../../../components/calculators/CalculatorList.astro';
+---
+
+<Base title="Drainage calculators" description="Free calculators for drainage contractors: French drain materials (pipe, gravel, fabric, haul-off), drainage slope, and markup and margin.">
+  <Hero tone="light" eyebrow="Calculators" secondary={{ href: '/resources/calculators/french-drain', label: 'Start with French drain materials' }}>
+    <Fragment slot="headline">Free calculators for drainage jobs</Fragment>
+    <Fragment slot="subhead">Work out materials, slope and price before you quote. They use the same math as the DrainBid estimator.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <CalculatorList />
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>

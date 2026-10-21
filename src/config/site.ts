@@ -73,6 +73,7 @@ export const footerNav = {
   company: [
     ...(launch.customerStories ? [{ href: '/customers', label: 'Customers', es: 'Clientes' }] : []),
     { href: '/resources', label: 'Resources', es: 'Recursos' },
+    { href: '/resources/calculators', label: 'Drainage calculators', es: 'Calculadoras de drenaje' },
     { href: '/switch', label: 'Switch from Jobber or Yardbook', es: 'Cámbiese desde Jobber o Yardbook' },
   ],
   legal: [

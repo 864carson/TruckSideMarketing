@@ -9,6 +9,7 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # type-check, then build static files to dist/
 npm run preview   # serve dist/
+npm run test:calculators  # check the calculators' math against the app repo (../RightHandyman)
 ```
 
 Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
@@ -26,6 +27,7 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
 | `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal pages, 404 |
 | `src/pages/es/` | Every page in Spanish, under `/es` with Spanish slugs (`/es/precios`, `/es/funciones/...`, `/es/recursos`, `/es/cambiarse`, `/es/clientes`, `/es/legal/...`). The 404 is one page in both languages |
+| `src/lib/calculators/`, `src/components/calculators/` | The free calculators under `/resources/calculators` (French drain materials, drainage slope, markup and margin) and `/es/recursos/calculadoras`. The math is ported from the app (`packages/takeoff`, `src/services/takeoffCosting.js`, `estimateCalculations.js`); keep it in step, and run `npm run test:calculators` with the app repo checked out next to this one after changing either side. Words are in `src/i18n/calculators.ts` |
 | `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features and every feature (`features.es.ts`) in Spanish |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 

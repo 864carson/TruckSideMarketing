@@ -1,0 +1,74 @@
+---
+/** The markup calculator in Spanish: the same sections as src/pages/resources/calculators/markup.astro. Keep the two in step. */
+import Base from '../../../../layouts/Base.astro';
+import Hero from '../../../../components/Hero.astro';
+import FeatureBlock from '../../../../components/FeatureBlock.astro';
+import FinalCta from '../../../../components/FinalCta.astro';
+import MarkupCalculator from '../../../../components/calculators/MarkupCalculator.astro';
+import CalculatorList from '../../../../components/calculators/CalculatorList.astro';
+import { priceFromMarkup } from '../../../../lib/calculators/takeoff';
+
+const pct = new Intl.NumberFormat('es-US', { maximumFractionDigits: 1 });
+const rows = [20, 25, 30, 40, 50, 75, 100].map((markup) => ({ markup, margin: priceFromMarkup(100, markup).marginPercent! }));
+---
+
+<Base title="Calculadora de margen de ganancia y margen" description="Calculadora gratis de margen de ganancia y margen para contratistas: ingrese su costo y un margen de ganancia, un margen deseado o su precio para ver el precio, la ganancia y los márgenes.">
+  <Hero tone="light" eyebrow="Calculadoras" secondary={{ href: '/es/recursos/calculadoras', label: 'Todas las calculadoras' }}>
+    <Fragment slot="headline">Calculadora de margen de ganancia</Fragment>
+    <Fragment slot="subhead">Ingrese lo que le cuesta el trabajo y el margen de ganancia o el margen que quiere. Vea el precio y lo que le queda.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <MarkupCalculator />
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="prose how">
+      <h2>El margen de ganancia no es el margen</h2>
+      <p>El <strong>margen de ganancia</strong> es la ganancia como parte de su costo. El <strong>margen</strong> es la ganancia como parte del precio. Un trabajo de $1,000 con 50% de margen de ganancia se cotiza en $1,500: le quedan $500, un margen de 33.3%.</p>
+      <table class="cost-table">
+        <caption class="visually-hidden">El margen de ganancia y el margen que deja</caption>
+        <thead><tr><th scope="col">Margen de ganancia</th><th scope="col">Margen</th></tr></thead>
+        <tbody>
+          {rows.map((r) => <tr><th scope="row">{r.markup}%</th><td>{pct.format(r.margin)}%</td></tr>)}
+        </tbody>
+      </table>
+    </section>
+
+    <FeatureBlock title="Costo, margen de ganancia y margen en cada concepto" screen="D5-04" plan="Free Starter">
+      <p>Las cotizaciones de DrainBid muestran el costo, el margen de ganancia y el margen al momento en cada concepto. Su cuadrilla solo ve los precios para el cliente, nunca sus costos ni márgenes.</p>
+      <p><a class="text-link" href="/es/funciones/cotizaciones">Vea las cotizaciones <span aria-hidden="true">→</span></a></p>
+    </FeatureBlock>
+
+    <section class="more">
+      <h2>Más calculadoras</h2>
+      <CalculatorList except="markup" level="h3" />
+    </section>
+  </div>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .how {
+    padding-top: var(--section-y);
+  }
+  .how h2 {
+    margin-top: 0;
+  }
+  .how table {
+    max-width: 360px;
+  }
+  .how thead th {
+    font-weight: 600;
+  }
+  .how thead th + th {
+    text-align: right;
+  }
+  .more {
+    padding: var(--db-space-xxxl) 0 var(--section-y);
+    border-top: 1px solid var(--db-border);
+  }
+</style>

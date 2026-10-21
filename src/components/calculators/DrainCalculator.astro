@@ -1,0 +1,204 @@
+---
+/**
+ * French drain material calculator: the crew app's takeoff form (EST-01) on the web. Job type
+ * chips, trench size and pipe in; pipe, gravel, fabric and soil out as you type, with an
+ * optional ground fall (the trench deepens like the app's) and optional material prices.
+ */
+import Field from './Field.astro';
+import { langFromPath } from '../../i18n';
+import { calculatorStrings } from '../../i18n/calculators';
+import { DEFAULT_FABRIC_ROLL, FABRIC_ROLL_SIZES, JOB_PRESETS, PIPE_KEYS, type FabricRollKey } from '../../lib/calculators/takeoff';
+
+const lang = langFromPath(Astro.url.pathname);
+const s = calculatorStrings[lang];
+const d = s.drain;
+const start = JOB_PRESETS[0];
+const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
+---
+
+<div class="calc" data-calc="drain">
+  <form class="calc__form" onsubmit="return false" aria-label={s.list.cards.drain.title}>
+    <fieldset>
+      <legend>{d.jobType}</legend>
+      <div class="chips">
+        {JOB_PRESETS.map((p) => (
+          <label class="chip">
+            <input type="radio" name="preset" value={p.key} checked={p.key === start.key} data-depth={p.depth_in} data-width={p.width_in} data-pipe={p.pipe_type} />
+            <span>{s.presets[p.key]}</span>
+          </label>
+        ))}
+      </div>
+      <p class="field__hint">{d.jobTypeHint}</p>
+    </fieldset>
+
+    <div class="calc__row calc__row--3">
+      <Field name="length" label={d.length} unit={s.ft} unitLabel={s.feet} placeholder="50" />
+      <Field name="depth" label={d.depth} unit={s.in} unitLabel={s.inches} value={start.depth_in} />
+      <Field name="width" label={d.width} unit={s.in} unitLabel={s.inches} value={start.width_in} />
+    </div>
+
+    <div class="calc__row calc__row--2">
+      <div class="field">
+        <label for="calc-pipe">{d.pipe}</label>
+        <div class="field__control">
+          <select id="calc-pipe" name="pipe">
+            {PIPE_KEYS.map((k) => <option value={k} selected={k === start.pipe_type}>{s.pipes[k]}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calc-roll">{d.roll}</label>
+        <div class="field__control">
+          <select id="calc-roll" name="roll">
+            {rolls.map((k) => <option value={k} selected={k === DEFAULT_FABRIC_ROLL}>{s.rolls[k]}</option>)}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <Field name="groundFall" label={`${d.groundFall} (${s.optional})`} unit={d.groundFallUnit} hint={d.groundFallHint} />
+
+    <fieldset class="calc__group">
+      <legend>{d.pricesTitle} ({s.optional})</legend>
+      <p class="field__hint">{d.pricesHint}</p>
+      <div class="calc__row calc__row--2">
+        <Field name="pipePrice" label={d.pipePrice} prefix="$" unit={d.perFoot} unitLabel={`${s.markup.dollars} ${d.perFoot}`} />
+        <Field name="gravelPrice" label={d.gravelPrice} prefix="$" unit={d.perTon} unitLabel={`${s.markup.dollars} ${d.perTon}`} />
+        <Field name="fabricPrice" label={d.fabricPrice} prefix="$" unit={d.perRoll} unitLabel={`${s.markup.dollars} ${d.perRoll}`} />
+        <Field name="dumpPrice" label={d.dumpPrice} prefix="$" unit={d.perCuYd} unitLabel={`${s.markup.dollars} ${d.perCuYd}`} />
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="calc__results" aria-labelledby="calc-results-title">
+    <h2 id="calc-results-title">{d.materials}</h2>
+    <noscript><p class="calc__message">{s.noscript}</p></noscript>
+    <div aria-live="polite">
+      <p class="calc__message" data-out="message">{d.enter}</p>
+      <div data-out="totals" hidden>
+        <dl class="tiles">
+          <div class="tile"><dt>{d.tilePipe}</dt><dd><span data-out="pipe"></span> <small>{d.unitLf}</small></dd></div>
+          <div class="tile"><dt>{d.tileGravel}</dt><dd><span data-out="gravel"></span> <small>{d.unitTons}</small></dd></div>
+          <div class="tile"><dt>{d.tileFabric}</dt><dd><span data-out="fabric"></span> <small data-out="fabricUnit"></small></dd></div>
+          <div class="tile"><dt>{d.tileSoil}</dt><dd><span data-out="soil"></span> <small>{d.unitCuYd}</small></dd></div>
+        </dl>
+        <p data-out="depthNote" hidden></p>
+        <p class="calc__note" data-out="deeperNote" hidden></p>
+        <div data-out="cost" hidden>
+          <h3>{d.costTitle}</h3>
+          <table class="cost-table">
+            <tbody>
+              <tr data-out="costPipeRow"><th scope="row">{d.costPipe}</th><td data-out="costPipe"></td></tr>
+              <tr data-out="costGravelRow"><th scope="row">{d.costGravel}</th><td data-out="costGravel"></td></tr>
+              <tr data-out="costFabricRow"><th scope="row">{d.costFabric}</th><td data-out="costFabric"></td></tr>
+              <tr data-out="costDumpRow"><th scope="row">{d.costDump}</th><td data-out="costDump"></td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">{d.costTotal}</th><td data-out="costTotal"></td></tr>
+            </tfoot>
+          </table>
+          <p class="calc__note">{d.costNote}</p>
+        </div>
+      </div>
+    </div>
+    <p class="calc__note" data-out="rounded" hidden>{d.rounded}</p>
+    <p class="calc__note" data-out="details" hidden></p>
+  </section>
+</div>
+
+<script>
+  import { bind, formatters, live, strings } from '../../lib/calculators/client';
+  import { calculateDrainageTakeoff, costTakeoff, type FabricRollKey, type PipeKey } from '../../lib/calculators/takeoff';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-calc="drain"]')) {
+    const ui = bind(root);
+    const s = strings();
+    const d = s.drain;
+    const f = formatters(ui.lang);
+
+    // A job type chip fills in its typical depth, width and pipe.
+    root.querySelectorAll<HTMLInputElement>('input[name="preset"]').forEach((chip) =>
+      chip.addEventListener('change', () => {
+        ui.field('depth').value = chip.dataset.depth!;
+        ui.field('width').value = chip.dataset.width!;
+        ui.field<HTMLSelectElement>('pipe').value = chip.dataset.pipe!;
+      }),
+    );
+
+    const update = () => {
+      const length = ui.value('length');
+      const depth = ui.value('depth');
+      const width = ui.value('width');
+      const groundFall = ui.value('groundFall');
+
+      let message: string | null = null;
+      if (length === null || depth === null || width === null) message = d.enter;
+      else if (length <= 0 || depth <= 0 || width <= 0) message = d.mustBePositive;
+      else if (length > 5000 || depth > 120 || width > 60 || (groundFall !== null && groundFall > 120)) message = d.tooBig;
+      else if (groundFall !== null && groundFall < 0) message = d.mustBePositive;
+
+      ui.set('message', message ?? '');
+      ui.show('message', message !== null);
+      ui.show('totals', message === null);
+      ui.show('rounded', message === null);
+      ui.show('details', message === null);
+      if (message !== null) return;
+
+      const t = calculateDrainageTakeoff({
+        length_ft: length!,
+        depth_in: depth!,
+        width_in: width!,
+        pipe_type: ui.field<HTMLSelectElement>('pipe').value as PipeKey,
+        fabric_roll: ui.field<HTMLSelectElement>('roll').value as FabricRollKey,
+        ground_drop_per_10ft: groundFall,
+      });
+
+      ui.set('pipe', f.num(t.pipe.display.linearFeet));
+      ui.set('gravel', f.num(t.aggregate.display.tons, 1));
+      ui.set('fabric', f.num(t.fabric.display.rolls));
+      const rollSize = s.rolls[ui.field<HTMLSelectElement>('roll').value as FabricRollKey];
+      ui.set('fabricUnit', `${t.fabric.display.rolls === 1 ? d.unitRoll : d.unitRolls} (${rollSize})`);
+      ui.set('soil', f.num(t.excavation.display.haulOffCuYd, 1));
+      ui.set('details', d.details(f.num(t.trench.volumeCuYd, 2), f.num(t.fabric.display.squareFeet), f.num(t.fabric.display.wrapWidthFt, 2)));
+
+      const profile = t.trench.profile;
+      ui.show('depthNote', profile !== null);
+      ui.show('deeperNote', profile !== null && !profile.followsGround);
+      if (profile) {
+        const fall = f.num(profile.groundDropPer10Ft, 1);
+        ui.set(
+          'depthNote',
+          profile.followsGround
+            ? d.followsGround(f.num(profile.headDepthIn, 1), fall)
+            : d.headAndDischarge(f.num(profile.headDepthIn, 1), f.num(profile.display.dischargeDepthIn)),
+        );
+        if (!profile.followsGround) ui.set('deeperNote', d.deeper(fall, f.num(profile.display.addedDepthIn)));
+      }
+
+      const price = (name: string) => {
+        const v = ui.value(name);
+        return v !== null && v >= 0 ? v : null;
+      };
+      const cost = costTakeoff(t, {
+        pipePerFoot: price('pipePrice'),
+        gravelPerTon: price('gravelPrice'),
+        fabricPerRoll: price('fabricPrice'),
+        dumpPerCuYd: price('dumpPrice'),
+      });
+      ui.show('cost', cost.subtotal !== null);
+      const lines = [
+        ['costPipe', cost.lines.pipe],
+        ['costGravel', cost.lines.gravel],
+        ['costFabric', cost.lines.fabric],
+        ['costDump', cost.lines.dump],
+      ] as const;
+      for (const [key, value] of lines) {
+        ui.show(`${key}Row`, value !== null);
+        if (value !== null) ui.set(key, f.money(value));
+      }
+      if (cost.subtotal !== null) ui.set('costTotal', f.money(cost.subtotal));
+    };
+
+    live(root, update);
+  }
+</script>
