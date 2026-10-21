@@ -39,6 +39,7 @@ Everything is in **English and Spanish**, for the crew and for the homeowner, sw
 2. **Get paid faster.**
    - Homeowner signs on their phone (typed or drawn) and pays the deposit by card in the same page (Stripe).
    - Text-to-pay final bill with completion photos and sign-off.
+   - **Google review request at the end of every project** (every plan, Free Starter included): when a job is completed, the customer gets one text thanking them, with a link to the company's Google review page, 2 hours later by default (the company picks 0-72 hours), between 9 AM and 6 PM, in English or Spanish. Off until the owner turns it on in Settings with the review link. The office can send it now or cancel it from the job page.
    - Card on file and pre-pay season plans for recurring stops (Solo Founder).
    - Photo change orders ("Scope Creep Shield") approved with one tap (Solo Founder).
    - QuickBooks Online: payments and payout deposits posted automatically (Solo Founder). **Two-way sync** (Crew Pro): customers, price book, invoices and payments kept the same in both apps; a check recorded in QuickBooks marks the DrainBid bill paid. Books export (CSV/Excel with processor fees) on every plan.
@@ -64,7 +65,7 @@ Every number on the site must be one we can show (style guide). These are true o
 - One tap sends a quote with its link; the scripted office flow from bid request to booked job takes 18 taps (`clickthrough/baseline.json`, flow D5).
 - Homeowner signs and pays the deposit in 4 taps (flow D4).
 - Rain day: whole day moved and every customer texted in 3 taps (flow D8).
-- 131 features across the apps (`feature-list.md`).
+- 134 features across the apps (`feature-list.md`).
 - Works offline in the crew app; English and Spanish everywhere.
 
-Not yet provable (need real customers): time saved per bid, % of quotes recovered by follow-ups, days-to-paid. Leave them off until measured. The platform tracks follow-up conversions (Follow-up report) and import sources, so these can be measured.
+Not yet provable (need real customers): time saved per bid, % of quotes recovered by follow-ups, days-to-paid, reviews gained from review requests. Leave them off until measured. The platform tracks follow-up conversions (Follow-up report) and import sources, so these can be measured.

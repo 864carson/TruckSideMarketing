@@ -1,6 +1,6 @@
 # Plans and pricing
 
-Generated from the code (2026-10-16). Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.
+Generated from the code (2026-10-19). Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.
 
 | | Free Starter | Solo Founder | Crew Pro |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Each plan includes everything in the plans to its left.
 - **Text-to-pay deposits**: Collect a deposit (50% by default) by card when the customer approves.
 - **Schedule board & daily routes**: Weekly schedule board, crews and day routes with manual reordering.
 - **1-tap CRM import**: Bring customers over from Yardbook, Jobber, QuickBooks, GorillaDesk or a spreadsheet (within the customer cap).
+- **Automatic Google review requests**: Text the customer a link to your Google review page at the end of every project (turned on in Settings with your review link).
 
 ## Solo Founder
 
@@ -48,7 +49,7 @@ Each plan includes everything in the plans to its left.
 
 ## Also on every plan
 
-These aren't tied to a plan. Highlights worth marketing: English & Spanish everywhere, offline crew app, company website with bid request form, two-way texting, price book and templates, e-signatures, proof of insurance, Books export. Full list: feature-list.md.
+These aren't tied to a plan. Highlights worth marketing: English & Spanish everywhere, the Google review request at the end of every project (listed under Free Starter, so every plan has it), offline crew app, company website with bid request form, two-way texting, price book and templates, e-signatures, proof of insurance, Books export. Full list: feature-list.md.
 
 ## Notes for the pricing page
 
@@ -57,3 +58,4 @@ These aren't tied to a plan. Highlights worth marketing: English & Spanish every
 - Costs and margins are hidden from crew members on every plan; customizing roles is Crew Pro.
 - QuickBooks: Solo Founder posts payments and payouts to QuickBooks Online (one way). Crew Pro adds two-way sync: customers, price book, invoices and payments kept the same in both apps. Two-way sync is new (PR #209): see claims-and-compliance.md before headlining it.
 - Customer schedule updates (Solo Founder, PR #211): the booking confirmation text and email go out on every plan; the holding, week-before and 48-hour updates and the crew's "On my way" text are Solo Founder.
+- Google review requests are on every plan, Free Starter included (they're listed under Free Starter, and every plan includes Free Starter). Off until the owner adds their Google review link in Settings. See claims-and-compliance.md before headlining it.

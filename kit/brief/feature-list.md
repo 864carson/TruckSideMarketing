@@ -1,6 +1,6 @@
-# Feature list (132 features)
+# Feature list (135 features)
 
-Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-16). Same data: ../data/features.json.
+Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-19). Same data: ../data/features.json.
 
 ## Admin site
 
@@ -17,6 +17,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Proof of insurance** (All plans): Upload certificates of insurance (PDF/photo); tracks expiry, warns before renewal, and shows current certificates on estimates.
 - **Support access log** (All plans): Owners see every time DrainBid support opened their account and what sensitive data was revealed.
 - **Export your data** (All plans): The owner downloads everything the company has in one .zip: spreadsheets (customers in columns other CRMs import, jobs, estimates, invoices, payments, expenses, time, price book, team, texts, emails), a complete JSON copy of every record and setting, and every photo, receipt and insurance certificate.
+- **Google review requests** (Free Starter): Turn the automatic review request on or off, paste the Google review link, and pick the delay and the language. Every plan.
 
 ### Team
 
@@ -52,6 +53,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Job costing vs estimate** (Solo Founder): Compare the estimate's cost by category with actual expenses and crew labor.
 - **Delete customers / jobs** (All plans): Delete with a clear warning of everything that goes with it.
 - **Target week & customer updates** (Solo Founder): Set the week a job should start before it's on the route; see every schedule update the customer got and what goes out next.
+- **Review request** (Free Starter): On a completed job: when the review request goes out or went out, the text, and Send now or Cancel.
 
 ### Estimating
 
@@ -275,3 +277,4 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 - **Text-to-pay invoice** (Free Starter): On completion, customer gets a text with photos and a Pay link for the balance (deposit already credited).
 - **Payment confirmation texts** (All plans): Deposit received, payment received, card receipts to the customer; 'collected for 1428 Elm St!' to the company.
+- **Google review request** (Free Starter): At the end of every project (2 hours after it's completed by default, 9 AM to 6 PM), the customer is texted a link to the company's Google review page, in English or Spanish; once per job, never after STOP.

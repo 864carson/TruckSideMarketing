@@ -1,11 +1,21 @@
 # Screenshots
 
-Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-15 on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
+Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-18 with `node clickthrough/run.js --no-branding` on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
 
 Notes before using them:
-- The sample company uploaded its own logo and brown brand color, so the app chrome is brown, not DrainBid Dark Slate. That is the white-label feature working; for DrainBid-branded hero shots, re-run the click-through with the branding step skipped or recolor in design.
+- The sample company skipped the logo upload, so the app chrome (admin site and crew app) is DrainBid Dark Slate.
+- Kept from the 2026-10-15 run on purpose, with the sample company's own logo and brown brand color (the white-label feature): the homeowner pages (D4-01, D4-02, D4-03, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
+
+## Spanish (product-flows-es/, admin-es/)
+
+The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 with `node clickthrough/run.js --no-branding --spanish`. The homeowner pages, company website and S1-05 come from a branded `--spanish` run, like their English versions. The flows tap in English and switch each screen to Spanish for its picture, so the state on each screen is the same as in English.
+
+- The app's own text is in Spanish; the sample data the flows type (job names such as "French drain, back yard", price book items, the change order reason) stays in English. D3-05's text to Rosa is in English because it goes out in the customer's language.
+- S1-10 (upgrade dialog over Settings › Team) is from a later run with the app's fixes for plan-limit text in Spanish (RightHandyman PR #215).
+- admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). admin-es/ also has both review request screens (admin-review-request-sent.png, admin-review-request-settings.png), rendered in the same run with the admin site and the company's text language in Spanish, so the customer's text is in Spanish too. The other admin-*.png screens have no Spanish version yet.
+- admin-es/ also has the Spanish "Exporte sus datos" screens (admin-export-data.png, admin-export-data-phone.png), from RightHandyman PR #220.
 
 ## Best candidates for the site
 
@@ -13,11 +23,15 @@ Notes before using them:
 |---|---|
 | admin-customer-updates-log.png | Scheduling / Solo Founder: a job's "Customer updates" log on the admin site, showing the real booking and "still on the schedule" texts the customer got. Desktop, sample data, rendered from the PR #211 build. Best image for the "no more 'when are you coming?' calls" block |
 | admin-schedule-update-settings.png | Scheduling: Settings › Job rules, "Customer schedule updates" (on/off, usual start time, time zone, how often). Desktop, PR #211 build |
-| admin-export-data-en.png | Switching / Pricing: Settings › Company, "Export your data" (what's in the .zip and **Download all data**). Desktop, sample data, DrainBid's own colors |
-| admin-export-data-es.png | The same screen in Spanish ("Exporte sus datos"), for the Spanish pages |
-| admin-export-data-en-phone.png | The same section on a phone (390 px wide, 3x). Put it in a phone frame |
-| admin-export-data-es-phone.png | The phone screen in Spanish |
+| admin-export-data.png | Switch / Pricing (every plan): Settings › Company, "Export your data" (what's in the .zip and **Download all data**). Desktop 1280 px, sample data, DrainBid's own colors. Spanish in admin-es/ |
+| admin-export-data-phone.png | The same section on a phone (390 px wide, 3x). Put it in a phone frame. Spanish in admin-es/ |
 | admin-target-week.png | Scheduling: a job's target week in the Schedule card, before it's on a crew's route. Desktop, PR #211 build |
+| admin-stops-under-target.png | Reports (Solo Founder): the dashboard's "Stops under your hourly target" card, with weekly stops to reprice and the worst stops. Crop of D9-01 |
+| admin-business-overview.png | Reports (every plan): the dashboard's "How it's going" tiles for the last 30 days. Crop of D9-01 |
+| admin-rate-audit.png | Reports (Crew Pro): the rate audit, recurring customers lowest $/hr first, two flagged "Reprice or drop". Crop of D9-02 |
+| admin-stop-rate-badges.png | Reports / Scheduling: a crew's day route with a green $85/hr and a yellow $57/hr "Low margin" badge. Crop of D9-03 |
+| admin-review-request-sent.png | Payments (every plan): a completed job's "Review request" card on the admin site, with the Google review request text the customer got. Admin site in a 520 px wide window at 2x (976 px), so the text stays readable at site sizes; sample data, rendered 2026-10-19 from the RightHandyman branch `ccr-fd15399f-v449lm` build. Best image for the review request block |
+| admin-review-request-settings.png | Payments / Settings (every plan): Settings › Job rules, "Google review requests" (review link, on/off, when to send, language). Same window and build |
 | admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |
@@ -46,7 +60,7 @@ Notes before using them:
 | product-flows/S1-02.png | 2. Name the company | Create your company |
 | product-flows/S1-03.png | 3. Sign up with Google | Google account chooser › Dashboard |
 | product-flows/S1-04.png | 4. Set the alert phone | Settings › Company |
-| product-flows/S1-05.png | 5. Upload the logo | Settings › Logo & colors |
+| product-flows/S1-05.png | 5. Upload the logo (2026-10-15 run, branded) | Settings › Logo & colors |
 | product-flows/S1-06.png | 6. Load the starter price book | Price book › Items |
 | product-flows/S1-07.png | 7. Set material prices | Price book › Material prices |
 | product-flows/S1-08.png | 8. Add a crew | Schedule › Crews |
@@ -141,3 +155,13 @@ Notes before using them:
 |---|---|---|
 | product-flows/D8-01.png | 1. Open today's route | Crew app › Today |
 | product-flows/D8-02.png | 2. Move the day for rain | Crew app › Today › Rain day |
+
+## D9 · Which jobs make money
+
+Setup books four weekly yard drain checks for the imported customers (two on each of two weekdays last week, $60 to $120 a visit) and works four weeks of past visits on them through the API: clock in, job timer, clock out, with some visits running long. Times are the crew's job timer; the target is the default $60/hr.
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D9-01.png | 1. Open the dashboard | Dashboard › How it's going, Stops under your hourly target |
+| product-flows/D9-02.png | 2. Open the rate audit | Rate audit |
+| product-flows/D9-03.png | 3. Open a day's route | Schedule › crew day |
