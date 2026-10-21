@@ -34,6 +34,8 @@ export const launch = {
   googleReviewRequests: false,
   /** Export your data (owner, every plan): flip once the app's export PR is merged and deployed. */
   dataExport: false,
+  /** Emergency call-outs (Crew Pro), RightHandyman PRs #223 and #224: flip once #224 is merged and deployed. */
+  emergencyCallouts: false,
   /** No customer quotes yet: keep the Customers page out of the nav until there are real ones. */
   customerStories: false,
   /** iOS and Android apps: no store badges until both are published. */
@@ -48,6 +50,7 @@ export const heldBackFeatureKeys = new Set<string>([
   ...(launch.quickbooksTwoWay ? [] : ['quickbooks_net_sync']),
   ...(launch.customerScheduleUpdates ? [] : ['customer_schedule_updates']),
   ...(launch.googleReviewRequests ? [] : ['google_review_requests']),
+  ...(launch.emergencyCallouts ? [] : ['emergency_callouts']),
 ]);
 
 /** Links take an `es` label for Spanish pages (see src/i18n). */

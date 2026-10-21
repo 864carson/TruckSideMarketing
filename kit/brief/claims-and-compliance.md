@@ -29,6 +29,12 @@ Check this before publishing any page.
   - The customer spreadsheet uses column names most CRMs import, and DrainBid's own importer reads it back. Say "imports into most other CRMs" or "opens in Excel or Google Sheets", not "one-click move to Jobber" or "works with every CRM": we haven't tested each one.
   - Not included: sign-in secrets, link codes and the QuickBooks connection keys. Customer links in old texts stop working once an account is closed.
   - Not "instant": with lots of photos the download takes a few minutes.
+- **Emergency call-outs -- only as they really work.** Built in RightHandyman PRs #223 and #224 (Crew Pro). Hold it back as a headline until #224 is merged and deployed (`launch.emergencyCallouts`). When you describe it, stay inside these facts:
+  - Two taps on the crew app's Today screen (Emergency, then confirm) by someone who can manage routes: the crew's stops still to do move to the **next workday**, ahead of what's booked there, in the same order (flow D10). Not "reschedules itself", not "picks the best day", not "dispatches the emergency job": the emergency job is booked the usual way.
+  - Stops the crew finished or started that day stay where they are. Only that crew moves; other crews keep their day. The office can move several crews, or pick the dates, on the admin site.
+  - Each moved customer gets one text in the company's own words (set once in Settings, English or Spanish default), never "due to weather". Customers who replied STOP aren't texted, and the text ends with the opt-out line.
+  - It needs signal when tapped: unlike clock-ins, site logs and estimates, it isn't saved on the phone to send later. Don't say it works offline.
+  - Crew Pro. Moving a whole day for rain stays Solo Founder; don't say emergency call-outs are on Solo Founder.
 - **"Plans from $49/month".** The style guide uses this as a formatting example; the real price is $39/month (Solo Founder). Use `pricing-and-plans.md`.
 - **App store badges / download links** until the iOS and Android apps are published. The app is "DrainBid", bundle id `com.drainbid.app` on both.
 - **Unmeasured numbers** ("save 10 hours a week", "recover 30% of quotes"). Only numbers we can show (see product-brief.md, "Proof points").

@@ -1,6 +1,6 @@
 {
-  "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
-  "generatedAt": "2026-10-19",
+  "generatedFrom": "864carson/RightHandyman (PR #224, emergency call-outs on Crew Pro), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
+  "generatedAt": "2026-10-21",
   "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
   "planFeatures": [
     {
@@ -223,6 +223,15 @@
       "key": "rate_audit",
       "name": "Rate audit & unprofitable customer reports",
       "description": "Which recurring accounts earn under your hourly target, and what to reprice or drop.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "emergency_callouts",
+      "name": "Emergency call-outs",
+      "description": "Clear the rest of one crew's day in two taps when an emergency pulls it off the route, and text those customers your own emergency message.",
       "plan": "Crew Pro",
       "planKey": "growth_crew",
       "built": true,

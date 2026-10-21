@@ -122,6 +122,16 @@ export const screens = {
     alt: "DrainBid crew app moving a whole day's route to a rain date",
     altEs: 'App de la cuadrilla de DrainBid moviendo la ruta de todo un día a otra fecha por lluvia',
   },
+  'D10-01': {
+    kind: 'phone',
+    alt: "DrainBid crew app Today screen with the Emergency: clear the rest of the day button above the crew's stops",
+    altEs: 'Pantalla Hoy de la app de la cuadrilla de DrainBid con el botón Emergencia: liberar el resto del día sobre las paradas de la cuadrilla',
+  },
+  'D10-02': {
+    kind: 'phone',
+    alt: 'DrainBid crew app after an emergency call-out: 2 stops moved to tomorrow and those customers texted, the finished stop still on today',
+    altEs: 'App de la cuadrilla de DrainBid después de una llamada de emergencia: 2 paradas movidas a mañana y esos clientes avisados, la parada terminada sigue en hoy',
+  },
   'S1-05': {
     kind: 'desktop',
     alt: 'DrainBid admin site settings for the company logo and colors',

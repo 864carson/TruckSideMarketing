@@ -46,6 +46,7 @@ Everything is in **English and Spanish**, for the crew and for the homeowner, sw
 3. **Run the crew from a phone that works with no signal.**
    - Schedule board, crews, day routes; drag to reorder (Free Starter). 1-tap route optimization with real driving times (Crew Pro).
    - Rain day: move a whole day's route and text every customer in one tap (Solo Founder).
+   - **Emergency call-outs** (Crew Pro): when a flooded basement pulls a crew off its route, two taps on the crew app's Today screen move that crew's stops still to do to the front of the next workday, in order, and text those customers the company's own emergency message (English or Spanish). Stops already finished or started stay; other crews keep their day.
    - **Automatic customer updates, deposit to first day**, so homeowners never call to ask "when are you coming?": a booking confirmation text and email with the receipt when the deposit lands (every plan); then a "still on the schedule" text every week or so, a site-prep checklist a week before (gates, pets, sprinkler lines, 811), a 48-hour confirmation with the start time and the weather forecast, and an "On my way" text with an ETA when the crew lead taps it in the crew app (Solo Founder). Before a job has a date, the office sets a target week and the texts use it; when the date moves, the next text says the new one.
    - Pre-work photo and 811 markout log with watermarked photos and a homeowner baseline report (Solo Founder); crew can't start a job without it (Crew Pro).
    - Costs and margins hidden from crew on every plan; custom role permissions (Crew Pro).
@@ -65,7 +66,8 @@ Every number on the site must be one we can show (style guide). These are true o
 - One tap sends a quote with its link; the scripted office flow from bid request to booked job takes 18 taps (`clickthrough/baseline.json`, flow D5).
 - Homeowner signs and pays the deposit in 4 taps (flow D4).
 - Rain day: whole day moved and every customer texted in 3 taps (flow D8).
-- 134 features across the apps (`feature-list.md`).
+- Emergency call-out: the rest of a crew's day moved and those customers texted in 2 taps, with the finished stop left in place (flow D10).
+- 137 features across the apps (`feature-list.md`).
 - Works offline in the crew app; English and Spanish everywhere.
 
 Not yet provable (need real customers): time saved per bid, % of quotes recovered by follow-ups, days-to-paid, reviews gained from review requests. Leave them off until measured. The platform tracks follow-up conversions (Follow-up report) and import sources, so these can be measured.

@@ -48,6 +48,7 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 | product-flows/D7-03.png | Get paid: complete job with photos |
 | product-flows/D7-04.png | Get paid: homeowner bill |
 | product-flows/D8-02.png | Scheduling: rain day |
+| product-flows/D10-02.png | Scheduling: emergency call-out (Crew Pro). Spanish pages: D10-01 |
 | product-flows/S1-14.png | Onboarding: import from Jobber |
 | product-flows/D5-01.png | Company website bid request form |
 | product-flows/S1-05.png | Branding: company logo & colors |
@@ -155,6 +156,17 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 |---|---|---|
 | product-flows/D8-01.png | 1. Open today's route | Crew app › Today |
 | product-flows/D8-02.png | 2. Move the day for rain | Crew app › Today › Rain day |
+
+## D10 · Emergency call-out
+
+Setup books three weekly downspout and catch basin checks on today's route for Crew A and times the first one as done. Then the owner taps Emergency and confirms (2 taps): the finished stop stays, the other two move to tomorrow, and both customers get the emergency text. From RightHandyman PR #224 (Crew Pro), `--no-branding`, 2026-10-21.
+
+| File | Step | Screen |
+|---|---|---|
+| product-flows/D10-01.png | 1. Open today's route | Crew app › Today, with **Emergency: clear the rest of the day** |
+| product-flows/D10-02.png | 2. Clear the rest of the day | Crew app › Today: "Moved 2 stops to Tomorrow. 2 customers are being texted.", the finished stop still there |
+
+Spanish: product-flows-es/D10-01.png only. In the Spanish run the notice on D10-02 stays in English (it's written when the button is tapped, before the screen switches to Spanish), so it isn't included; Spanish pages use D10-01.
 
 ## D9 · Which jobs make money
 
