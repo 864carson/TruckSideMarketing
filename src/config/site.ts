@@ -22,11 +22,16 @@ export const launch = {
   quickbooksTwoWay: false,
   /** PR #211: flip once merged and deployed. */
   customerScheduleUpdates: false,
+  /** Export your data (owner, every plan): flip once the app's export PR is merged and deployed. */
+  dataExport: false,
   /** No customer quotes yet: keep the Customers page out of the nav until there are real ones. */
   customerStories: false,
   /** iOS and Android apps: no store badges until both are published. */
   appStoreBadges: false,
 };
+
+/** Feature ids (kit/data/features.json) held back by the switches above, for features every plan has. */
+export const heldBackFeatureIds = new Set<string>([...(launch.dataExport ? [] : ['F135'])]);
 
 /** Plan-feature keys (kit/data/plan-features.json) held back by the switches above. */
 export const heldBackFeatureKeys = new Set<string>([

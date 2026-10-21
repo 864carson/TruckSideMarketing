@@ -5,7 +5,7 @@
 import plansData from '../../kit/data/plans.json';
 import planFeaturesData from '../../kit/data/plan-features.json';
 import featuresData from '../../kit/data/features.json';
-import { heldBackFeatureKeys } from '../config/site';
+import { heldBackFeatureIds, heldBackFeatureKeys } from '../config/site';
 
 export type Plan = (typeof plansData.plans)[number];
 export type PlanFeature = (typeof planFeaturesData.planFeatures)[number];
@@ -33,7 +33,7 @@ export const planFeatures: PlanFeature[] = planFeaturesData.planFeatures.filter(
 
 export const featuresForPlan = (planKey: string) => planFeatures.filter((f) => f.planKey === planKey);
 
-export const features: Feature[] = featuresData.features.filter((f) => f.built && shown(f.feature));
+export const features: Feature[] = featuresData.features.filter((f) => f.built && shown(f.feature) && !heldBackFeatureIds.has(f.id));
 
 /** Whole dollars, as marketing headlines use them: $0, $39, $1,200. */
 export const dollars = (amount: number) => `$${amount.toLocaleString('en-US')}`;

@@ -6,16 +6,21 @@ Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketin
 
 | Folder | What's in it |
 |---|---|
-| `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 131 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
+| `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 132 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
 | `style-guide/` | The product style guide: voice, color, type, layout, components, marketing site patterns, print, with 14 reference images |
 | `brand/` | Logo (light, dark, black, white; SVG + PNG), the D mark, favicons and web manifest, iOS and Android app icons. See `brand/README.md` |
 | `design-tokens/` | `tokens.css` (the `--db-*` CSS variables the apps use), `base.css` (the web apps' base styles), and the token source (`src/`) |
 | `fonts/` | Barlow Condensed 400/600/700 (headlines) and Inter 400/600 (body), latin woff2, SIL Open Font License |
-| `screenshots/` | 58 real product screens on sample data (phone and desktop; the newest are the customer schedule updates screens). **INDEX.md** says what each shows, which to use where, and which not to publish |
+| `screenshots/` | 62 real product screens on sample data (phone and desktop; the newest are the customer schedule updates screens). **INDEX.md** says what each shows, which to use where, and which not to publish |
 | `data/` | `plans.json`, `plan-features.json`, `features.json` (generated from the app's code) and the original feature inventory spreadsheet (from Oct 12, before #200, #209 and #211: use `features.json` for current plans) |
 | `CLAUDE.md` | Guidance for Claude (and people) working on the site. Put this kit in the new repo as `kit/` and move `CLAUDE.md` to the repo root; it refers to `kit/...` paths |
 
 ## What changed in this version
+
+- **Export your data.** The owner can download everything the company has as one .zip (Settings › Company), on every plan: the safe way out that makes trying DrainBid safe. Added as F135 to `data/features.json` and the feature list, to the product brief, to claims-and-compliance (how to describe it), and four new screenshots (`admin-export-data-*.png`: desktop and phone, English and Spanish, in DrainBid's own colors).
+
+### Before that
+
 
 - **Customer schedule updates (PR #211).** From the deposit to the first day, the homeowner gets a booking confirmation (every plan), "still on the schedule" texts, a site-prep checklist a week before, a 48-hour confirmation with the time and weather, and the crew's "On my way" text with an ETA (Solo Founder). Added to the product brief (pillar 3), pricing, the feature list (4 new features, 131 in all), the site plan, and claims-and-compliance (how to describe it: not "live tracking", weather is US only). Three new admin screenshots.
 

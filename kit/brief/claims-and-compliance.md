@@ -17,6 +17,12 @@ Check this before publishing any page.
   - Weather comes from the US National Weather Service, so the forecast line is US only and left out when there's no forecast (more than 7 days out, no site location). Don't promise "weather alerts" or "rain predictions"; the rain day texts are a separate feature (one tap by the office).
   - The ETA is an estimate from the phone's location and driving time, not live tracking. Don't say "track your crew" or "live map".
   - Not "AI" and not "fully automatic scheduling": the office still sets the date (or a target week); the texts follow it.
+- **Export your data -- only as it really works.** Built in the app's export PR (every plan). Hold it back as a headline until that PR is merged and deployed (`launch.dataExport`). When you describe it, stay inside these facts:
+  - The company's **owner** downloads it (Settings › Company › Export your data), any time, on every plan. Admins and crew can't, and DrainBid support can't download it for them.
+  - One .zip: spreadsheets (CSV) of customers, properties, leads, jobs, estimates and line items, invoices, payments, expenses, time, price book, team, texts and emails; a complete copy of every record and setting (JSON); every photo, receipt and insurance certificate, and the logo.
+  - The customer spreadsheet uses column names most CRMs import, and DrainBid's own importer reads it back. Say "imports into most other CRMs" or "opens in Excel or Google Sheets", not "one-click move to Jobber" or "works with every CRM": we haven't tested each one.
+  - Not included: sign-in secrets, link codes and the QuickBooks connection keys. Customer links in old texts stop working once an account is closed.
+  - Not "instant": with lots of photos the download takes a few minutes.
 - **"Plans from $49/month".** The style guide uses this as a formatting example; the real price is $39/month (Solo Founder). Use `pricing-and-plans.md`.
 - **App store badges / download links** until the iOS and Android apps are published. The app is "DrainBid", bundle id `com.drainbid.app` on both.
 - **Unmeasured numbers** ("save 10 hours a week", "recover 30% of quotes"). Only numbers we can show (see product-brief.md, "Proof points").

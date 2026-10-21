@@ -13,6 +13,10 @@ Notes before using them:
 |---|---|
 | admin-customer-updates-log.png | Scheduling / Solo Founder: a job's "Customer updates" log on the admin site, showing the real booking and "still on the schedule" texts the customer got. Desktop, sample data, rendered from the PR #211 build. Best image for the "no more 'when are you coming?' calls" block |
 | admin-schedule-update-settings.png | Scheduling: Settings › Job rules, "Customer schedule updates" (on/off, usual start time, time zone, how often). Desktop, PR #211 build |
+| admin-export-data-en.png | Switching / Pricing: Settings › Company, "Export your data" (what's in the .zip and **Download all data**). Desktop, sample data, DrainBid's own colors |
+| admin-export-data-es.png | The same screen in Spanish ("Exporte sus datos"), for the Spanish pages |
+| admin-export-data-en-phone.png | The same section on a phone (390 px wide, 3x). Put it in a phone frame |
+| admin-export-data-es-phone.png | The phone screen in Spanish |
 | admin-target-week.png | Scheduling: a job's target week in the Schedule card, before it's on a crew's route. Desktop, PR #211 build |
 | admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |

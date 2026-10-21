@@ -34,6 +34,7 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 |---|---|---|
 | `quickbooksTwoWay` | PR #209 is deployed and run against a real QuickBooks sandbox company | Payments page block and the pricing row for Crew Pro two-way sync |
 | `customerScheduleUpdates` | PR #211 is merged and deployed | The "No more 'when are you coming?' calls" block on Home and Scheduling, and the pricing row |
+| `dataExport` | The app's export PR (Export your data) is merged and deployed | The "Leave any time with your data" block on Switch, the "Export all your data" line and "What if DrainBid isn't for me?" on Pricing, and the feature on Every feature. Spanish screenshots are ready for the Spanish pages (`admin-export-data-es*.png`) |
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
 

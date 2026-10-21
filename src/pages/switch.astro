@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import FinalCta from '../components/FinalCta.astro';
+import { launch } from '../config/site';
 ---
 
 <Base title="Switch from Jobber or Yardbook" description="Move your customers to DrainBid from Jobber, Yardbook, QuickBooks, GorillaDesk or a spreadsheet.">
@@ -18,6 +19,12 @@ import FinalCta from '../components/FinalCta.astro';
     <FeatureBlock title="Your customer list, not a fresh start" flip>
       <p>Pick where your list lives today and DrainBid brings the customers over. On Free Starter you can import up to 25 active customers; paid plans have no limit.</p>
     </FeatureBlock>
+    {launch.dataExport && (
+      <FeatureBlock title="Leave any time with your data" screen="admin-export-data-en" plan="Every plan" id="export">
+        <p>Trying DrainBid is safe because leaving is easy. As the owner, you download everything in one file: spreadsheets of your customers, jobs, estimates, invoices and payments, a full copy of every record, and every photo.</p>
+        <p>The spreadsheets open in Excel or Google Sheets, and your customer list imports into most other CRMs.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />
