@@ -91,7 +91,7 @@ export const featuresEs: Record<string, [name: string, description: string]> = {
   F083: ['Reordenar a mano, fijar y poner hora', 'Suba o baje paradas, fíjelas en su lugar o póngalas a la hora que pidió el cliente.'],
   F084: ['Historial de la agenda', 'Quién programó, movió, reordenó o fijó qué, y cuándo.'],
   F085: ['Día de lluvia: reprogramar en bloque', 'Mueva todas las paradas de un día, de todas o algunas cuadrillas, a otra fecha en un paso, en el mismo orden, y avise por mensaje la nueva fecha a cada cliente.'],
-  F086: ['Botón Día de lluvia', 'El mismo cambio en bloque desde la pantalla Hoy; queda en cola si no hay señal.'],
+  F086: ['Botón Día de lluvia', 'El mismo cambio en bloque desde la pantalla Hoy; necesita señal (sin ella no se mueve nada y la app lo dice).'],
   F087: ['Mensajes a clientes por retraso por lluvia', 'Un mensaje a cada cliente afectado con la fecha anterior y la nueva; respeta a quienes se dieron de baja.'],
   F088: ['Hoy: la ruta de la cuadrilla', 'Las paradas de hoy de su cuadrilla, en orden, todo guardado para usarse sin señal.'],
   F089: ['Marcar entrada y salida', 'Marque su entrada en un trabajo y vea sus horas de hoy.'],

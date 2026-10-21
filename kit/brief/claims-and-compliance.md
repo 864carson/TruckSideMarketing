@@ -35,6 +35,7 @@ Check this before publishing any page.
   - Each moved customer gets one text in the company's own words (set once in Settings, English or Spanish default), never "due to weather". Customers who replied STOP aren't texted, and the text ends with the opt-out line.
   - It needs signal when tapped: unlike clock-ins, site logs and estimates, it isn't saved on the phone to send later. Don't say it works offline.
   - Crew Pro. Moving a whole day for rain stays Solo Founder; don't say emergency call-outs are on Solo Founder.
+- **Rain day and emergency moves don't work offline.** They need signal when tapped; with none, nothing moves, no one is texted, and the app says so (RightHandyman PR #225). Don't say or imply rain days work with no signal. What does: the day's route (saved on the phone) and clock-ins, timers, site logs, photos, change orders, estimates and completed jobs (saved and sent when back in range).
 - **"Plans from $49/month".** The style guide uses this as a formatting example; the real price is $39/month (Solo Founder). Use `pricing-and-plans.md`.
 - **App store badges / download links** until the iOS and Android apps are published. The app is "DrainBid", bundle id `com.drainbid.app` on both.
 - **Unmeasured numbers** ("save 10 hours a week", "recover 30% of quotes"). Only numbers we can show (see product-brief.md, "Proof points").
