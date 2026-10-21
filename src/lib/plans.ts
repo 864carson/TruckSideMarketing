@@ -5,7 +5,7 @@
 import plansData from '../../kit/data/plans.json';
 import planFeaturesData from '../../kit/data/plan-features.json';
 import featuresData from '../../kit/data/features.json';
-import { heldBackFeatureKeys } from '../config/site';
+import { heldBackFeatureIds, heldBackFeatureKeys } from '../config/site';
 import type { Lang } from '../i18n';
 import { planFeaturesEs } from '../i18n/plan-features.es';
 import { appsEs, areasEs, featuresEs } from '../i18n/features.es';
@@ -45,7 +45,7 @@ export const featuresForPlan = (planKey: string, lang: Lang = 'en'): PlanFeature
   });
 };
 
-export const features: Feature[] = featuresData.features.filter((f) => f.built && shown(f.feature));
+export const features: Feature[] = featuresData.features.filter((f) => f.built && shown(f.feature) && !heldBackFeatureIds.has(f.id));
 
 /** Every feature, with Spanish names, descriptions, apps and areas on Spanish pages. */
 export const featuresFor = (lang: Lang): Feature[] => {

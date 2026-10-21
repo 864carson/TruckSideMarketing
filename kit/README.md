@@ -6,7 +6,7 @@ Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketin
 
 | Folder | What's in it |
 |---|---|
-| `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 134 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
+| `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 135 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
 | `style-guide/` | The product style guide: voice, color, type, layout, components, marketing site patterns, print, with 14 reference images |
 | `brand/` | Logo (light, dark, black, white; SVG + PNG), the D mark, favicons and web manifest, iOS and Android app icons. See `brand/README.md` |
 | `design-tokens/` | `tokens.css` (the `--db-*` CSS variables the apps use), `base.css` (the web apps' base styles), and the token source (`src/`) |
@@ -17,6 +17,7 @@ Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketin
 
 ## What changed in this version
 
+- **Export your data (RightHandyman PR #220).** The owner can download everything the company has as one .zip (Settings › Company), on every plan: the easy way out that makes trying DrainBid safe. Added as F135 to `data/features.json` and the feature list, to the product brief, to claims-and-compliance (how to describe it), and two new screens in English and Spanish (`admin-export-data.png` desktop and `admin-export-data-phone.png`, Spanish in `admin-es/`), in DrainBid's own colors.
 - **Google review requests (RightHandyman branch `ccr-fd15399f-v449lm`, 2026-10-19).** At the end of every project the customer gets one text with the company's Google review link, on every plan. Added to the product brief (pillar 2), pricing (Free Starter, so every plan), the feature list (3 new features, 134 in all), the site plan, and claims-and-compliance (no review gating or incentives, no promised results). Two new admin screenshots, in English and Spanish (`admin-review-request-sent.png`, `admin-review-request-settings.png`).
 
 ### Earlier
@@ -38,6 +39,7 @@ UT Orange #FF8200 (actions) · Dark Slate #1C242B · Night Slate #121826 · Off-
 6. When to headline QuickBooks two-way sync (Crew Pro). It's merged (PR #209); wait until it's deployed and run once against a real QuickBooks sandbox company. `brief/claims-and-compliance.md` says how to describe it.
 7. When to headline customer schedule updates. Built (PR #211); wait until it's merged and deployed. Good candidate for a home page block: "No more 'when are you coming?' calls."
 8. When to headline Google review requests. Built on the RightHandyman branch `ccr-fd15399f-v449lm`; wait until it's merged and deployed. Screenshots of its settings card and the job page's Review request card are in `screenshots/` and `screenshots/admin-es/`.
+9. When to headline Export your data. Built in RightHandyman PR #220; wait until it's merged and deployed (`launch.dataExport`).
 
 ## Keeping it current
 

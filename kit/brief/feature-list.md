@@ -1,4 +1,4 @@
-# Feature list (134 features)
+# Feature list (135 features)
 
 Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-19). Same data: ../data/features.json.
 
@@ -16,6 +16,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Logo & colors (branding)** (All plans): Upload a logo; brand colors are pulled from it (or picked) and applied to the admin, crew app, website, estimate pages and emails, with contrast rules that keep everything readable in sunlight.
 - **Proof of insurance** (All plans): Upload certificates of insurance (PDF/photo); tracks expiry, warns before renewal, and shows current certificates on estimates.
 - **Support access log** (All plans): Owners see every time DrainBid support opened their account and what sensitive data was revealed.
+- **Export your data** (All plans): The owner downloads everything the company has in one .zip: spreadsheets (customers in columns other CRMs import, jobs, estimates, invoices, payments, expenses, time, price book, team, texts, emails), a complete JSON copy of every record and setting, and every photo, receipt and insurance certificate.
 - **Google review requests** (Free Starter): Turn the automatic review request on or off, paste the Google review link, and pick the delay and the language. Every plan.
 
 ### Team

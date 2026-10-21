@@ -15,6 +15,7 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 - The app's own text is in Spanish; the sample data the flows type (job names such as "French drain, back yard", price book items, the change order reason) stays in English. D3-05's text to Rosa is in English because it goes out in the customer's language.
 - S1-10 (upgrade dialog over Settings › Team) is from a later run with the app's fixes for plan-limit text in Spanish (RightHandyman PR #215).
 - admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). admin-es/ also has both review request screens (admin-review-request-sent.png, admin-review-request-settings.png), rendered in the same run with the admin site and the company's text language in Spanish, so the customer's text is in Spanish too. The other admin-*.png screens have no Spanish version yet.
+- admin-es/ also has the Spanish "Exporte sus datos" screens (admin-export-data.png, admin-export-data-phone.png), from RightHandyman PR #220.
 
 ## Best candidates for the site
 
@@ -22,6 +23,8 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 |---|---|
 | admin-customer-updates-log.png | Scheduling / Solo Founder: a job's "Customer updates" log on the admin site, showing the real booking and "still on the schedule" texts the customer got. Desktop, sample data, rendered from the PR #211 build. Best image for the "no more 'when are you coming?' calls" block |
 | admin-schedule-update-settings.png | Scheduling: Settings › Job rules, "Customer schedule updates" (on/off, usual start time, time zone, how often). Desktop, PR #211 build |
+| admin-export-data.png | Switch / Pricing (every plan): Settings › Company, "Export your data" (what's in the .zip and **Download all data**). Desktop 1280 px, sample data, DrainBid's own colors. Spanish in admin-es/ |
+| admin-export-data-phone.png | The same section on a phone (390 px wide, 3x). Put it in a phone frame. Spanish in admin-es/ |
 | admin-target-week.png | Scheduling: a job's target week in the Schedule card, before it's on a crew's route. Desktop, PR #211 build |
 | admin-stops-under-target.png | Reports (Solo Founder): the dashboard's "Stops under your hourly target" card, with weekly stops to reprice and the worst stops. Crop of D9-01 |
 | admin-business-overview.png | Reports (every plan): the dashboard's "How it's going" tiles for the last 30 days. Crop of D9-01 |

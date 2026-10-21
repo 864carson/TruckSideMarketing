@@ -18,6 +18,7 @@ const everyPlan = [
   'Exportación contable (CSV o Excel, con las comisiones del procesador de pagos)',
   'Costos y márgenes ocultos para los miembros del equipo',
   ...(launch.googleReviewRequests ? ['Una solicitud de reseña en Google por mensaje al terminar cada trabajo'] : []),
+  ...(launch.dataExport ? ['Exporte todos sus datos cuando quiera: hojas de cálculo, una copia completa y sus fotos'] : []),
 ];
 
 const faqs = [
@@ -37,6 +38,14 @@ const faqs = [
     q: '¿Puedo agregar más personas?',
     a: `Solo Founder incluye 2 puestos y Crew Pro 5. Agregue más por ${dollars(extraSeat.monthlyPrice)}/mes cada uno.`,
   },
+  ...(launch.dataExport
+    ? [
+        {
+          q: '¿Y si DrainBid no es para mí?',
+          a: 'Descargue todos sus datos desde Configuración › Empresa: hojas de cálculo de sus clientes, trabajos, cotizaciones, facturas y pagos, una copia completa de cada registro y sus fotos. Su lista de clientes se puede importar en la mayoría de los otros CRM.',
+        },
+      ]
+    : []),
   {
     q: '¿Cómo funcionan los pagos con tarjeta?',
     a: 'Sus clientes pagan con tarjeta a través de Stripe. Las comisiones de Stripe aparecen en la exportación contable.',

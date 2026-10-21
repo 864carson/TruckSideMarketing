@@ -56,7 +56,7 @@ Everything is in **English and Spanish**, for the crew and for the homeowner, sw
    - Rate audit: which recurring customers earn under target and what to reprice (Crew Pro).
    - Business overview and follow-up report on the dashboard.
 
-Also: two-way texting with customers, email, customer import from Jobber/Yardbook/QuickBooks/GorillaDesk/CSV/Excel ("switch in 2 minutes"), proof of insurance shown to homeowners, company logo and colors on everything the homeowner sees.
+Also: two-way texting with customers, email, customer import from Jobber/Yardbook/QuickBooks/GorillaDesk/CSV/Excel ("switch in 2 minutes"), and the way back out: the owner can export all the company's data any time, on every plan (spreadsheets, a full JSON copy and every photo), proof of insurance shown to homeowners, company logo and colors on everything the homeowner sees.
 
 ## Proof points you can show today
 

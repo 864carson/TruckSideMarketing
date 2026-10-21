@@ -1,8 +1,8 @@
 {
   "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
   "generatedAt": "2026-10-19",
-  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
-  "count": 134,
+  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21.",
+  "count": 135,
   "features": [
     {
       "id": "F001",
@@ -171,6 +171,16 @@
       "name": "Support access log",
       "feature": null,
       "description": "Owners see every time DrainBid support opened their account and what sensitive data was revealed.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F135",
+      "app": "Admin site",
+      "area": "Settings",
+      "name": "Export your data",
+      "feature": null,
+      "description": "The owner downloads everything the company has in one .zip: spreadsheets (customers in columns other CRMs import, jobs, estimates, invoices, payments, expenses, time, price book, team, texts, emails), a complete JSON copy of every record and setting, and every photo, receipt and insurance certificate. Every plan.",
       "plan": "All plans",
       "built": true
     },

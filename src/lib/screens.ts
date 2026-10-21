@@ -177,6 +177,16 @@ export const screens = {
     alt: 'DrainBid admin site settings for Google review requests: the review link, on or off, when to send it and the language of the text',
     altEs: 'Configuración de las solicitudes de reseñas en Google en el sitio de la oficina de DrainBid: el enlace de reseñas, activadas o no, cuándo se envía y el idioma del mensaje',
   },
+  'admin-export-data': {
+    kind: 'desktop',
+    alt: 'DrainBid admin site settings, Export your data: spreadsheets, a full copy of every record, and your photos in one .zip, with a Download all data button',
+    altEs: 'Configuración del sitio de la oficina de DrainBid, Exporte sus datos: hojas de cálculo, una copia completa de cada registro y sus fotos en un .zip, con el botón Descargar todos los datos',
+  },
+  'admin-export-data-phone': {
+    kind: 'phone',
+    alt: 'DrainBid admin site on a phone: Export your data, with a Download all data button',
+    altEs: 'El sitio de la oficina de DrainBid en un teléfono: Exporte sus datos, con el botón Descargar todos los datos',
+  },
   'admin-quickbooks-two-way': {
     kind: 'desktop',
     alt: 'DrainBid admin site QuickBooks two-way sync settings, with a customer match to review',

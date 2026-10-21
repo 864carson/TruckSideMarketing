@@ -22,6 +22,7 @@ export const featuresEs: Record<string, [name: string, description: string]> = {
   F015: ['Pantalla Plan y facturación', 'El mismo plan, uso, mejora de plan, portal de facturación y control de puestos desde el teléfono.'],
   F016: ['Aviso para mejorar el plan', 'Cualquier acción limitada por el plan abre un cuadro para mejorar el plan, con la comparación de planes, pago mensual o anual (2 meses gratis) y un clic para pagar.'],
   F017: ['Registro de accesos de soporte', 'Los dueños ven cada vez que el soporte de DrainBid abrió su cuenta y qué datos sensibles se mostraron.'],
+  F135: ['Exporte sus datos', 'El dueño descarga todo lo que tiene la empresa en un solo .zip: hojas de cálculo (clientes con columnas que importan otros CRM, trabajos, cotizaciones, facturas, pagos, gastos, horas, lista de precios, equipo, mensajes de texto, correos), una copia completa en JSON de cada registro y configuración, y cada foto, recibo y certificado de seguro. Todos los planes.'],
   F018: ['Sitio web de la empresa con formulario para pedir cotización', "Un sitio público con su marca y un formulario 'Pedir cotización'; protegido contra spam, registra un prospecto y avisa por mensaje al teléfono de la empresa."],
   F019: ['Embudo de prospectos', 'Prospectos abiertos con su cantidad y valor estimado, filtrados por etapa (Nuevo, Calificado, Propuesta enviada, Ganado, Perdido); las solicitudes del sitio web se marcan y van primero.'],
   F020: ['Agregar un prospecto', 'Registre un prospecto que llamó por teléfono, para un cliente nuevo o uno que ya tiene.'],

@@ -17,6 +17,7 @@ const everyPlan = [
   'Books export (CSV or Excel, with processor fees)',
   'Costs and margins hidden from crew members',
   ...(launch.googleReviewRequests ? ['A Google review request texted at the end of every job'] : []),
+  ...(launch.dataExport ? ['Export all your data any time: spreadsheets, a full copy and your photos'] : []),
 ];
 
 const faqs = [
@@ -36,6 +37,14 @@ const faqs = [
     q: 'Can I add more people?',
     a: `Solo Founder includes 2 seats and Crew Pro 5. Add more for ${dollars(extraSeat.monthlyPrice)}/month each.`,
   },
+  ...(launch.dataExport
+    ? [
+        {
+          q: 'What if DrainBid isn’t for me?',
+          a: 'Download all your data from Settings › Company: spreadsheets of your customers, jobs, estimates, invoices and payments, a full copy of every record, and your photos. Your customer list imports into most other CRMs.',
+        },
+      ]
+    : []),
   {
     q: 'How do card payments work?',
     a: 'Your customers pay by card through Stripe. Stripe’s processing fees show on the Books export.',
