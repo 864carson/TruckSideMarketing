@@ -109,6 +109,11 @@ export const planFeaturesEs: Record<string, { name: string; description: string 
     name: 'Auditoría de tarifas y reportes de clientes no rentables',
     description: 'Qué cuentas recurrentes ganan menos que su tarifa por hora objetivo, y qué conviene subir de precio o dejar.',
   },
+  emergency_callouts: {
+    name: 'Llamadas de emergencia',
+    description:
+      'Libere el resto del día de una cuadrilla en dos toques cuando una emergencia la saca de su ruta, y envíe a esos clientes su propio mensaje de emergencia.',
+  },
   quickbooks_net_sync: {
     name: 'Sincronización bidireccional con QuickBooks',
     description:

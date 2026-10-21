@@ -41,6 +41,7 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `customerScheduleUpdates` | PR #211 is merged and deployed | The "No more 'when are you coming?' calls" block on Home and Scheduling, and the pricing row |
 | `googleReviewRequests` | The RightHandyman branch `ccr-fd15399f-v449lm` (Google review requests) is merged and deployed | The "Ask for the review while they're happy" block (with its screenshot) on Payments and Pagos, the "On every plan" item and FAQ on Pricing and Precios, and the plan and feature rows |
 | `dataExport` | RightHandyman PR #220 (Export your data) is merged and deployed | The "Leave any time with your data" block on Switch and Cambiarse, the "Export all your data" line and "What if DrainBid isn't for me?" FAQ on Pricing and Precios, and the feature on Every feature and Todas. Screenshots: `admin-export-data` (desktop) and `admin-export-data-phone`, English and Spanish |
+| `emergencyCallouts` | RightHandyman PR #224 (emergency call-outs on Crew Pro) is merged and deployed | The "Emergency call? Clear the day in 2 taps" block (Crew Pro) on Scheduling and Agenda, the Crew Pro plan row on Pricing and Precios, and F136-F137 on Every feature and Todas. Screenshots: D10-02 (English), D10-01 (Spanish) |
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
 

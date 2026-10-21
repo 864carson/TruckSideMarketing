@@ -1,4 +1,4 @@
-# Feature list (135 features)
+# Feature list (137 features)
 
 Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-19). Same data: ../data/features.json.
 
@@ -199,6 +199,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Scheduling
 
 - **Rain Day button** (Solo Founder): Same batch move from the Today screen; queued if offline.
+- **Emergency call-out button** (Crew Pro): Two taps on the Today screen move the rest of your crew's day to the front of the next workday when an emergency pulls you off the route; stops already done or started stay, other crews keep their day.
 - **Today: crew's route** (All plans): Today's stops for your crew in order, everything saved for offline use.
 - **On my way** (Solo Founder): The crew lead taps On my way on a stop and the customer gets a text with an ETA in minutes from the phone's location.
 
@@ -270,6 +271,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Scheduling
 
 - **Rain delay customer texts** (Solo Founder): One text per affected customer with old and new date; respects opt-outs.
+- **Emergency call-out customer texts** (Crew Pro): One text per moved customer in the company's own words (English or Spanish default), never "due to weather"; respects opt-outs.
 - **Booking confirmation** (All plans): When the deposit lands (online or recorded by staff), the customer is texted and emailed a receipt naming the scheduled date or target week; the email lists the approved scope.
 - **Automatic schedule updates** (Solo Founder): "Still on the schedule" every 7-10 days while the start is 2+ weeks out, the site-prep checklist a week before (text and email), and the 48-hour confirmation with the start time and the National Weather Service forecast.
 

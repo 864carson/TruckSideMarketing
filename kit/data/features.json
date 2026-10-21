@@ -1,8 +1,8 @@
 {
   "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
   "generatedAt": "2026-10-19",
-  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21.",
-  "count": 135,
+  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21.",
+  "count": 137,
   "features": [
     {
       "id": "F001",
@@ -1305,6 +1305,16 @@
       "built": true
     },
     {
+      "id": "F137",
+      "app": "Automated texts & email",
+      "area": "Scheduling",
+      "name": "Emergency call-out customer texts",
+      "feature": "emergency_callouts",
+      "description": "One text per moved customer in the company's own words (English or Spanish default), never \"due to weather\"; respects opt-outs.",
+      "plan": "Crew Pro",
+      "built": true
+    },
+    {
       "id": "F130",
       "app": "Crew app",
       "area": "Scheduling",
@@ -1312,6 +1322,16 @@
       "feature": "customer_schedule_updates",
       "description": "The crew lead taps On my way on a stop and the customer gets a text with an ETA in minutes from the phone's location.",
       "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F136",
+      "app": "Crew app",
+      "area": "Scheduling",
+      "name": "Emergency call-out button",
+      "feature": "emergency_callouts",
+      "description": "Two taps on the Today screen move the rest of your crew's day to the front of the next workday when an emergency pulls you off the route; stops already done or started stay, other crews keep their day.",
+      "plan": "Crew Pro",
       "built": true
     },
     {

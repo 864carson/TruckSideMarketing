@@ -140,6 +140,8 @@ export const featuresEs: Record<string, [name: string, description: string]> = {
   F132: ['Solicitud de reseña en Google', 'Al terminar cada proyecto (2 horas después de completarlo por defecto, de 9 AM a 6 PM), el cliente recibe por mensaje el enlace a la página de reseñas de Google de la empresa, en inglés o español; una vez por trabajo, nunca después de STOP.'],
   F133: ['Solicitudes de reseñas en Google', 'Active o desactive la solicitud automática de reseña, pegue el enlace de reseñas de Google y elija cuándo se envía y en qué idioma. Todos los planes.'],
   F134: ['Solicitud de reseña', 'En un trabajo completado: cuándo sale o salió la solicitud de reseña, el mensaje, y Enviar ahora o Cancelar.'],
+  F136: ['Botón de llamada de emergencia', 'Dos toques en la pantalla Hoy mueven el resto del día de su cuadrilla al principio del siguiente día hábil cuando una emergencia la saca de su ruta; las paradas terminadas o empezadas se quedan y las otras cuadrillas siguen con su día.'],
+  F137: ['Mensajes a clientes por llamada de emergencia', 'Un mensaje a cada cliente movido, con las palabras de la empresa (predeterminado en inglés o español), nunca "por el clima"; respeta a quienes se dieron de baja.'],
 };
 
 /** App and area names in features.json, in Spanish. */
