@@ -2,7 +2,7 @@
   "generatedFrom": "864carson/RightHandyman (branch with PR #211, customer schedule updates), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
   "generatedAt": "2026-10-16",
   "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
-  "count": 131,
+  "count": 132,
   "features": [
     {
       "id": "F001",
@@ -1312,6 +1312,16 @@
       "feature": "customer_schedule_updates",
       "description": "Set the week a job should start before it's on the route; see every schedule update the customer got and what goes out next.",
       "plan": "Solo Founder",
+      "built": true
+    },
+    {
+      "id": "F138",
+      "app": "Admin site",
+      "area": "Getting paid",
+      "name": "Online payments to your own Stripe account",
+      "feature": null,
+      "description": "Connect the Stripe account you already use, or set one up with Stripe from DrainBid. Customer payments go straight to that account and Stripe pays out to your bank; DrainBid keeps 0.5% of each payment, Stripe's processing fees are separate. Owners are emailed if Stripe pauses payments or payouts. US businesses, US dollars.",
+      "plan": "All plans",
       "built": true
     }
   ]

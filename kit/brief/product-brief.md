@@ -39,6 +39,7 @@ Everything is in **English and Spanish**, for the crew and for the homeowner, sw
 2. **Get paid faster.**
    - Homeowner signs on their phone (typed or drawn) and pays the deposit by card in the same page (Stripe).
    - Text-to-pay final bill with completion photos and sign-off.
+   - **Paid into your own Stripe account** (every plan; held back until launch, see claims-and-compliance.md): connect the Stripe account you already use or set one up from DrainBid; the money goes straight to it and Stripe pays out to your bank. DrainBid keeps 0.5% of each payment; Stripe's fees are separate.
    - Card on file and pre-pay season plans for recurring stops (Solo Founder).
    - Photo change orders ("Scope Creep Shield") approved with one tap (Solo Founder).
    - QuickBooks Online: payments and payout deposits posted automatically (Solo Founder). **Two-way sync** (Crew Pro): customers, price book, invoices and payments kept the same in both apps; a check recorded in QuickBooks marks the DrainBid bill paid. Books export (CSV/Excel with processor fees) on every plan.

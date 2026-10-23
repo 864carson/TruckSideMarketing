@@ -4,6 +4,7 @@ import Hero from '../../components/Hero.astro';
 import FeatureBlock from '../../components/FeatureBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import { launch } from '../../config/site';
+import { onlinePaymentFee } from '../../lib/plans';
 ---
 
 <Base title="Contractor text-to-pay and deposits" description="Collect deposits when the customer signs, text the final bill with completion photos, and keep cards on file for recurring stops.">
@@ -32,6 +33,12 @@ import { launch } from '../../config/site';
       <FeatureBlock title="QuickBooks and DrainBid stay in step" screen="admin-quickbooks-two-way" flip plan="Crew Pro">
         <p>Customers and price book items sync both ways. DrainBid bills become QuickBooks invoices with their payments applied, and a check recorded in QuickBooks marks the DrainBid bill paid.</p>
         <p class="muted">Syncs every few minutes. Invoice edits and voids made in QuickBooks don't come back, and deleting on one side doesn't delete on the other.</p>
+      </FeatureBlock>
+    )}
+    {launch.ownStripeAccount && (
+      <FeatureBlock title="The money goes to your Stripe account" plan="Free Starter" id="your-stripe-account" flip={!launch.quickbooksTwoWay}>
+        <p>Connect the Stripe account you already use, or set one up from Settings. Your customers' payments go straight to it, and Stripe pays out to your bank.</p>
+        <p class="muted">DrainBid keeps {onlinePaymentFee} of each payment. Stripe's processing fees are separate. Both show on your Books export.</p>
       </FeatureBlock>
     )}
   </div>

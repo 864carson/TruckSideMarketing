@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import PricingCards from '../components/PricingCards.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { launch } from '../config/site';
-import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat } from '../lib/plans';
+import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat, onlinePaymentFee } from '../lib/plans';
 
 const everyPlan = [
   'English and Spanish everywhere: crew app, office and customer pages',
@@ -14,6 +14,7 @@ const everyPlan = [
   'Price book and estimate templates',
   'E-signatures on estimates and bills',
   'Proof of insurance shown to customers',
+  ...(launch.ownStripeAccount ? ['Online payments straight to your own Stripe account'] : []),
   'Books export (CSV or Excel, with processor fees)',
   'Costs and margins hidden from crew members',
 ];
@@ -35,10 +36,23 @@ const faqs = [
     q: 'Can I add more people?',
     a: `Solo Founder includes 2 seats and Crew Pro 5. Add more for ${dollars(extraSeat.monthlyPrice)}/month each.`,
   },
-  {
-    q: 'How do card payments work?',
-    a: 'Your customers pay by card through Stripe. Stripe’s processing fees show on the Books export.',
-  },
+  launch.ownStripeAccount
+    ? {
+        q: 'How do card payments work?',
+        a: `Your customers pay by card into your own Stripe account, and Stripe pays out to your bank. DrainBid keeps ${onlinePaymentFee} of each payment, on every plan. Stripe’s processing fees are separate. Both show on the Books export.`,
+      }
+    : {
+        q: 'How do card payments work?',
+        a: 'Your customers pay by card through Stripe. Stripe’s processing fees show on the Books export.',
+      },
+  ...(launch.ownStripeAccount
+    ? [
+        {
+          q: 'Can I use the Stripe account I already have?',
+          a: 'Yes. Connect it in Settings, or set up a new one there. The account stays yours, and you can disconnect it any time.',
+        },
+      ]
+    : []),
   {
     q: 'Does it work with QuickBooks?',
     a: launch.quickbooksTwoWay
@@ -57,6 +71,9 @@ const faqs = [
   <section class="band band--white" id="plans" aria-label="Plans">
     <div class="container">
       <PricingCards />
+      {launch.ownStripeAccount && (
+        <p class="fee-note">Online payments on every plan: DrainBid keeps {onlinePaymentFee} of each payment your customers make. Stripe's processing fees are separate.</p>
+      )}
     </div>
   </section>
 
@@ -85,6 +102,11 @@ const faqs = [
 </Base>
 
 <style>
+  .fee-note {
+    margin: var(--db-space-xl) auto 0;
+    max-width: 60ch;
+    text-align: center;
+  }
   .faq dt {
     font-weight: 600;
     margin-top: var(--db-space-xl);

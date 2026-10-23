@@ -26,6 +26,12 @@ export const launch = {
   customerStories: false,
   /** iOS and Android apps: no store badges until both are published. */
   appStoreBadges: false,
+  /**
+   * Payments into each company's own Stripe account, with DrainBid's 0.5% fee (app PAY-01):
+   * flip once production runs PAYMENTS_MODE=connect, after a full Stripe test-mode run, with
+   * the new Terms live.
+   */
+  ownStripeAccount: false,
 };
 
 /** Plan-feature keys (kit/data/plan-features.json) held back by the switches above. */
@@ -33,6 +39,9 @@ export const heldBackFeatureKeys = new Set<string>([
   ...(launch.quickbooksTwoWay ? [] : ['quickbooks_net_sync']),
   ...(launch.customerScheduleUpdates ? [] : ['customer_schedule_updates']),
 ]);
+
+/** Features (kit/data/features.json ids) held back by the switches above that no plan key covers. */
+export const heldBackFeatureIds = new Set<string>([...(launch.ownStripeAccount ? [] : ['F138'])]);
 
 export const featurePages = [
   { href: '/features/estimates', label: 'Estimates' },

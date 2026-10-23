@@ -36,6 +36,7 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `customerScheduleUpdates` | PR #211 is merged and deployed | The "No more 'when are you coming?' calls" block on Home and Scheduling, and the pricing row |
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
+| `ownStripeAccount` | Production runs `PAYMENTS_MODE=connect` (app PAY-01) after a full Stripe test-mode run, with the new Terms live | Payments page block, the 0.5% fee note under the plans, the two pricing FAQ answers, the "every plan" row, and F138 on Every feature |
 
 ## Still to do
 
