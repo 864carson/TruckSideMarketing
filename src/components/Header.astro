@@ -1,6 +1,17 @@
 ---
 import Logo from './Logo.astro';
-import { links, mainNav } from '../config/site';
+import { links } from '../config/site';
+import { mainNavFor, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+  /** The same page in the other language, when there is one. */
+  alternate?: { lang: Lang; href: string } | null;
+}
+const { lang = 'en', alternate = null } = Astro.props;
+const words = t(lang);
+const mainNav = mainNavFor(lang);
+const home = lang === 'es' ? '/es/' : '/';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => path === href || path.startsWith(`${href}/`);
@@ -8,28 +19,30 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/" class="site-header__logo"><Logo on="dark" /></a>
+    <a href={home} class="site-header__logo"><Logo on="dark" /></a>
 
     <nav aria-label="Main" class="site-nav site-nav--wide">
       <ul>
         {mainNav.map((item) => (
           <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        <li><a href={links.login}>Log in</a></li>
+        {alternate && <li><a href={alternate.href} hreflang={alternate.lang} lang={alternate.lang} aria-label={words.otherLanguageLabel}>{words.otherLanguage}</a></li>}
+        <li><a href={links.login}>{words.logIn}</a></li>
       </ul>
-      <a class="button button--primary" href={links.signup}>Start free</a>
+      <a class="button button--primary" href={links.signup}>{words.startFree}</a>
     </nav>
 
     <details class="site-menu">
-      <summary>Menu</summary>
+      <summary>{words.menu}</summary>
       <nav aria-label="Main" class="site-nav">
         <ul>
           {mainNav.map((item) => (
             <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
-          <li><a href={links.login}>Log in</a></li>
+          {alternate && <li><a href={alternate.href} hreflang={alternate.lang} lang={alternate.lang} aria-label={words.otherLanguageLabel}>{words.otherLanguage}</a></li>}
+          <li><a href={links.login}>{words.logIn}</a></li>
         </ul>
-        <a class="button button--primary button--block" href={links.signup}>Start free</a>
+        <a class="button button--primary button--block" href={links.signup}>{words.startFree}</a>
       </nav>
     </details>
   </div>

@@ -4,16 +4,18 @@
  * (kit/brief/product-brief.md, "Proof points you can show today").
  * Swap for a customer quote with photo, name, company and town once there are real ones.
  */
-const proof = [
-  { value: '1 tap', label: 'to text a quote, with the link to approve and pay.' },
-  { value: '4 taps', label: 'for your customer to sign and pay the deposit.' },
-  { value: '3 taps', label: "to move a rain day and text every customer on the route." },
-];
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const { proof, proofTitle } = t(lang);
 ---
 
 <section class="band band--white" aria-labelledby="proof-title">
   <div class="container">
-    <h2 id="proof-title" class="visually-hidden">DrainBid by the numbers</h2>
+    <h2 id="proof-title" class="visually-hidden">{proofTitle}</h2>
     <ul class="proof grid grid--3">
       {proof.map((p) => (
         <li>

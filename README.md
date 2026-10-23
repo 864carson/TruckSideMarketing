@@ -23,7 +23,8 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/lib/screens.ts` | Every screenshot the site may use, with its alt text. S1-03 and S1-11 aren't listed, so they can't be used |
 | `src/styles/global.css` | Imports `kit/design-tokens/tokens.css` and the self-hosted fonts from `kit/fonts` |
 | `src/components/` | The style guide's page patterns: `Hero`, `FeatureBlock`, `ProofBand`, `PricingCards`, `FinalCta`, and `Screenshot` (phone frame or browser window) |
-| `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal pages (each links to the document on the app site), 404 |
+| `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal pages (each links to the document on the app site), 404; `es/`: Home and Pricing in Spanish |
+| `src/i18n/` | Shared text in English and Spanish (`ui.ts`: header, footer, buttons, plan cards; which pages exist in both languages) and the plan features in Spanish. A plan feature without Spanish stops the build |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
 ## Launch switches
@@ -42,7 +43,7 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
 - Legal review of the Terms, Privacy Policy and SMS terms (kept in the app repo, `src/legal/`). The site's pages link to them and stay noindex.
-- Spanish pages (at least Home and Pricing).
+- More Spanish pages (Features next). Home and Pricing are in Spanish at `/es/` and `/es/precios`; a native speaker should review them.
 - Screenshots in DrainBid's own colors. The kit's screens show the sample company's brown chrome.
 - Reports page screenshots (Rate audit, Dashboard).
 - Hosting and deploy.

@@ -1,6 +1,14 @@
 ---
 import Logo from './Logo.astro';
-import { footerNav, links } from '../config/site';
+import { footerNav as englishNav, links } from '../config/site';
+import { footerNavFor, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const words = t(lang);
+const footerNav = footerNavFor(lang) ?? englishNav;
 
 const year = new Date().getFullYear();
 ---
@@ -10,21 +18,21 @@ const year = new Date().getFullYear();
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <Logo on="light" width={140} />
-        <p class="muted">Bid it before you leave the driveway, and get paid the day you finish.</p>
+        <p class="muted">{words.footerTagline}</p>
       </div>
-      <nav aria-label="Product">
-        <h2 class="eyebrow">Product</h2>
+      <nav aria-label={words.product}>
+        <h2 class="eyebrow">{words.product}</h2>
         <ul>{footerNav.product.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </nav>
-      <nav aria-label="Company">
-        <h2 class="eyebrow">Company</h2>
+      <nav aria-label={words.company}>
+        <h2 class="eyebrow">{words.company}</h2>
         <ul>{footerNav.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </nav>
-      <nav aria-label="Support">
-        <h2 class="eyebrow">Support</h2>
+      <nav aria-label={words.support}>
+        <h2 class="eyebrow">{words.support}</h2>
         <ul>
-          <li><a href={links.login}>Log in</a></li>
-          <li><a href="/resources">Help and guides</a></li>
+          <li><a href={links.login}>{words.logIn}</a></li>
+          <li><a href="/resources">{words.helpAndGuides}</a></li>
         </ul>
       </nav>
     </div>

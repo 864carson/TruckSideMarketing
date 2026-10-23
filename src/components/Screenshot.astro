@@ -10,10 +10,11 @@ interface Props {
   id: ScreenId;
   /** Load right away (the hero); everything else loads lazily. */
   eager?: boolean;
+  lang?: 'en' | 'es';
 }
 
-const { id, eager = false } = Astro.props;
-const { src, alt, kind } = screen(id);
+const { id, eager = false, lang = 'en' } = Astro.props;
+const { src, alt, kind } = screen(id, lang);
 const loading = eager ? 'eager' : 'lazy';
 ---
 

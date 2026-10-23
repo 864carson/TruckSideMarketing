@@ -6,6 +6,7 @@ import plansData from '../../kit/data/plans.json';
 import planFeaturesData from '../../kit/data/plan-features.json';
 import featuresData from '../../kit/data/features.json';
 import { heldBackFeatureKeys, heldBackFeatureIds } from '../config/site';
+import { planFeaturesEs } from '../i18n/planFeatures.es';
 
 export type Plan = (typeof plansData.plans)[number];
 export type PlanFeature = (typeof planFeaturesData.planFeatures)[number];
@@ -35,6 +36,13 @@ const shown = (key: string | null) => !key || !heldBackFeatureKeys.has(key);
 export const planFeatures: PlanFeature[] = planFeaturesData.planFeatures.filter((f) => f.built && shown(f.key));
 
 export const featuresForPlan = (planKey: string) => planFeatures.filter((f) => f.planKey === planKey);
+
+// Every plan feature the site can show has Spanish, or the build stops.
+const missingSpanish = planFeaturesData.planFeatures.filter((f) => f.built && !planFeaturesEs[f.key]).map((f) => f.key);
+if (missingSpanish.length) throw new Error(`No Spanish for plan features ${missingSpanish.join(', ')} (src/i18n/planFeatures.es.ts)`);
+
+/** A plan feature's name and description in `lang`. */
+export const featureText = (f: PlanFeature, lang: 'en' | 'es') => (lang === 'es' ? planFeaturesEs[f.key] : { name: f.name, description: f.description });
 
 export const features: Feature[] = featuresData.features.filter((f) => f.built && shown(f.feature) && !heldBackFeatureIds.has(f.id));
 

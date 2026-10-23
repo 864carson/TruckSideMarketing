@@ -51,8 +51,18 @@ export const screens = {
 
 export type ScreenId = keyof typeof screens;
 
-export function screen(id: ScreenId) {
+/** Spanish alt text for the screens the Spanish pages use. A Spanish page can't use one without it. */
+const altEs: Partial<Record<ScreenId, string>> = {
+  'D3-03': 'App de DrainBid para el equipo calculando una zanja de 40 pies para extender un bajante, con profundidad y ancho en pulgadas',
+  'D3-05': 'App de DrainBid para el equipo revisando una cotización antes de enviarla por texto al cliente',
+  'D7-04': 'Factura del dueño de la casa con fotos del trabajo terminado y un botón para pagar',
+  'D1-01': 'App de DrainBid para el equipo mostrando la ruta de paradas de hoy',
+};
+
+export function screen(id: ScreenId, lang: 'en' | 'es' = 'en') {
   const path = Object.keys(files).find((p) => p.endsWith(`/${id}.png`));
   if (!path) throw new Error(`Screenshot ${id}.png isn't in kit/screenshots`);
-  return { src: files[path].default, ...(screens[id] as Screen) };
+  const base = screens[id] as Screen;
+  if (lang === 'es' && !altEs[id]) throw new Error(`Screenshot ${id} has no Spanish alt text (src/lib/screens.ts altEs)`);
+  return { src: files[path].default, ...base, alt: lang === 'es' ? (altEs[id] as string) : base.alt };
 }

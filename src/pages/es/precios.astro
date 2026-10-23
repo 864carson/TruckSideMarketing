@@ -1,0 +1,118 @@
+---
+/** Pricing in Spanish. Same facts as src/pages/pricing.astro, from kit/data via src/lib/plans.ts. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import PricingCards from '../../components/PricingCards.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
+import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat, onlinePaymentFee } from '../../lib/plans';
+
+const everyPlan = [
+  'Inglés y español en todo: app del equipo, oficina y páginas del cliente',
+  'App del equipo que funciona sin señal',
+  'Sitio web de su empresa con un formulario de "Pedir cotización"',
+  'Mensajes de texto en ambos sentidos con sus clientes',
+  'Lista de precios y plantillas de cotización',
+  'Firmas electrónicas en cotizaciones y facturas',
+  'Comprobante de seguro visible para sus clientes',
+  ...(launch.ownStripeAccount ? ['Pagos en línea directo a su propia cuenta de Stripe'] : []),
+  'Exportación de cuentas (CSV o Excel, con las comisiones del procesador)',
+  'Costos y márgenes ocultos para el equipo',
+];
+
+const faqs = [
+  {
+    q: '¿Cómo compro un plan de pago?',
+    a: 'Primero regístrese gratis. Los planes de pago se compran dentro de la app, en Configuración › Plan y facturación.',
+  },
+  {
+    q: '¿Qué pasa si falla un pago?',
+    a: `Su plan sigue funcionando ${paymentGracePeriodDays} días mientras actualiza su tarjeta.`,
+  },
+  {
+    q: '¿Y si paso de 25 clientes en Free Starter?',
+    a: 'Las solicitudes de cotización de su sitio web se siguen guardando, así que nunca pierde un cliente.',
+  },
+  {
+    q: '¿Puedo agregar más personas?',
+    a: `Solo Founder incluye 2 usuarios y Crew Pro 5. Agregue más por ${dollars(extraSeat.monthlyPrice)}/mes cada uno.`,
+  },
+  launch.ownStripeAccount
+    ? {
+        q: '¿Cómo funcionan los pagos con tarjeta?',
+        a: `Sus clientes pagan con tarjeta a su propia cuenta de Stripe, y Stripe deposita el dinero en su banco. DrainBid se queda con el ${onlinePaymentFee} de cada pago, en todos los planes. Las comisiones de Stripe son aparte. Las dos aparecen en la exportación de cuentas.`,
+      }
+    : {
+        q: '¿Cómo funcionan los pagos con tarjeta?',
+        a: 'Sus clientes pagan con tarjeta a través de Stripe. Las comisiones de Stripe aparecen en la exportación de cuentas.',
+      },
+  ...(launch.ownStripeAccount
+    ? [
+        {
+          q: '¿Puedo usar la cuenta de Stripe que ya tengo?',
+          a: 'Sí. Conéctela en Configuración, o cree una nueva ahí mismo. La cuenta sigue siendo suya, y puede desconectarla cuando quiera.',
+        },
+      ]
+    : []),
+  {
+    q: '¿Funciona con QuickBooks?',
+    a: launch.quickbooksTwoWay
+      ? 'Solo Founder registra los pagos y los depósitos de Stripe en QuickBooks Online. Crew Pro agrega la sincronización en ambos sentidos: clientes, lista de precios, facturas y pagos iguales en las dos apps.'
+      : 'Solo Founder registra los pagos y los depósitos de Stripe en QuickBooks Online. Todos los planes pueden exportar sus cuentas en CSV o Excel.',
+  },
+];
+---
+
+<Base lang="es" title="Precios" description={`Planes de DrainBid para contratistas de drenaje y jardinería. Empiece gratis; planes de pago desde ${dollars(lowestPaidMonthly)}/mes.`}>
+  <Hero lang="es" tone="light" eyebrow="Precios" secondary={{ href: '#plans', label: 'Comparar planes' }}>
+    <Fragment slot="headline">Empiece gratis. Mejore su plan al crecer.</Fragment>
+    <Fragment slot="subhead">Free Starter cuesta $0 para hasta 25 clientes. Los planes de pago empiezan en {dollars(lowestPaidMonthly)}/mes, y con el pago anual tiene 2 meses gratis.</Fragment>
+  </Hero>
+
+  <section class="band band--white" id="plans" aria-label="Planes">
+    <div class="container">
+      <PricingCards lang="es" />
+      {launch.ownStripeAccount && (
+        <p class="fee-note">Pagos en línea en todos los planes: DrainBid se queda con el {onlinePaymentFee} de cada pago que hacen sus clientes. Las comisiones de Stripe son aparte.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="every-plan-title">
+    <div class="container grid grid--2">
+      <div>
+        <h2 id="every-plan-title">En todos los planes</h2>
+        <ul class="checklist">{everyPlan.map((item) => <li>{item}</li>)}</ul>
+        <p><a href="/features/all" hreflang="en">Vea todas las funciones (en inglés)</a></p>
+      </div>
+      <div>
+        <h2>Preguntas</h2>
+        <dl class="faq">
+          {faqs.map((f) => (
+            <>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta lang="es" />
+</Base>
+
+<style>
+  .fee-note {
+    margin: var(--db-space-xl) auto 0;
+    max-width: 60ch;
+    text-align: center;
+  }
+  .faq dt {
+    font-weight: 600;
+    margin-top: var(--db-space-xl);
+  }
+  .faq dd {
+    margin: var(--db-space-xs) 0 0;
+  }
+</style>
