@@ -11,7 +11,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
-      // Legal pages are placeholders until the real text exists.
+      // Legal pages only point to the documents on the app site.
       filter: (page) => !page.includes('/legal/'),
     }),
   ],

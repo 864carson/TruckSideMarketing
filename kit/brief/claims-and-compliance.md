@@ -40,7 +40,7 @@ Check this before publishing any page.
 
 ## Pages legal will want
 
-Privacy policy, terms of service, SMS terms, and (if using analytics cookies) a cookie notice. None exist in the app repo yet.
+Privacy policy, terms of service, SMS terms, and (if using analytics cookies) a cookie notice. All three documents now live in the app repo (`src/legal/`, shown on the admin site at `/terms`, `/privacy` and `/sms-terms`); they're drafts until legal fills in the contact, address, governing law and retention details and reviews them. The site's legal pages link to them rather than copying the text. The site sets no cookies, so no cookie notice.
 
 ## Screenshots and photos
 

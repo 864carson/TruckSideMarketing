@@ -10,6 +10,13 @@ export const links = {
   /** Self-serve sign-up; every account starts on Free Starter. */
   signup: `${appUrl}/signup`,
   login: `${appUrl}/`,
+  /**
+   * The legal documents live with the app (src/legal in the app repo), so they always match
+   * what it does; the admin site shows them to anyone, signed in or not.
+   */
+  terms: `${appUrl}/terms`,
+  privacy: `${appUrl}/privacy`,
+  smsTerms: `${appUrl}/sms-terms`,
 };
 
 /**

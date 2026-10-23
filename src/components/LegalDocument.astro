@@ -1,0 +1,28 @@
+---
+/**
+ * A legal page (Terms, Privacy, SMS terms). The documents themselves live with the app
+ * (src/legal in the app repo, shown on the admin site to anyone), so they always match what
+ * the app does and there's one version to keep. This page says what the document covers and
+ * links to it.
+ */
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  title: string;
+  href: string;
+  /** One sentence: what the document covers. */
+  summary: string;
+}
+const { title, href, summary } = Astro.props;
+---
+
+<Base title={title} description={`DrainBid ${title.toLowerCase()}.`} noindex>
+  <section class="band">
+    <div class="container prose">
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      <p><a class="button button--secondary" href={href}>Read the {title.toLowerCase()}</a></p>
+      <p class="muted">The current version is kept on the DrainBid app site, so it always matches what DrainBid does.</p>
+    </div>
+  </section>
+</Base>

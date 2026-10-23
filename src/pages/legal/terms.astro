@@ -1,17 +1,7 @@
 ---
-/**
- * PLACEHOLDER: the real text doesn't exist yet (kit/README.md, decision 3).
- * Kept out of search and the sitemap until legal supplies it.
- * See kit/brief/claims-and-compliance.md. 
- */
-import Base from '../../layouts/Base.astro';
+/** Terms of service: the document is the app's (src/legal in the app repo); see components/LegalDocument.astro. */
+import LegalDocument from '../../components/LegalDocument.astro';
+import { links } from '../../config/site';
 ---
 
-<Base title="Terms of service" description="DrainBid terms of service." noindex>
-  <section class="band">
-    <div class="container prose">
-      <h1>Terms of service</h1>
-      <p class="lead">We're finishing this page. Questions in the meantime? Ask us from the app.</p>
-    </div>
-  </section>
-</Base>
+<LegalDocument title="Terms of service" href={links.terms} summary="The agreement between DrainBid and the businesses that use it: plans and billing, your data, payments from your customers, texts, and field work." />

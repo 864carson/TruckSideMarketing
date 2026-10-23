@@ -1,17 +1,7 @@
 ---
-/**
- * PLACEHOLDER: the real text doesn't exist yet (kit/README.md, decision 3).
- * Kept out of search and the sitemap until legal supplies it.
- * See kit/brief/claims-and-compliance.md. Carriers' 10DLC registration expects this page to say mobile numbers aren't shared or sold for marketing.
- */
-import Base from '../../layouts/Base.astro';
+/** Privacy policy: the document is the app's (src/legal in the app repo); see components/LegalDocument.astro. */
+import LegalDocument from '../../components/LegalDocument.astro';
+import { links } from '../../config/site';
 ---
 
-<Base title="Privacy policy" description="DrainBid privacy policy." noindex>
-  <section class="band">
-    <div class="container prose">
-      <h1>Privacy policy</h1>
-      <p class="lead">We're finishing this page. Questions in the meantime? Ask us from the app.</p>
-    </div>
-  </section>
-</Base>
+<LegalDocument title="Privacy policy" href={links.privacy} summary="What DrainBid collects, how it's used, who it's shared with, and your choices. We don't share or sell mobile numbers for marketing." />
