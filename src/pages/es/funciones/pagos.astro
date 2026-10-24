@@ -5,6 +5,10 @@ import Hero from '../../../components/Hero.astro';
 import FeatureBlock from '../../../components/FeatureBlock.astro';
 import FinalCta from '../../../components/FinalCta.astro';
 import { launch } from '../../../config/site';
+import { onlinePaymentFee } from '../../../lib/plans';
+
+// Blocks alternate left/right; the Stripe account block goes after whichever comes last.
+const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : launch.quickbooksTwoWay;
 ---
 
 <Base title="Cobros y depósitos por mensaje para contratistas" description="Cobre depósitos cuando el cliente firma, envíe la factura final por mensaje con fotos del trabajo terminado y guarde tarjetas para las paradas recurrentes.">
@@ -39,6 +43,12 @@ import { launch } from '../../../config/site';
       <FeatureBlock title="Pida la reseña cuando están contentos" screen="admin-review-request-sent" flip={!launch.quickbooksTwoWay} plan="Todos los planes" id="resenas-google">
         <p>Al completar un trabajo, DrainBid le envía a su cliente un mensaje de agradecimiento con el enlace a su página de reseñas de Google. Sale una vez por trabajo, 2 horas después por defecto, en inglés o español.</p>
         <p class="muted">Actívelo en Configuración con su enlace de reseñas de Google. Los mensajes salen entre 9 AM y 6 PM, y nunca a un cliente que respondió STOP.</p>
+      </FeatureBlock>
+    )}
+    {launch.ownStripeAccount && (
+      <FeatureBlock title="El dinero va a su cuenta de Stripe" plan="Free Starter" id="su-cuenta-de-stripe" flip={!lastFlipped}>
+        <p>Conecte la cuenta de Stripe que ya usa, o cree una desde Configuración. Los pagos de sus clientes van directo a ella, y Stripe deposita el dinero en su banco.</p>
+        <p class="muted">DrainBid se queda con el {onlinePaymentFee} de cada pago. Las comisiones de Stripe son aparte. Las dos aparecen en su exportación contable.</p>
       </FeatureBlock>
     )}
   </div>

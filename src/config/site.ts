@@ -40,10 +40,17 @@ export const launch = {
   customerStories: false,
   /** iOS and Android apps: no store badges until both are published. */
   appStoreBadges: false,
+  /**
+   * Payments into each company's own Stripe account, with DrainBid's 0.5% fee (app PAY-01):
+   * flip once production runs PAYMENTS_MODE=connect, after a full Stripe test-mode run, with
+   * the new Terms live. Also switches the Terms and Privacy Policy (src/legal) to their
+   * connect versions, as the app does.
+   */
+  ownStripeAccount: false,
 };
 
 /** Feature ids (kit/data/features.json) held back by the switches above, for features every plan has. */
-export const heldBackFeatureIds = new Set<string>([...(launch.dataExport ? [] : ['F135'])]);
+export const heldBackFeatureIds = new Set<string>([...(launch.dataExport ? [] : ['F135']), ...(launch.ownStripeAccount ? [] : ['F138'])]);
 
 /** Plan-feature keys (kit/data/plan-features.json) held back by the switches above. */
 export const heldBackFeatureKeys = new Set<string>([

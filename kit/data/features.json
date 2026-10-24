@@ -2,7 +2,7 @@
   "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
   "generatedAt": "2026-10-19",
   "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21.",
-  "count": 137,
+  "count": 138,
   "features": [
     {
       "id": "F001",
@@ -1372,6 +1372,16 @@
       "feature": "google_review_requests",
       "description": "On a completed job: when the review request goes out or went out, the text, and Send now or Cancel.",
       "plan": "Free Starter",
+      "built": true
+    },
+    {
+      "id": "F138",
+      "app": "Admin site",
+      "area": "Getting paid",
+      "name": "Online payments to your own Stripe account",
+      "feature": null,
+      "description": "Connect the Stripe account you already use, or set one up with Stripe from DrainBid. Customer payments go straight to that account and Stripe pays out to your bank; DrainBid keeps 0.5% of each payment, Stripe's processing fees are separate. Owners are emailed if Stripe pauses payments or payouts. US businesses, US dollars.",
+      "plan": "All plans",
       "built": true
     }
   ]

@@ -56,6 +56,7 @@ These aren't tied to a plan. Highlights worth marketing: English & Spanish every
 
 - Website bid requests are saved even past the 25-customer Free Starter cap, so no lead is lost.
 - A failed payment keeps the plan working for 7 days.
+- Online payments (held back until launch: `launch.ownStripeAccount`, see claims-and-compliance.md): customers pay into the company's own Stripe account, and DrainBid keeps 0.5% of each payment, on every plan. Stripe's processing fees are separate. The pricing page lists this fee next to the plans (style guide: "every fee listed").
 - Costs and margins are hidden from crew members on every plan; customizing roles is Crew Pro.
 - QuickBooks: Solo Founder posts payments and payouts to QuickBooks Online (one way). Crew Pro adds two-way sync: customers, price book, invoices and payments kept the same in both apps. Two-way sync is new (PR #209): see claims-and-compliance.md before headlining it.
 - Rain day vs emergency call-out: moving a whole day for rain is Solo Founder; the Emergency button (one crew's remaining stops, with the company's own emergency text) is Crew Pro. See claims-and-compliance.md.

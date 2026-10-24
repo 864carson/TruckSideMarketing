@@ -5,7 +5,7 @@ import Hero from '../../components/Hero.astro';
 import PricingCards from '../../components/PricingCards.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import { launch } from '../../config/site';
-import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat } from '../../lib/plans';
+import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat, onlinePaymentFee } from '../../lib/plans';
 
 const everyPlan = [
   'Inglés y español en todo: app de la cuadrilla, oficina y páginas para clientes',
@@ -15,6 +15,7 @@ const everyPlan = [
   'Lista de precios y plantillas de cotización',
   'Firmas electrónicas en cotizaciones y facturas',
   'Comprobante de seguro visible para sus clientes',
+  ...(launch.ownStripeAccount ? ['Pagos en línea directo a su propia cuenta de Stripe'] : []),
   'Exportación contable (CSV o Excel, con las comisiones del procesador de pagos)',
   'Costos y márgenes ocultos para los miembros del equipo',
   ...(launch.googleReviewRequests ? ['Una solicitud de reseña en Google por mensaje al terminar cada trabajo'] : []),
@@ -46,10 +47,23 @@ const faqs = [
         },
       ]
     : []),
-  {
-    q: '¿Cómo funcionan los pagos con tarjeta?',
-    a: 'Sus clientes pagan con tarjeta a través de Stripe. Las comisiones de Stripe aparecen en la exportación contable.',
-  },
+  launch.ownStripeAccount
+    ? {
+        q: '¿Cómo funcionan los pagos con tarjeta?',
+        a: `Sus clientes pagan con tarjeta a su propia cuenta de Stripe, y Stripe deposita el dinero en su banco. DrainBid se queda con el ${onlinePaymentFee} de cada pago, en todos los planes. Las comisiones de Stripe son aparte. Las dos aparecen en la exportación contable.`,
+      }
+    : {
+        q: '¿Cómo funcionan los pagos con tarjeta?',
+        a: 'Sus clientes pagan con tarjeta a través de Stripe. Las comisiones de Stripe aparecen en la exportación contable.',
+      },
+  ...(launch.ownStripeAccount
+    ? [
+        {
+          q: '¿Puedo usar la cuenta de Stripe que ya tengo?',
+          a: 'Sí. Conéctela en Configuración, o cree una nueva ahí mismo. La cuenta sigue siendo suya, y puede desconectarla cuando quiera.',
+        },
+      ]
+    : []),
   {
     q: '¿Funciona con QuickBooks?',
     a: launch.quickbooksTwoWay
@@ -76,6 +90,9 @@ const faqs = [
   <section class="band band--white" id="plans" aria-label="Planes">
     <div class="container">
       <PricingCards />
+      {launch.ownStripeAccount && (
+        <p class="fee-note">Pagos en línea en todos los planes: DrainBid se queda con el {onlinePaymentFee} de cada pago que hacen sus clientes. Las comisiones de Stripe son aparte.</p>
+      )}
     </div>
   </section>
 
@@ -104,6 +121,11 @@ const faqs = [
 </Base>
 
 <style>
+  .fee-note {
+    margin: var(--db-space-xl) auto 0;
+    max-width: 60ch;
+    text-align: center;
+  }
   .faq dt {
     font-weight: 600;
     margin-top: var(--db-space-xl);
