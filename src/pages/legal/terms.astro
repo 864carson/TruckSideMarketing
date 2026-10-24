@@ -1,7 +1,10 @@
 ---
-/** Terms of service: the document is the app's (src/legal in the app repo); see components/LegalDocument.astro. */
+// Out of search (and the sitemap, astro.config.mjs) while src/legal/details.ts has placeholders.
+import Base from '../../layouts/Base.astro';
 import LegalDocument from '../../components/LegalDocument.astro';
-import { links } from '../../config/site';
+import { terms, legalDraft } from '../../legal';
 ---
 
-<LegalDocument title="Terms of service" href={links.terms} summary="The agreement between DrainBid and the businesses that use it: plans and billing, your data, payments from your customers, texts, and field work." />
+<Base title="Terms of service" description="The terms for using DrainBid: plans and billing, your data, texts to your customers and field work." noindex={legalDraft}>
+  <LegalDocument doc={terms} />
+</Base>

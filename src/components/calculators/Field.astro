@@ -1,0 +1,33 @@
+---
+/**
+ * One number field for a calculator: a label, the unit beside the box (spelled out for screen
+ * readers), and an optional hint. Text with inputmode="decimal" rather than type="number", so
+ * "2,5" works in Spanish and a phone shows the number pad.
+ */
+interface Props {
+  name: string;
+  label: string;
+  /** Shown after the box, like "ft" or "in per 10 ft". */
+  unit?: string;
+  /** Shown before the box, like "$". */
+  prefix?: string;
+  /** The unit as read aloud, like "feet". */
+  unitLabel?: string;
+  hint?: string;
+  value?: string | number;
+  placeholder?: string;
+}
+
+const { name, label, unit, prefix, unitLabel, hint, value, placeholder } = Astro.props;
+const id = `calc-${name}`;
+---
+
+<div class="field">
+  <label for={id}>{label}{unitLabel && <span class="visually-hidden"> ({unitLabel})</span>}</label>
+  <div class="field__control">
+    {prefix && <span class="field__affix" aria-hidden="true">{prefix}</span>}
+    <input id={id} name={name} type="text" inputmode="decimal" autocomplete="off" value={value} placeholder={placeholder} aria-describedby={hint ? `${id}-hint` : undefined} />
+    {unit && <span class="field__affix" aria-hidden="true">{unit}</span>}
+  </div>
+  {hint && <p class="field__hint" id={`${id}-hint`}>{hint}</p>}
+</div>

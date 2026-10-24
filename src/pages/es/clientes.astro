@@ -1,0 +1,20 @@
+---
+/**
+ * Customer stories in Spanish: the same as src/pages/customers.astro. Out of the nav
+ * (launch.customerStories) until there are real quotes with name, company, town and
+ * written permission. Never invent them.
+ */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Base title="Clientes" description="Cómo usan DrainBid los contratistas de drenaje y jardinería." noindex>
+  <Hero tone="light" eyebrow="Clientes" secondary={{ href: '/es/funciones', label: 'Vea las funciones' }}>
+    <Fragment slot="headline">Hecho con contratistas de drenaje</Fragment>
+    <Fragment slot="subhead">Pronto habrá historias de clientes. Mientras tanto, esto es lo que DrainBid hace hoy en el campo.</Fragment>
+  </Hero>
+  <ProofBand />
+  <FinalCta />
+</Base>

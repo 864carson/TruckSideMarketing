@@ -1,0 +1,37 @@
+---
+/** Cards linking to the calculators, in the page's language. `except` leaves out the current one. */
+import { langFromPath } from '../../i18n';
+import { calculatorPages, calculatorStrings, type CalculatorKey } from '../../i18n/calculators';
+
+interface Props {
+  except?: CalculatorKey;
+  /** Heading level of each card's title. */
+  level?: 'h2' | 'h3';
+}
+
+const { except, level: Heading = 'h2' } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const s = calculatorStrings[lang];
+const keys = (['drain', 'slope', 'markup'] as CalculatorKey[]).filter((k) => k !== except);
+---
+
+<ul class:list={['calc-list', 'grid', keys.length === 3 ? 'grid--3' : 'grid--2']}>
+  {keys.map((k) => (
+    <li class="card">
+      <Heading><a href={calculatorPages[k][lang]}>{s.list.cards[k].title}</a></Heading>
+      <p>{s.list.cards[k].text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .calc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .calc-list h2,
+  .calc-list h3 {
+    font-size: 28px;
+  }
+</style>

@@ -1,48 +1,46 @@
 ---
 import Logo from './Logo.astro';
-import { links } from '../config/site';
-import { mainNavFor, t, type Lang } from '../i18n/ui';
+import { links, mainNav } from '../config/site';
+import { langFromPath, localizeLink, normalizePath, pageInEachLang, t } from '../i18n';
 
-interface Props {
-  lang?: Lang;
-  /** The same page in the other language, when there is one. */
-  alternate?: { lang: Lang; href: string } | null;
-}
-const { lang = 'en', alternate = null } = Astro.props;
-const words = t(lang);
-const mainNav = mainNavFor(lang);
-const home = lang === 'es' ? '/es/' : '/';
-
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = normalizePath(Astro.url.pathname);
+const lang = langFromPath(path);
+const s = t(lang);
+const home = lang === 'es' ? '/es' : '/';
+const nav = mainNav.map((item) => localizeLink(item, lang));
 const current = (href: string) => path === href || path.startsWith(`${href}/`);
+
+// The language switch goes to this page in the other language, or that language's home page.
+const other = lang === 'es' ? 'en' : 'es';
+const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/');
 ---
 
 <header class="site-header">
   <div class="container site-header__inner">
     <a href={home} class="site-header__logo"><Logo on="dark" /></a>
 
-    <nav aria-label="Main" class="site-nav site-nav--wide">
+    <nav aria-label={s.navLabel} class="site-nav site-nav--wide">
       <ul>
-        {mainNav.map((item) => (
-          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        {nav.map((item) => (
+          <li><a href={item.href} hreflang={item.hreflang} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        {alternate && <li><a href={alternate.href} hreflang={alternate.lang} lang={alternate.lang} aria-label={words.otherLanguageLabel}>{words.otherLanguage}</a></li>}
-        <li><a href={links.login}>{words.logIn}</a></li>
+        <li><a href={links.login} data-cta="header">{s.logIn}</a></li>
+        <li><a href={switchHref} lang={other} hreflang={other} aria-label={s.switchToLabel}>{s.switchTo}</a></li>
       </ul>
-      <a class="button button--primary" href={links.signup}>{words.startFree}</a>
+      <a class="button button--primary" href={links.signup} data-cta="header">{s.startFree}</a>
     </nav>
 
     <details class="site-menu">
-      <summary>{words.menu}</summary>
-      <nav aria-label="Main" class="site-nav">
+      <summary>{s.menu}</summary>
+      <nav aria-label={s.navLabel} class="site-nav">
         <ul>
-          {mainNav.map((item) => (
-            <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          {nav.map((item) => (
+            <li><a href={item.href} hreflang={item.hreflang} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
-          {alternate && <li><a href={alternate.href} hreflang={alternate.lang} lang={alternate.lang} aria-label={words.otherLanguageLabel}>{words.otherLanguage}</a></li>}
-          <li><a href={links.login}>{words.logIn}</a></li>
+          <li><a href={links.login} data-cta="menu">{s.logIn}</a></li>
+          <li><a href={switchHref} lang={other} hreflang={other} aria-label={s.switchToLabel}>{s.switchTo}</a></li>
         </ul>
-        <a class="button button--primary button--block" href={links.signup}>{words.startFree}</a>
+        <a class="button button--primary button--block" href={links.signup} data-cta="menu">{s.startFree}</a>
       </nav>
     </details>
   </div>
@@ -71,6 +69,9 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .site-nav a {
+    white-space: nowrap;
   }
   .site-nav a:not(.button) {
     display: flex;

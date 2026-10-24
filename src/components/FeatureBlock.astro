@@ -13,10 +13,9 @@ interface Props {
   /** Which plan the feature starts on, shown as a small badge. */
   plan?: string;
   id?: string;
-  lang?: 'en' | 'es';
 }
 
-const { title, screen, flip = false, plan, id, lang = 'en' } = Astro.props;
+const { title, screen, flip = false, plan, id } = Astro.props;
 ---
 
 <section class:list={['feature', { 'feature--flip': flip, 'feature--text': !screen }]} id={id}>
@@ -25,7 +24,7 @@ const { title, screen, flip = false, plan, id, lang = 'en' } = Astro.props;
     <h2>{title}</h2>
     <slot />
   </div>
-  {screen && <div class="feature__media"><Screenshot id={screen} lang={lang} /></div>}
+  {screen && <div class="feature__media"><Screenshot id={screen} /></div>}
 </section>
 
 <style>

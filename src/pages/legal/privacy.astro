@@ -1,7 +1,10 @@
 ---
-/** Privacy policy: the document is the app's (src/legal in the app repo); see components/LegalDocument.astro. */
+// Out of search (and the sitemap, astro.config.mjs) while src/legal/details.ts has placeholders.
+import Base from '../../layouts/Base.astro';
 import LegalDocument from '../../components/LegalDocument.astro';
-import { links } from '../../config/site';
+import { privacy, legalDraft } from '../../legal';
 ---
 
-<LegalDocument title="Privacy policy" href={links.privacy} summary="What DrainBid collects, how it's used, who it's shared with, and your choices. We don't share or sell mobile numbers for marketing." />
+<Base title="Privacy policy" description="How DrainBid collects, uses and protects information, and who it shares it with." noindex={legalDraft}>
+  <LegalDocument doc={privacy} />
+</Base>

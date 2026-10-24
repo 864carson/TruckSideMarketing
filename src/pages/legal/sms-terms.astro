@@ -1,7 +1,10 @@
 ---
-/** SMS terms: the document is the app's (src/legal in the app repo); see components/LegalDocument.astro. */
+// Out of search (and the sitemap, astro.config.mjs) while src/legal/details.ts has placeholders.
+import Base from '../../layouts/Base.astro';
 import LegalDocument from '../../components/LegalDocument.astro';
-import { links } from '../../config/site';
+import { smsTerms, legalDraft } from '../../legal';
 ---
 
-<LegalDocument title="SMS terms" href={links.smsTerms} summary="The texts sent through DrainBid: who sends them, what they're about, how often, and how to stop. Reply STOP to any text to stop." />
+<Base title="SMS terms" description="The texts sent through DrainBid, what they are, and how to stop them with STOP." noindex={legalDraft}>
+  <LegalDocument doc={smsTerms} />
+</Base>

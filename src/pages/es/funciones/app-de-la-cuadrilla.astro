@@ -1,0 +1,28 @@
+---
+/** Crew app in Spanish: the same sections as src/pages/features/crew-app.astro. Keep the two in step. */
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureBlock from '../../../components/FeatureBlock.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+---
+
+<Base title="App de la cuadrilla para contratistas de drenaje" description="La app de la cuadrilla de DrainBid para iPhone y Android: la ruta de hoy, marcar entrada, cronómetro y fotos. Funciona sin señal, en inglés y español.">
+  <Hero tone="light" eyebrow="App de la cuadrilla" screen="D1-01" secondary={{ href: '/es/funciones/agenda', label: 'Vea la agenda' }}>
+    <Fragment slot="headline">Funciona en el patio sin señal</Fragment>
+    <Fragment slot="subhead">Botones grandes, pocas palabras y nada se pierde cuando el teléfono se queda sin señal.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Se guarda sin señal, se envía después" screen="D1-03">
+      <p>Marque entrada, use el cronómetro, tome fotos y termine trabajos sin señal. La app guarda todo en el teléfono y lo envía cuando vuelve la señal.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Marque entrada donde está el trabajo" screen="D1-02" flip>
+      <p>La cuadrilla marca su entrada y salida desde la app, y las horas llegan a la hoja de horas de la oficina.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Inglés o español, con un toque" screen="D7-03">
+      <p>Cada pantalla cambia entre inglés y español, así cada miembro de la cuadrilla trabaja en el idioma que prefiere.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

@@ -4,18 +4,15 @@
  * (kit/brief/product-brief.md, "Proof points you can show today").
  * Swap for a customer quote with photo, name, company and town once there are real ones.
  */
-import { t, type Lang } from '../i18n/ui';
+import { langFromPath, t } from '../i18n';
 
-interface Props {
-  lang?: Lang;
-}
-const { lang = 'en' } = Astro.props;
-const { proof, proofTitle } = t(lang);
+const s = t(langFromPath(Astro.url.pathname));
+const proof = s.proof;
 ---
 
 <section class="band band--white" aria-labelledby="proof-title">
   <div class="container">
-    <h2 id="proof-title" class="visually-hidden">{proofTitle}</h2>
+    <h2 id="proof-title" class="visually-hidden">{s.proofTitle}</h2>
     <ul class="proof grid grid--3">
       {proof.map((p) => (
         <li>

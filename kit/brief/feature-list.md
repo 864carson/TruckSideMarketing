@@ -1,6 +1,6 @@
-# Feature list (131 features)
+# Feature list (137 features)
 
-Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-16). Same data: ../data/features.json.
+Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-19). Same data: ../data/features.json.
 
 ## Admin site
 
@@ -16,6 +16,8 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Logo & colors (branding)** (All plans): Upload a logo; brand colors are pulled from it (or picked) and applied to the admin, crew app, website, estimate pages and emails, with contrast rules that keep everything readable in sunlight.
 - **Proof of insurance** (All plans): Upload certificates of insurance (PDF/photo); tracks expiry, warns before renewal, and shows current certificates on estimates.
 - **Support access log** (All plans): Owners see every time DrainBid support opened their account and what sensitive data was revealed.
+- **Export your data** (All plans): The owner downloads everything the company has in one .zip: spreadsheets (customers in columns other CRMs import, jobs, estimates, invoices, payments, expenses, time, price book, team, texts, emails), a complete JSON copy of every record and setting, and every photo, receipt and insurance certificate.
+- **Google review requests** (Free Starter): Turn the automatic review request on or off, paste the Google review link, and pick the delay and the language. Every plan.
 
 ### Team
 
@@ -51,6 +53,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Job costing vs estimate** (Solo Founder): Compare the estimate's cost by category with actual expenses and crew labor.
 - **Delete customers / jobs** (All plans): Delete with a clear warning of everything that goes with it.
 - **Target week & customer updates** (Solo Founder): Set the week a job should start before it's on the route; see every schedule update the customer got and what goes out next.
+- **Review request** (Free Starter): On a completed job: when the review request goes out or went out, the text, and Send now or Cancel.
 
 ### Estimating
 
@@ -196,7 +199,8 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 ### Scheduling
 
-- **Rain Day button** (Solo Founder): Same batch move from the Today screen; queued if offline.
+- **Rain Day button** (Solo Founder): Same batch move from the Today screen; needs signal (with none, nothing moves and the app says so).
+- **Emergency call-out button** (Crew Pro): Two taps on the Today screen move the rest of your crew's day to the front of the next workday when an emergency pulls you off the route; stops already done or started stay, other crews keep their day.
 - **Today: crew's route** (All plans): Today's stops for your crew in order, everything saved for offline use.
 - **On my way** (Solo Founder): The crew lead taps On my way on a stop and the customer gets a text with an ETA in minutes from the phone's location.
 
@@ -268,6 +272,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Scheduling
 
 - **Rain delay customer texts** (Solo Founder): One text per affected customer with old and new date; respects opt-outs.
+- **Emergency call-out customer texts** (Crew Pro): One text per moved customer in the company's own words (English or Spanish default), never "due to weather"; respects opt-outs.
 - **Booking confirmation** (All plans): When the deposit lands (online or recorded by staff), the customer is texted and emailed a receipt naming the scheduled date or target week; the email lists the approved scope.
 - **Automatic schedule updates** (Solo Founder): "Still on the schedule" every 7-10 days while the start is 2+ weeks out, the site-prep checklist a week before (text and email), and the 48-hour confirmation with the start time and the National Weather Service forecast.
 
@@ -275,3 +280,4 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 - **Text-to-pay invoice** (Free Starter): On completion, customer gets a text with photos and a Pay link for the balance (deposit already credited).
 - **Payment confirmation texts** (All plans): Deposit received, payment received, card receipts to the customer; 'collected for 1428 Elm St!' to the company.
+- **Google review request** (Free Starter): At the end of every project (2 hours after it's completed by default, 9 AM to 6 PM), the customer is texted a link to the company's Google review page, in English or Spanish; once per job, never after STOP.

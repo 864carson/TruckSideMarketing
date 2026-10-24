@@ -10,13 +10,14 @@ export const links = {
   /** Self-serve sign-up; every account starts on Free Starter. */
   signup: `${appUrl}/signup`,
   login: `${appUrl}/`,
-  /**
-   * The legal documents live with the app (src/legal in the app repo), so they always match
-   * what it does; the admin site shows them to anyone, signed in or not.
-   */
-  terms: `${appUrl}/terms`,
-  privacy: `${appUrl}/privacy`,
-  smsTerms: `${appUrl}/sms-terms`,
+};
+
+/**
+ * Plausible (cookieless, so no cookie banner). Off until PUBLIC_PLAUSIBLE_SCRIPT_URL is set
+ * to the site's script from Plausible (Site settings › Site installation). See README, "Analytics".
+ */
+export const analytics = {
+  plausibleScriptUrl: (import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL as string | undefined) || undefined,
 };
 
 /**
@@ -29,6 +30,12 @@ export const launch = {
   quickbooksTwoWay: false,
   /** PR #211: flip once merged and deployed. */
   customerScheduleUpdates: false,
+  /** Every plan, RightHandyman branch ccr-fd15399f-v449lm: flip once merged and deployed. */
+  googleReviewRequests: false,
+  /** Export your data (owner, every plan): flip once the app's export PR is merged and deployed. */
+  dataExport: false,
+  /** Emergency call-outs (Crew Pro), RightHandyman PRs #223 and #224: flip once #224 is merged and deployed. */
+  emergencyCallouts: true,
   /** No customer quotes yet: keep the Customers page out of the nav until there are real ones. */
   customerStories: false,
   /** iOS and Android apps: no store badges until both are published. */
@@ -36,45 +43,52 @@ export const launch = {
   /**
    * Payments into each company's own Stripe account, with DrainBid's 0.5% fee (app PAY-01):
    * flip once production runs PAYMENTS_MODE=connect, after a full Stripe test-mode run, with
-   * the new Terms live.
+   * the new Terms live. Also switches the Terms and Privacy Policy (src/legal) to their
+   * connect versions, as the app does.
    */
   ownStripeAccount: false,
 };
+
+/** Feature ids (kit/data/features.json) held back by the switches above, for features every plan has. */
+export const heldBackFeatureIds = new Set<string>([...(launch.dataExport ? [] : ['F135']), ...(launch.ownStripeAccount ? [] : ['F138'])]);
 
 /** Plan-feature keys (kit/data/plan-features.json) held back by the switches above. */
 export const heldBackFeatureKeys = new Set<string>([
   ...(launch.quickbooksTwoWay ? [] : ['quickbooks_net_sync']),
   ...(launch.customerScheduleUpdates ? [] : ['customer_schedule_updates']),
+  ...(launch.googleReviewRequests ? [] : ['google_review_requests']),
+  ...(launch.emergencyCallouts ? [] : ['emergency_callouts']),
 ]);
 
-/** Features (kit/data/features.json ids) held back by the switches above that no plan key covers. */
-export const heldBackFeatureIds = new Set<string>([...(launch.ownStripeAccount ? [] : ['F138'])]);
+/** Links take an `es` label for Spanish pages (see src/i18n). */
+type NavLink = { href: string; label: string; es?: string };
 
-export const featurePages = [
-  { href: '/features/estimates', label: 'Estimates' },
-  { href: '/features/payments', label: 'Payments' },
-  { href: '/features/scheduling', label: 'Scheduling and crews' },
-  { href: '/features/crew-app', label: 'Crew app' },
-  { href: '/features/reports', label: 'Reports' },
+export const featurePages: NavLink[] = [
+  { href: '/features/estimates', label: 'Estimates', es: 'Cotizaciones' },
+  { href: '/features/payments', label: 'Payments', es: 'Pagos' },
+  { href: '/features/scheduling', label: 'Scheduling and crews', es: 'Agenda y cuadrillas' },
+  { href: '/features/crew-app', label: 'Crew app', es: 'App de la cuadrilla' },
+  { href: '/features/reports', label: 'Reports', es: 'Reportes' },
 ];
 
-export const mainNav = [
-  { href: '/features', label: 'Features' },
-  { href: '/pricing', label: 'Pricing' },
-  ...(launch.customerStories ? [{ href: '/customers', label: 'Customers' }] : []),
-  { href: '/resources', label: 'Resources' },
+export const mainNav: NavLink[] = [
+  { href: '/features', label: 'Features', es: 'Funciones' },
+  { href: '/pricing', label: 'Pricing', es: 'Precios' },
+  ...(launch.customerStories ? [{ href: '/customers', label: 'Customers', es: 'Clientes' }] : []),
+  { href: '/resources', label: 'Resources', es: 'Recursos' },
 ];
 
 export const footerNav = {
-  product: [...featurePages, { href: '/features/all', label: 'Every feature' }, { href: '/pricing', label: 'Pricing' }],
+  product: [...featurePages, { href: '/features/all', label: 'Every feature', es: 'Todas las funciones' }, { href: '/pricing', label: 'Pricing', es: 'Precios' }],
   company: [
-    ...(launch.customerStories ? [{ href: '/customers', label: 'Customers' }] : []),
-    { href: '/resources', label: 'Resources' },
-    { href: '/switch', label: 'Switch from Jobber or Yardbook' },
+    ...(launch.customerStories ? [{ href: '/customers', label: 'Customers', es: 'Clientes' }] : []),
+    { href: '/resources', label: 'Resources', es: 'Recursos' },
+    { href: '/resources/calculators', label: 'Drainage calculators', es: 'Calculadoras de drenaje' },
+    { href: '/switch', label: 'Switch from Jobber or Yardbook', es: 'Cámbiese desde Jobber o Yardbook' },
   ],
   legal: [
-    { href: '/legal/privacy', label: 'Privacy' },
-    { href: '/legal/terms', label: 'Terms' },
-    { href: '/legal/sms-terms', label: 'SMS terms' },
+    { href: '/legal/privacy', label: 'Privacy', es: 'Privacidad' },
+    { href: '/legal/terms', label: 'Terms', es: 'Términos' },
+    { href: '/legal/sms-terms', label: 'SMS terms', es: 'Términos de SMS' },
   ],
 };

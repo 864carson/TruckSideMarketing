@@ -5,6 +5,9 @@ import FeatureBlock from '../../components/FeatureBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import { launch } from '../../config/site';
 import { onlinePaymentFee } from '../../lib/plans';
+
+// Blocks alternate left/right; the Stripe account block goes after whichever comes last.
+const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : launch.quickbooksTwoWay;
 ---
 
 <Base title="Contractor text-to-pay and deposits" description="Collect deposits when the customer signs, text the final bill with completion photos, and keep cards on file for recurring stops.">
@@ -35,8 +38,14 @@ import { onlinePaymentFee } from '../../lib/plans';
         <p class="muted">Syncs every few minutes. Invoice edits and voids made in QuickBooks don't come back, and deleting on one side doesn't delete on the other.</p>
       </FeatureBlock>
     )}
+    {launch.googleReviewRequests && (
+      <FeatureBlock title="Ask for the review while they're happy" screen="admin-review-request-sent" flip={!launch.quickbooksTwoWay} plan="Every plan" id="google-reviews">
+        <p>When you complete a job, DrainBid texts your customer a thank-you with a link to your Google review page. It goes out once per job, 2 hours later by default, in English or Spanish.</p>
+        <p class="muted">Turn it on in Settings with your Google review link. Texts go out between 9 AM and 6 PM, and never to a customer who replied STOP.</p>
+      </FeatureBlock>
+    )}
     {launch.ownStripeAccount && (
-      <FeatureBlock title="The money goes to your Stripe account" plan="Free Starter" id="your-stripe-account" flip={!launch.quickbooksTwoWay}>
+      <FeatureBlock title="The money goes to your Stripe account" plan="Free Starter" id="your-stripe-account" flip={!lastFlipped}>
         <p>Connect the Stripe account you already use, or set one up from Settings. Your customers' payments go straight to it, and Stripe pays out to your bank.</p>
         <p class="muted">DrainBid keeps {onlinePaymentFee} of each payment. Stripe's processing fees are separate. Both show on your Books export.</p>
       </FeatureBlock>

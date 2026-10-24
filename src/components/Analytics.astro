@@ -1,0 +1,32 @@
+---
+/**
+ * Plausible analytics: page views, sources, countries, devices, time on page and scroll depth
+ * (all built in), outbound links (an option in Plausible's site installation settings), and
+ * two goals of our own, "Start free" and "Log in", each with a `placement` property taken from
+ * the link's data-cta attribute (header, menu, hero, final-cta, pricing-<plan>, footer).
+ * Renders nothing until PUBLIC_PLAUSIBLE_SCRIPT_URL is set. Plausible ignores localhost.
+ */
+import { analytics, links } from '../config/site';
+
+const { plausibleScriptUrl } = analytics;
+---
+
+{plausibleScriptUrl && (
+  <>
+    <script is:inline async src={plausibleScriptUrl}></script>
+    <script is:inline define:vars={{ signup: links.signup, login: links.login }}>
+      window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
+      plausible.init = plausible.init || function (options) { plausible.o = options || {}; };
+      plausible.init();
+
+      const trim = (url) => url.replace(/\/+$/, '');
+      const goals = { [trim(signup)]: 'Start free', [trim(login)]: 'Log in' };
+
+      document.addEventListener('click', (event) => {
+        const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+        const goal = link && goals[trim(link.href.split(/[?#]/)[0])];
+        if (goal) plausible(goal, { props: { placement: link.dataset.cta || 'other' } });
+      });
+    </script>
+  </>
+)}

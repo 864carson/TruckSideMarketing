@@ -1,25 +1,23 @@
 ---
 /** Final call to action: repeat the hero button on a Dark Slate band. */
 import { links } from '../config/site';
-import { t, type Lang } from '../i18n/ui';
+import { langFromPath, t } from '../i18n';
 
 interface Props {
   title?: string;
-  lang?: Lang;
 }
-const { lang = 'en' } = Astro.props;
-const words = t(lang);
-const title = Astro.props.title ?? words.finalCtaTitle;
-const pricing = lang === 'es' ? '/es/precios' : '/pricing';
+const lang = langFromPath(Astro.url.pathname);
+const s = t(lang);
+const { title = s.finalCtaTitle } = Astro.props;
 ---
 
 <section class="band band--dark final-cta">
   <div class="container">
     <h2>{title}</h2>
-    <p class="lead">{words.finalCtaLead}</p>
+    <p class="lead">{s.finalCtaLead}</p>
     <div class="actions">
-      <a class="button button--primary button--large" href={links.signup}>{words.startFree}</a>
-      <a class="text-link" href={pricing}>{words.comparePlans} <span aria-hidden="true">→</span></a>
+      <a class="button button--primary button--large" href={links.signup} data-cta="final-cta">{s.startFree}</a>
+      <a class="text-link" href={lang === 'es' ? '/es/precios' : '/pricing'}>{s.comparePlans} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

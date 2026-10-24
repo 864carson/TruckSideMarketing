@@ -1,5 +1,5 @@
 ---
-/** Pricing in Spanish. Same facts as src/pages/pricing.astro, from kit/data via src/lib/plans.ts. */
+/** Pricing in Spanish: the same sections as src/pages/pricing.astro. Keep the two in step. */
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import PricingCards from '../../components/PricingCards.astro';
@@ -8,16 +8,18 @@ import { launch } from '../../config/site';
 import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat, onlinePaymentFee } from '../../lib/plans';
 
 const everyPlan = [
-  'Inglés y español en todo: app del equipo, oficina y páginas del cliente',
-  'App del equipo que funciona sin señal',
-  'Sitio web de su empresa con un formulario de "Pedir cotización"',
+  'Inglés y español en todo: app de la cuadrilla, oficina y páginas para clientes',
+  'App de la cuadrilla que funciona sin señal',
+  'Sitio web de su empresa con un formulario para pedir cotización',
   'Mensajes de texto en ambos sentidos con sus clientes',
   'Lista de precios y plantillas de cotización',
   'Firmas electrónicas en cotizaciones y facturas',
   'Comprobante de seguro visible para sus clientes',
   ...(launch.ownStripeAccount ? ['Pagos en línea directo a su propia cuenta de Stripe'] : []),
-  'Exportación de cuentas (CSV o Excel, con las comisiones del procesador)',
-  'Costos y márgenes ocultos para el equipo',
+  'Exportación contable (CSV o Excel, con las comisiones del procesador de pagos)',
+  'Costos y márgenes ocultos para los miembros del equipo',
+  ...(launch.googleReviewRequests ? ['Una solicitud de reseña en Google por mensaje al terminar cada trabajo'] : []),
+  ...(launch.dataExport ? ['Exporte todos sus datos cuando quiera: hojas de cálculo, una copia completa y sus fotos'] : []),
 ];
 
 const faqs = [
@@ -27,24 +29,32 @@ const faqs = [
   },
   {
     q: '¿Qué pasa si falla un pago?',
-    a: `Su plan sigue funcionando ${paymentGracePeriodDays} días mientras actualiza su tarjeta.`,
+    a: `Su plan sigue funcionando durante ${paymentGracePeriodDays} días mientras actualiza su tarjeta.`,
   },
   {
-    q: '¿Y si paso de 25 clientes en Free Starter?',
-    a: 'Las solicitudes de cotización de su sitio web se siguen guardando, así que nunca pierde un cliente.',
+    q: '¿Qué pasa si paso de 25 clientes en Free Starter?',
+    a: 'Las solicitudes de cotización de su sitio web se siguen guardando, así que nunca pierde un cliente nuevo.',
   },
   {
     q: '¿Puedo agregar más personas?',
-    a: `Solo Founder incluye 2 usuarios y Crew Pro 5. Agregue más por ${dollars(extraSeat.monthlyPrice)}/mes cada uno.`,
+    a: `Solo Founder incluye 2 puestos y Crew Pro 5. Agregue más por ${dollars(extraSeat.monthlyPrice)}/mes cada uno.`,
   },
+  ...(launch.dataExport
+    ? [
+        {
+          q: '¿Y si DrainBid no es para mí?',
+          a: 'Descargue todos sus datos desde Configuración › Empresa: hojas de cálculo de sus clientes, trabajos, cotizaciones, facturas y pagos, una copia completa de cada registro y sus fotos. Su lista de clientes se puede importar en la mayoría de los otros CRM.',
+        },
+      ]
+    : []),
   launch.ownStripeAccount
     ? {
         q: '¿Cómo funcionan los pagos con tarjeta?',
-        a: `Sus clientes pagan con tarjeta a su propia cuenta de Stripe, y Stripe deposita el dinero en su banco. DrainBid se queda con el ${onlinePaymentFee} de cada pago, en todos los planes. Las comisiones de Stripe son aparte. Las dos aparecen en la exportación de cuentas.`,
+        a: `Sus clientes pagan con tarjeta a su propia cuenta de Stripe, y Stripe deposita el dinero en su banco. DrainBid se queda con el ${onlinePaymentFee} de cada pago, en todos los planes. Las comisiones de Stripe son aparte. Las dos aparecen en la exportación contable.`,
       }
     : {
         q: '¿Cómo funcionan los pagos con tarjeta?',
-        a: 'Sus clientes pagan con tarjeta a través de Stripe. Las comisiones de Stripe aparecen en la exportación de cuentas.',
+        a: 'Sus clientes pagan con tarjeta a través de Stripe. Las comisiones de Stripe aparecen en la exportación contable.',
       },
   ...(launch.ownStripeAccount
     ? [
@@ -57,21 +67,29 @@ const faqs = [
   {
     q: '¿Funciona con QuickBooks?',
     a: launch.quickbooksTwoWay
-      ? 'Solo Founder registra los pagos y los depósitos de Stripe en QuickBooks Online. Crew Pro agrega la sincronización en ambos sentidos: clientes, lista de precios, facturas y pagos iguales en las dos apps.'
-      : 'Solo Founder registra los pagos y los depósitos de Stripe en QuickBooks Online. Todos los planes pueden exportar sus cuentas en CSV o Excel.',
+      ? 'Solo Founder registra en QuickBooks Online los pagos y los depósitos de Stripe. Crew Pro agrega la sincronización en ambos sentidos: clientes, lista de precios, facturas y pagos iguales en las dos aplicaciones.'
+      : 'Solo Founder registra en QuickBooks Online los pagos y los depósitos de Stripe. Todos los planes pueden exportar sus cuentas en CSV o Excel.',
   },
+  ...(launch.googleReviewRequests
+    ? [
+        {
+          q: '¿DrainBid puede pedirles reseñas en Google a mis clientes?',
+          a: 'Sí, en todos los planes, incluido Free Starter. Agregue su enlace de reseñas de Google en Configuración y cada cliente recibe un mensaje pidiéndole una reseña cuando usted completa su trabajo.',
+        },
+      ]
+    : []),
 ];
 ---
 
-<Base lang="es" title="Precios" description={`Planes de DrainBid para contratistas de drenaje y jardinería. Empiece gratis; planes de pago desde ${dollars(lowestPaidMonthly)}/mes.`}>
-  <Hero lang="es" tone="light" eyebrow="Precios" secondary={{ href: '#plans', label: 'Comparar planes' }}>
+<Base title="Precios" description={`Planes de DrainBid para contratistas de drenaje y jardinería. Empiece gratis; planes de pago desde ${dollars(lowestPaidMonthly)}/mes.`}>
+  <Hero tone="light" eyebrow="Precios" secondary={{ href: '#plans', label: 'Compare los planes' }}>
     <Fragment slot="headline">Empiece gratis. Mejore su plan al crecer.</Fragment>
-    <Fragment slot="subhead">Free Starter cuesta $0 para hasta 25 clientes. Los planes de pago empiezan en {dollars(lowestPaidMonthly)}/mes, y con el pago anual tiene 2 meses gratis.</Fragment>
+    <Fragment slot="subhead">Free Starter cuesta $0 para hasta 25 clientes. Los planes de pago empiezan en {dollars(lowestPaidMonthly)}/mes, y con el pago anual obtiene 2 meses gratis.</Fragment>
   </Hero>
 
   <section class="band band--white" id="plans" aria-label="Planes">
     <div class="container">
-      <PricingCards lang="es" />
+      <PricingCards />
       {launch.ownStripeAccount && (
         <p class="fee-note">Pagos en línea en todos los planes: DrainBid se queda con el {onlinePaymentFee} de cada pago que hacen sus clientes. Las comisiones de Stripe son aparte.</p>
       )}
@@ -83,7 +101,7 @@ const faqs = [
       <div>
         <h2 id="every-plan-title">En todos los planes</h2>
         <ul class="checklist">{everyPlan.map((item) => <li>{item}</li>)}</ul>
-        <p><a href="/features/all" hreflang="en">Vea todas las funciones (en inglés)</a></p>
+        <p><a href="/es/funciones/todas">Vea todas las funciones</a></p>
       </div>
       <div>
         <h2>Preguntas</h2>
@@ -99,7 +117,7 @@ const faqs = [
     </div>
   </section>
 
-  <FinalCta lang="es" />
+  <FinalCta />
 </Base>
 
 <style>
