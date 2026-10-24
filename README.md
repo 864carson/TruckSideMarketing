@@ -44,6 +44,7 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `emergencyCallouts` | RightHandyman PR #224 (emergency call-outs on Crew Pro) is merged and deployed | The "Emergency call? Clear the day in 2 taps" block (Crew Pro) on Scheduling and Agenda, the Crew Pro plan row on Pricing and Precios, and F136-F137 on Every feature and Todas. Screenshots: D10-02 (English), D10-01 (Spanish) |
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
+| `ownStripeAccount` | Production runs `PAYMENTS_MODE=connect` (app PAY-01) after a full Stripe test-mode run, with the new Terms live | Payments and Pagos page blocks, the 0.5% fee note under the plans, the card payments FAQ answers and a "Stripe account I already have" answer, the every-plan row, F138 on Every feature, and the connect versions of the Terms and Privacy Policy, in English and Spanish |
 
 ## Spanish pages
 

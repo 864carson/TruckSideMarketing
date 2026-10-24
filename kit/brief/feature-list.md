@@ -118,6 +118,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Getting paid
 
 - **Job invoice** (All plans): See invoice, record check/cash payment, resend link.
+- **Online payments to your own Stripe account** (All plans; held back until launch): Settings › Integrations: connect the Stripe account you already use, or set one up with Stripe from DrainBid. Customer payments go straight to that account and Stripe pays out to your bank; DrainBid keeps 0.5% of each payment, Stripe's processing fees are separate. Owners are emailed if Stripe pauses payments or payouts. US businesses, US dollars.
 - **Card on file (save-a-card link)** (Solo Founder): Text the customer a link to save a card for recurring visits; card details never touch DrainBid.
 - **Pre-pay season plans** (Solo Founder): Offer a season of visits with up to 25% discount; customer pays by link; visits draw down automatically.
 - **Customer billing section** (All plans): Card on file, price per visit, plans remaining, visit charges.

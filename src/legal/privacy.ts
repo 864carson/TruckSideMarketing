@@ -1,5 +1,6 @@
 import type { LegalDocument } from './types';
 import { detail } from './details';
+import { launch } from '../config/site';
 
 /**
  * DrainBid's Privacy Policy, copied from src/legal/privacy.js in the app repo
@@ -7,12 +8,15 @@ import { detail } from './details';
  * app's first, then copy it here.
  */
 const VERSION = '2026-10-20';
+/** The app's version once payments run on each company's own Stripe account (see terms.ts); switches with launch.ownStripeAccount. DRAFT, pending legal review. */
+const CONNECT_VERSION = '2026-10-23';
+const connect = launch.ownStripeAccount;
 
 export const privacy: LegalDocument = {
   key: 'privacy',
   title: 'Privacy Policy',
-  version: VERSION,
-  effectiveDate: VERSION,
+  version: connect ? CONNECT_VERSION : VERSION,
+  effectiveDate: connect ? CONNECT_VERSION : VERSION,
   intro: [
     `This Privacy Policy explains what information ${detail('company')} d/b/a DrainBid ("DrainBid", "we", "us") collects through the DrainBid website, admin site, crew app, API and the pages we show contractors' customers (the "Service"), how we use it, and who we share it with.`,
     "DrainBid is software for drainage and landscaping contractors. When a contractor uses DrainBid to keep records about their customers, the contractor decides what to collect and how to use it, and we handle that information on the contractor's behalf. If you're a homeowner or other customer of a contractor that uses DrainBid, please contact that contractor about your information; we'll help them respond."
@@ -28,6 +32,7 @@ export const privacy: LegalDocument = {
           'Photos and location: job site photos taken in the crew app, with the GPS location, the time (UTC), the job and, for slope readings, the phone\'s tilt sensor reading. The crew app asks for permission before it uses the phone\'s location or camera.',
           'Work records: time entries (clock in and out), routes, stop times, expenses and the materials used on jobs.',
           "Payments and accounting: invoice amounts, deposits, payment status and Stripe's references for each payment, and the records kept in step with QuickBooks Online when a contractor connects it. Card numbers are entered on Stripe's page and never reach DrainBid.",
+          ...(connect ? ["Stripe account: when a contractor connects a Stripe account to take payments, we keep its Stripe account ID, the business name, whether it can take payments and get payouts, and which details Stripe still needs. The contractor gives their identity, business and bank details to Stripe directly; they don't reach DrainBid."] : []),
           'Messages: the texts and emails sent and received through the Service, with their delivery status, and whether a customer has opted out of texts.',
           'Approvals: when a customer approves or declines an estimate or change order, the decision, the amount, the time, their IP address and their browser or device, and a signature if they drew one.',
           'Technical information: IP addresses, browser and device type, and server logs of requests, which we use to run and secure the Service.'
@@ -64,7 +69,9 @@ export const privacy: LegalDocument = {
       body: [
         'We share information only with providers that help us run the Service, and only what they need for that. Which provider handles each job can change; today they include:',
         [
-          'Payments: Stripe, for card and bank payments from contractors\' customers and for DrainBid plan billing.',
+          connect
+            ? "Payments: Stripe, for card and bank payments from contractors' customers into each contractor's own Stripe account, and for DrainBid plan billing. We share with Stripe the information about a contractor's business it needs to set up and run their account."
+            : 'Payments: Stripe, for card and bank payments from contractors\' customers and for DrainBid plan billing.',
           'Texts: a text messaging provider, such as Twilio, Telnyx, Plivo, Bird or Amazon SNS, to send and receive texts.',
           'Email: an email provider, such as Amazon SES, SendGrid or Resend.',
           'Maps and routes: a mapping provider, such as Google Maps Platform, Mapbox, the U.S. Census Bureau geocoder or OpenRouteService, to place addresses on the map and work out routes and travel times.',

@@ -1,6 +1,7 @@
 import type { LegalDocument } from './types';
 import { detail } from './details';
 import { plans, extraSeat, paymentGracePeriodDays, planByKey, dollars, type Plan } from '../lib/plans';
+import { launch } from '../config/site';
 
 /**
  * DrainBid's Terms of Service: the text companies accept when they sign up, copied from
@@ -10,6 +11,44 @@ import { plans, extraSeat, paymentGracePeriodDays, planByKey, dollars, type Plan
  * subscription tiers.
  */
 const VERSION = '2026-10-16';
+/**
+ * The app serves a second version once payments run on each company's own Stripe account
+ * (PAYMENTS_MODE=connect, app PAY-01): section 7 brings the Stripe Connected Account
+ * Agreement and DrainBid's fee, and section 9 names the Stripe account. This site switches
+ * with launch.ownStripeAccount. DRAFT, pending legal review: the date is the app's
+ * placeholder until connect mode goes live.
+ */
+const CONNECT_VERSION = '2026-10-23';
+const connect = launch.ownStripeAccount;
+
+const paymentsSection: LegalDocument['sections'][number] = connect
+  ? {
+      id: "payments",
+      heading: "7. Payments from your customers",
+      body: [
+        "Your customers can pay you through the Service (deposits, invoices, saved cards and pre-pay plans) into your own Stripe account. You connect that account in Settings: one you already have, or one you set up with Stripe from DrainBid. Stripe hosts the card form, so card numbers never reach DrainBid.",
+        "Payment processing services for you are provided by Stripe and are subject to the Stripe Connected Account Agreement, which includes the Stripe Terms of Service (together, the \"Stripe Services Agreement\"). By connecting a Stripe account through the Service, you agree to the Stripe Services Agreement, as Stripe may change it from time to time. As a condition of DrainBid enabling payment processing services through Stripe, you agree to give DrainBid accurate and complete information about you and your business, and you authorize DrainBid to share it, and transaction information related to your use of those payment processing services, with Stripe.",
+        [
+          "You are the seller of every payment your customers make through the Service. The money goes to your Stripe account and Stripe pays it out to your bank. DrainBid never holds it.",
+          "DrainBid's fee is 0.5% of each payment your customers make through the Service, on every plan. Stripe takes it from the payment when the payment is made, so it comes out of what you receive, not out of what your customer pays. It is in addition to your DrainBid plan price and to Stripe's own processing fees, which Stripe charges you directly. DrainBid's fee is not returned when you refund a payment.",
+          "You are responsible for the amounts you charge, for refunds, disputes and chargebacks with your customers (which you handle in your Stripe Dashboard), and for following the payment card rules and laws that apply to you.",
+          "Stripe may ask you for more information, or pause payments or payouts on your account. DrainBid tells you when it learns of it, but decisions about your Stripe account are Stripe's.",
+          "You can disconnect your Stripe account at any time. Your customers can't pay you online through the Service until you connect one again. The Stripe account stays yours.",
+          "DrainBid is not a bank or a money transmitter."
+        ]
+      ]
+    }
+  : {
+      id: 'payments',
+      heading: '7. Payments from your customers',
+      body: [
+        'Payments your customers make through the Service (deposits, invoices, saved cards and pre-pay plans) are processed by Stripe. Stripe hosts the card form, so card numbers never reach DrainBid, and Stripe\'s own terms also apply to those payments.',
+        [
+          'You are responsible for the amounts you charge, for refunds, disputes and chargebacks with your customers, and for following the payment card rules and laws that apply to you.',
+          'DrainBid is not a bank or a money transmitter.'
+        ]
+      ]
+    };
 
 function planLine(plan: Plan): string {
   const customers = plan.activeCustomerLimit ? `up to ${plan.activeCustomerLimit} active customers` : 'unlimited customers';
@@ -21,8 +60,8 @@ function planLine(plan: Plan): string {
 export const terms: LegalDocument = {
   key: 'terms',
   title: 'Terms of Service',
-  version: VERSION,
-  effectiveDate: VERSION,
+  version: connect ? CONNECT_VERSION : VERSION,
+  effectiveDate: connect ? CONNECT_VERSION : VERSION,
   intro: [
     `These Terms of Service ("Terms") are an agreement between ${detail('company')} d/b/a DrainBid ("DrainBid", "we", "us") and the business that creates or uses a DrainBid company account ("you"). They cover the DrainBid admin site, the DrainBid crew app, the DrainBid API, and the pages DrainBid shows your customers on your behalf (together, the "Service").`,
     'By creating a company, or by using the Service for one, you agree to these Terms and to the DrainBid Privacy Policy. If you accept for a business, you confirm you have authority to bind it.'
@@ -96,17 +135,7 @@ export const terms: LegalDocument = {
         ]
       ]
     },
-    {
-      id: 'payments',
-      heading: '7. Payments from your customers',
-      body: [
-        'Payments your customers make through the Service (deposits, invoices, saved cards and pre-pay plans) are processed by Stripe. Stripe hosts the card form, so card numbers never reach DrainBid, and Stripe\'s own terms also apply to those payments.',
-        [
-          'You are responsible for the amounts you charge, for refunds, disputes and chargebacks with your customers, and for following the payment card rules and laws that apply to you.',
-          'DrainBid is not a bank or a money transmitter.'
-        ]
-      ]
-    },
+    paymentsSection,
     {
       id: 'messages',
       heading: '8. Texts and emails to your customers',
@@ -124,7 +153,9 @@ export const terms: LegalDocument = {
       id: 'integrations',
       heading: '9. Integrations',
       body: [
-        'If you connect another service, such as QuickBooks Online, you allow us to send and receive Your Data with it as the integration describes. That service\'s own terms apply to it, and we aren\'t responsible for it. You can disconnect an integration at any time.'
+        connect
+          ? "If you connect another service, such as QuickBooks Online or your Stripe account, you allow us to send and receive Your Data with it as the integration describes. That service's own terms apply to it, and we aren't responsible for it. You can disconnect an integration at any time."
+          : 'If you connect another service, such as QuickBooks Online, you allow us to send and receive Your Data with it as the integration describes. That service\'s own terms apply to it, and we aren\'t responsible for it. You can disconnect an integration at any time.'
       ]
     },
     {
