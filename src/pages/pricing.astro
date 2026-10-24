@@ -11,6 +11,7 @@ const everyPlan = [
   'Crew app that works with no signal',
   'Company website with a "Request a bid" form',
   'Two-way texting with customers',
+  ...(launch.ownTextingNumber ? ['Your own texting number, local or toll-free'] : []),
   'Price book and estimate templates',
   'E-signatures on estimates and bills',
   'Proof of insurance shown to customers',
@@ -60,6 +61,14 @@ const faqs = [
         {
           q: 'Can I use the Stripe account I already have?',
           a: 'Yes. Connect it in Settings, or set up a new one there. The account stays yours, and you can disconnect it any time.',
+        },
+      ]
+    : []),
+  ...(launch.ownTextingNumber
+    ? [
+        {
+          q: 'Can I text customers from my own number?',
+          a: 'Yes, on every plan. In Settings › Texting number, pick a local number (needs your EIN) or a toll-free one. The phone carriers review it first, which usually takes a few days. Until they approve it, your texts come from DrainBid’s number with your company name. Calls to your number ring your phone.',
         },
       ]
     : []),

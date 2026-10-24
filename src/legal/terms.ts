@@ -10,7 +10,8 @@ import { launch } from '../config/site';
  * and the grace period come from kit/data/plans.json, as the app's come from its
  * subscription tiers.
  */
-const VERSION = '2026-10-16';
+/** 2026-10-24 adds contractors' own texting numbers (#178) to section 8. DRAFT, pending legal review. */
+const VERSION = '2026-10-24';
 /**
  * The app serves a second version once payments run on each company's own Stripe account
  * (PAYMENTS_MODE=connect, app PAY-01): section 7 brings the Stripe Connected Account
@@ -145,7 +146,9 @@ export const terms: LegalDocument = {
           'You confirm you have each customer\'s consent to be contacted at the phone numbers and email addresses you enter, as the Telephone Consumer Protection Act (TCPA) and similar laws require.',
           "Don't use the Service to send marketing or promotional messages to people who haven't given you the consent the law requires for them.",
           'When a customer replies STOP (or another standard opt-out word), the Service stops texting them automatically. Their records are kept. Don\'t try to work around an opt-out.',
-          'You agree to give us the business information phone carriers require to register your messaging.'
+          'You agree to give us the business information phone carriers require to register your messaging.',
+          "If you get a texting number of your own through the Service, we buy it and register it with the phone carriers in your company's name, using the business information you give us, which must be accurate and kept up to date. The carriers decide whether to approve it; until they do, your texts come from DrainBid's shared number.",
+          "The number stays on DrainBid's text messaging account while you use it. If you give it up, or your account is closed, we release it and it can't be gotten back. Ask us before then if you want to keep it; whether a number can move to another provider is up to the carriers."
         ]
       ]
     },

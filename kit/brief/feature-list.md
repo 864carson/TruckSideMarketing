@@ -133,7 +133,8 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 ### Messages
 
-- **Two-way texting** (All plans): Text a customer from the company number; replies show in the conversation; delivery status and errors; STOP handling.
+- **Two-way texting** (All plans): Text a customer; replies show in the conversation; delivery status and errors; STOP handling.
+- **Your own texting number** (All plans; held back until launch): Settings › Texting number: a local number (needs the company's EIN) or a toll-free one for customer texts. DrainBid registers it with the phone carriers; until they approve it, texts come from DrainBid's number with the company name. Replies come straight to the company; calls to the number ring its alert phone. US only.
 - **Email customers** (All plans): Send branded emails (company name, logo, colors) with delivery status.
 
 ### Dashboard
@@ -178,7 +179,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Drainage takeoff estimator** (Free Starter): Tap a job type (French drain, catch basin line, downspout extension, curtain drain), type the length; pipe, gravel, fabric and haul-off totals update live.
 - **Sight-level slope measurement** (All plans): Camera viewfinder with crosshair and bubble level measures the yard's fall (in / 10 ft) with a pass/fail badge; freeze the reading with GPS.
 - **Slope-aware takeoff & pump/catch-basin suggestions** (All plans): Trench deepens automatically for insufficient fall; offers catch basin or sump pump add-ons from the price book.
-- **Quote review & one-tap text send** (Free Starter): Subtotals by materials/labor/disposal, deposit choice, editable text with link, reminder toggle, send by text from the company number.
+- **Quote review & one-tap text send** (Free Starter): Subtotals by materials/labor/disposal, deposit choice, editable text with link, reminder toggle, send by text with the company name at the start.
 - **Estimates tab** (All plans): Drafts to send and quotes waiting on the customer; offline-created estimates shown as 'Not sent yet'.
 - **Minimum charge banner** (Solo Founder): Below / above / waived strip on the quote with enforce switch and per-job minimum.
 

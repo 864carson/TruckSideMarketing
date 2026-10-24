@@ -12,6 +12,7 @@ const everyPlan = [
   'App de la cuadrilla que funciona sin señal',
   'Sitio web de su empresa con un formulario para pedir cotización',
   'Mensajes de texto en ambos sentidos con sus clientes',
+  ...(launch.ownTextingNumber ? ['Su propio número de mensajes, local o gratuito'] : []),
   'Lista de precios y plantillas de cotización',
   'Firmas electrónicas en cotizaciones y facturas',
   'Comprobante de seguro visible para sus clientes',
@@ -61,6 +62,14 @@ const faqs = [
         {
           q: '¿Puedo usar la cuenta de Stripe que ya tengo?',
           a: 'Sí. Conéctela en Configuración, o cree una nueva ahí mismo. La cuenta sigue siendo suya, y puede desconectarla cuando quiera.',
+        },
+      ]
+    : []),
+  ...(launch.ownTextingNumber
+    ? [
+        {
+          q: '¿Puedo enviar mensajes a mis clientes desde mi propio número?',
+          a: 'Sí, en todos los planes. En Configuración › Número de mensajes, elija un número local (necesita su EIN) o uno gratuito. Primero lo revisan las compañías telefónicas, lo que normalmente tarda unos días. Mientras lo aprueban, sus mensajes salen del número de DrainBid con el nombre de su empresa. Las llamadas a su número timbran a su teléfono.',
         },
       ]
     : []),

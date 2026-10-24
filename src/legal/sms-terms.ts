@@ -5,12 +5,15 @@ import { detail } from './details';
  * DrainBid's SMS terms: who texts through DrainBid, what the texts are, and how STOP
  * works. Phone carriers' 10DLC registration reads this page. It describes what the app
  * (864carson/RightHandyman) does today: src/controllers/messagingController.js for the
- * opt-out keywords and the shared sending number, src/services/memberSignIn.js and
- * memberInvites.js for the texts to a contractor's team, src/routes/publicLead.js for
- * bid request alerts. Update it when those change, and bump `version`.
+ * opt-out keywords, the shared sending number and contractors' own numbers (#178),
+ * src/controllers/smsNumberController.js for calls to a contractor's own number,
+ * src/services/memberSignIn.js and memberInvites.js for the texts to a contractor's team,
+ * src/routes/publicLead.js and the customer site's bid form for bid requests and their
+ * consent line. Update it when those change, and bump `version`. The 2026-10-24 version
+ * (contractors' own numbers) is a DRAFT, pending legal review.
  * kit/brief/claims-and-compliance.md, "Texting (TCPA / 10DLC)".
  */
-const VERSION = '2026-10-20';
+const VERSION = '2026-10-24';
 
 export const smsTerms: LegalDocument = {
   key: 'sms-terms',
@@ -26,7 +29,8 @@ export const smsTerms: LegalDocument = {
       heading: '1. Who sends the texts',
       body: [
         [
-          "Contractors text their customers through DrainBid. Those texts come from DrainBid's number and name the contractor near the start.",
+          "Contractors text their customers through DrainBid. Those texts come from DrainBid's shared number, or from the contractor's own number if they have one through DrainBid, and name the contractor near the start.",
+          "If you call a contractor's own number, the call rings the contractor's phone, or you hear that the number takes texts. DrainBid doesn't record calls.",
           "DrainBid texts the people on a contractor's team: invitations to join the company and one-time sign-in codes.",
           "DrainBid texts a contractor's notification number when a customer sends a bid request from the contractor's website.",
         ],
@@ -44,7 +48,7 @@ export const smsTerms: LegalDocument = {
       id: 'consent',
       heading: '3. How you agree to get them',
       body: [
-        "You get texts from a contractor because you gave them your mobile number for the work. Contractors confirm, under the DrainBid Terms of Service, that they have your consent to text you at the numbers they enter. You get team texts because a contractor added your number to their company.",
+        "You get texts from a contractor because you gave them your mobile number for the work. If you ask for an estimate on a contractor's DrainBid website, the form tells you that sending it means agreeing to texts about your request and your project. Contractors confirm, under the DrainBid Terms of Service, that they have your consent to text you at the numbers they enter. You get team texts because a contractor added your number to their company.",
         'Message frequency varies with your job. Message and data rates may apply.',
       ],
     },
@@ -55,7 +59,7 @@ export const smsTerms: LegalDocument = {
         [
           'Reply STOP to any text to stop getting texts. STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, OPTOUT and REVOKE work too.',
           'STOP takes effect immediately. Contractors can\'t override it.',
-          'DrainBid sends texts for many contractors from the same number, so STOP stops texts from every contractor that has your number in DrainBid.',
+          "DrainBid's shared number sends texts for many contractors, so STOP to it stops texts from every contractor that has your number in DrainBid. STOP to a contractor's own number stops that contractor's texts.",
           'Reply START or UNSTOP to get texts again.',
           'People on a contractor\'s team can sign in with Google, GitHub or an emailed code instead of a texted one.',
         ],
