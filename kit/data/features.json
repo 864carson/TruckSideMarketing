@@ -1,8 +1,8 @@
 {
   "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
   "generatedAt": "2026-10-19",
-  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21.",
-  "count": 138,
+  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21. F139 (Your own texting number) added from RightHandyman PR #231, 2026-10-24.",
+  "count": 139,
   "features": [
     {
       "id": "F001",
@@ -550,7 +550,7 @@
       "area": "Estimating",
       "name": "Quote review & one-tap text send",
       "feature": "text_invoicing",
-      "description": "Subtotals by materials/labor/disposal, deposit choice, editable text with link, reminder toggle, send by text from the company number.",
+      "description": "Subtotals by materials/labor/disposal, deposit choice, editable text with link, reminder toggle, send by text with the company name at the start.",
       "plan": "Free Starter",
       "built": true
     },
@@ -1180,7 +1180,7 @@
       "area": "Messages",
       "name": "Two-way texting",
       "feature": null,
-      "description": "Text a customer from the company number; replies show in the conversation; delivery status and errors; STOP handling.",
+      "description": "Text a customer; replies show in the conversation; delivery status and errors; STOP handling.",
       "plan": "All plans",
       "built": true
     },
@@ -1381,6 +1381,16 @@
       "name": "Online payments to your own Stripe account",
       "feature": null,
       "description": "Connect the Stripe account you already use, or set one up with Stripe from DrainBid. Customer payments go straight to that account and Stripe pays out to your bank; DrainBid keeps 0.5% of each payment, Stripe's processing fees are separate. Owners are emailed if Stripe pauses payments or payouts. US businesses, US dollars.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F139",
+      "app": "Admin site",
+      "area": "Messages",
+      "name": "Your own texting number",
+      "feature": null,
+      "description": "Settings > Texting number: get a local number (needs the company's EIN) or a toll-free one for customer texts. DrainBid registers it with the phone carriers; until they approve it, texts come from DrainBid's number with the company name. Replies come straight to the company, and calls to the number ring its alert phone. US only.",
       "plan": "All plans",
       "built": true
     }

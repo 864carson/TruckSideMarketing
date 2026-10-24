@@ -44,6 +44,12 @@ Check this before publishing any page.
   - US businesses, paid in US dollars.
   - The company can disconnect at any time; the Stripe account stays theirs. If Stripe pauses payments or payouts, DrainBid emails the owners, but those decisions are Stripe's.
   - Don't say "no fees", "free payments", "instant payouts", "DrainBid pays you", "same-day deposits" or "works with any processor". Don't put the fee in a headline as anything but "0.5%".
+- **Texting from the company's own number -- only as it really works.** Built in the app (#178, RightHandyman PR #231). Hold it back entirely (`launch.ownTextingNumber`) until it's deployed with Twilio and a real local and toll-free registration have been approved. Until then, and for any company without its own number, customer texts come from **DrainBid's shared number** with the company name at the start: don't say "from your number" or "your business number" about texting in general. When you describe it, stay inside these facts:
+  - Settings › Texting number: a **local** number (the company's area code; needs its EIN) or a **toll-free** one (no EIN needed, so it works for sole proprietors). US only.
+  - DrainBid buys the number and registers it with the phone carriers in the company's name. The carriers decide; it usually takes a few days and can take a few weeks. Until they approve it, texts keep coming from the shared number. The owner gets a text when it's approved or turned down.
+  - Replies to it come straight to that company, and STOP on it stops only that company's texts.
+  - Calls to the number ring the company's alert phone (it can turn that off); if nobody answers, callers hear in English and Spanish that the number takes texts. It's not a phone line: no voicemail, no calling out.
+  - Not "keep your cell number" or "use your existing number": numbers the company already has aren't supported yet, and a cell number can't move without leaving the phone. Not "instant" or "same day". Don't quote a price until one is set in `kit/data/plans.json`; today it's on every plan.
 - **"Plans from $49/month".** The style guide uses this as a formatting example; the real price is $39/month (Solo Founder). Use `pricing-and-plans.md`.
 - **App store badges / download links** until the iOS and Android apps are published. The app is "DrainBid", bundle id `com.drainbid.app` on both.
 - **Unmeasured numbers** ("save 10 hours a week", "recover 30% of quotes"). Only numbers we can show (see product-brief.md, "Proof points").
@@ -54,6 +60,7 @@ Check this before publishing any page.
 ## Texting (TCPA / 10DLC)
 
 - DrainBid's product texts are transactional (estimates, reminders, bills, schedule changes) and end with "Reply STOP to opt out."; STOP is honored immediately.
+- The company website's bid request form tells people, under its button, that sending it means agreeing to texts about their request and project (frequency, rates, STOP and HELP), and links the SMS terms; the app keeps the exact words with each lead. Carriers check this when registering a company's own number, so don't change the wording on one side only (app: `packages/i18n` customer `bid.textConsent` and `src/config/smsRegistration.js`).
 - The site needs an **SMS terms** page (the style guide footer lists it), and carriers' 10DLC registration expects the privacy policy to say mobile numbers aren't shared or sold for marketing.
 - DrainBid's own marketing texts to prospects need separate written consent and must say they're marketing (style guide, "SMS").
 

@@ -47,10 +47,20 @@ export const launch = {
    * connect versions, as the app does.
    */
   ownStripeAccount: false,
+  /**
+   * A texting number of the company's own, local or toll-free, every plan (app #178,
+   * RightHandyman PR #231): flip once it's merged and deployed with Twilio, after a real local
+   * and toll-free registration have been approved.
+   */
+  ownTextingNumber: false,
 };
 
 /** Feature ids (kit/data/features.json) held back by the switches above, for features every plan has. */
-export const heldBackFeatureIds = new Set<string>([...(launch.dataExport ? [] : ['F135']), ...(launch.ownStripeAccount ? [] : ['F138'])]);
+export const heldBackFeatureIds = new Set<string>([
+  ...(launch.dataExport ? [] : ['F135']),
+  ...(launch.ownStripeAccount ? [] : ['F138']),
+  ...(launch.ownTextingNumber ? [] : ['F139']),
+]);
 
 /** Plan-feature keys (kit/data/plan-features.json) held back by the switches above. */
 export const heldBackFeatureKeys = new Set<string>([

@@ -50,7 +50,7 @@ Each plan includes everything in the plans to its left.
 
 ## Also on every plan
 
-These aren't tied to a plan. Highlights worth marketing: English & Spanish everywhere, the Google review request at the end of every project (listed under Free Starter, so every plan has it), offline crew app, company website with bid request form, two-way texting, price book and templates, e-signatures, proof of insurance, Books export. Full list: feature-list.md.
+These aren't tied to a plan. (Held back: a texting number of the company's own, local or toll-free, on every plan for now; see claims-and-compliance.md.) Highlights worth marketing: English & Spanish everywhere, the Google review request at the end of every project (listed under Free Starter, so every plan has it), offline crew app, company website with bid request form, two-way texting, price book and templates, e-signatures, proof of insurance, Books export. Full list: feature-list.md.
 
 ## Notes for the pricing page
 
