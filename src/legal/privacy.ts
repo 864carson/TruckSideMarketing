@@ -7,8 +7,8 @@ import { launch } from '../config/site';
  * (864carson/RightHandyman, #201). Keep the two the same, version included: change the
  * app's first, then copy it here.
  */
-/** 2026-10-24 adds contractors' own texting numbers (#178): what's kept and what goes to the text messaging provider. DRAFT, pending legal review. */
-const VERSION = '2026-10-24';
+/** 2026-10-24 added contractors' own texting numbers (#178); 2026-10-25 adds crew app push notifications (#239). DRAFT, pending legal review. */
+const VERSION = '2026-10-25';
 /** The app's version once payments run on each company's own Stripe account (see terms.ts); switches with launch.ownStripeAccount. DRAFT, pending legal review. */
 const CONNECT_VERSION = '2026-10-23';
 const connect = launch.ownStripeAccount;
@@ -36,6 +36,7 @@ export const privacy: LegalDocument = {
           ...(connect ? ["Stripe account: when a contractor connects a Stripe account to take payments, we keep its Stripe account ID, the business name, whether it can take payments and get payouts, and which details Stripe still needs. The contractor gives their identity, business and bank details to Stripe directly; they don't reach DrainBid."] : []),
           'Messages: the texts and emails sent and received through the Service, with their delivery status, and whether a customer has opted out of texts.',
           "Texting numbers: when a contractor gets a texting number of its own through DrainBid, the business details they give for registering it with phone carriers (the legal business name, EIN, address, website, and a contact person's name, title, email and phone), and where the registration stands. Calls to that number pass through our text messaging provider to the contractor's phone; we don't record them.",
+          "Push notifications: if you turn on notifications in the DrainBid crew app, the push token your phone gives us for the app, whether it's an iPhone or an Android phone, and when the app last checked in. We use it only to send you your company's notifications, such as a customer texting back, and delete it when you sign out or the app is removed.",
           'Approvals: when a customer approves or declines an estimate or change order, the decision, the amount, the time, their IP address and their browser or device, and a signature if they drew one.',
           'Technical information: IP addresses, browser and device type, and server logs of requests, which we use to run and secure the Service.'
         ]
@@ -76,6 +77,7 @@ export const privacy: LegalDocument = {
             : 'Payments: Stripe, for card and bank payments from contractors\' customers and for DrainBid plan billing.',
           "Texts: a text messaging provider, such as Twilio, Telnyx, Plivo, Bird or Amazon SNS, to send and receive texts and to connect calls to contractors' own texting numbers. When a contractor gets a texting number of its own, we give the provider the business details phone carriers require to register it, and the provider passes them to the carriers and The Campaign Registry.",
           'Email: an email provider, such as Amazon SES, SendGrid or Resend.',
+          "Push notifications: Expo's push service, which delivers notifications to the crew app through Apple and Google. A notification about a customer's text carries the customer's name and the text.",
           'Maps and routes: a mapping provider, such as Google Maps Platform, Mapbox, the U.S. Census Bureau geocoder or OpenRouteService, to place addresses on the map and work out routes and travel times.',
           'Photo storage: Amazon S3 or a compatible storage service.',
           'Sign-in: Google and GitHub, when you choose to sign in with them.',
