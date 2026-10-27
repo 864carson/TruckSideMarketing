@@ -524,6 +524,10 @@ a {
   background: var(--db-background);
   min-width: 0;
 }
+.tile--wide {
+  /* A long value, like a yearly dollar total, gets the whole row. */
+  grid-column: 1 / -1;
+}
 .tile dt {
   font-size: var(--db-font-size-sm);
   font-weight: 600;

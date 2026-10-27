@@ -4,6 +4,7 @@ import Hero from '../../../components/Hero.astro';
 import FeatureBlock from '../../../components/FeatureBlock.astro';
 import FinalCta from '../../../components/FinalCta.astro';
 import MarkupCalculator from '../../../components/calculators/MarkupCalculator.astro';
+import OverheadCalculator from '../../../components/calculators/OverheadCalculator.astro';
 import CalculatorList from '../../../components/calculators/CalculatorList.astro';
 import { priceFromMarkup } from '../../../lib/calculators/takeoff';
 
@@ -11,7 +12,7 @@ const pct = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 const rows = [20, 25, 30, 40, 50, 75, 100].map((markup) => ({ markup, margin: priceFromMarkup(100, markup).marginPercent! }));
 ---
 
-<Base title="Markup and margin calculator" description="Free markup and margin calculator for contractors: enter your cost and a markup, a target margin or your price to see the price, profit, markup and margin.">
+<Base title="Markup and margin calculator" description="Free markup and margin calculator for contractors: enter your cost and a markup, a target margin or your price to see the price, profit, markup and margin. Then find the markup your overhead and profit goal need.">
   <Hero tone="light" eyebrow="Calculators" secondary={{ href: '/resources/calculators', label: 'All calculators' }}>
     <Fragment slot="headline">Markup and margin calculator</Fragment>
     <Fragment slot="subhead">Enter what the job costs you and the markup or margin you want. See the price and what you keep.</Fragment>
@@ -35,6 +36,25 @@ const rows = [20, 25, 30, 40, 50, 75, 100].map((markup) => ({ markup, margin: pr
         </tbody>
       </table>
     </section>
+  </div>
+
+  <section class="band band--white find" aria-labelledby="find-markup">
+    <div class="container">
+      <div class="prose">
+        <h2 id="find-markup">Find the markup your business needs</h2>
+        <p>Your markup has to pay for more than the job. It also covers your overhead and leaves the profit you want. Use a year of numbers: last year's, or what you expect this year.</p>
+      </div>
+      <OverheadCalculator />
+      <div class="prose">
+        <h3>How it works</h3>
+        <p>What you charge in a year has to cover your job costs, your overhead and your profit. So the sales you need are your job costs plus overhead, divided by what's left after profit: (job costs + overhead) ÷ (1 − profit).</p>
+        <p>Say you have $200,000 of job costs and $60,000 of overhead, and you want 10% profit. You need $288,889 in sales: a 44.4% markup, or a 30.8% margin, on every job. A 30% markup feels healthy, but here it brings in $260,000. That pays the overhead and leaves nothing.</p>
+        <p>This is an average across your jobs. Small jobs and long drives carry more overhead for each dollar, so price those higher.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
 
     <FeatureBlock title="Cost, markup and margin on every line" screen="D5-04" plan="Free Starter">
       <p>DrainBid estimates show cost, markup and live margin on every line item. Your crew sees only the customer prices, never your costs or margins.</p>
@@ -65,6 +85,15 @@ const rows = [20, 25, 30, 40, 50, 75, 100].map((markup) => ({ markup, margin: pr
   }
   .how thead th + th {
     text-align: right;
+  }
+  .find h2 {
+    margin-top: 0;
+  }
+  .find .calc {
+    margin: var(--db-space-xxl) 0;
+  }
+  .find h3 {
+    margin-top: 0;
   }
   .more {
     padding: var(--db-space-xxxl) 0 var(--section-y);
