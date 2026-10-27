@@ -482,6 +482,23 @@ def dark_layout(layout, bg):
     el.insert(list(el).index(el.find(qn_p("cSld"))) + 1, ovr)
 
 
+def light_layout(layout, bg):
+    """A light title or section layout: its own background, no master footer."""
+    el = layout._element
+    el.set("showMasterSp", "0")
+    set_background(el.find(qn_p("cSld")), bg)
+
+
+def band(brand, layout, bg):
+    """Styles a title or section layout as a dark or light band. Returns the
+    title color, subtitle color, accent rule color and logo/mark to use on it."""
+    if b.is_dark(bg):
+        dark_layout(layout, bg)
+        return brand.slide_title_on_dark, b.STEEL_LIGHT, brand.rule_on_dark, brand.logo_dark, brand.mark_dark
+    light_layout(layout, bg)
+    return b.SLATE, b.STEEL, brand.rule, brand.logo_light, brand.mark_light
+
+
 def ph_style(ph, size, color=None, bold=None, align=None, anchor=None, font=None):
     """Sets a layout placeholder's level-1 text look through its lstStyle."""
     tx = ph._element.find(qn_p("txBody"))
@@ -573,39 +590,39 @@ def build_presentation(brand, path):
     for name in ("Content with Caption", "Picture with Caption"):
         by_name[name]._element.set("showMasterSp", "0")
 
-    # Title slide: Dark Slate band, dark logo, big left-aligned title.
+    # Title slide: a band (Dark Slate unless the brand asks for a light one), logo, big left-aligned title.
     ts = by_name["Title Slide"]
-    dark_layout(ts, b.SLATE)
-    logo = brand.path(brand.logo_dark)
+    title_color, sub_color, rule_color, logo_file, _ = band(brand, ts, brand.title_slide_bg)
+    logo = brand.path(logo_file)
     add_pic(ts.part, ts.shapes._spTree, logo, PIn(0.6), PIn(0.6), PIn(1.0 / aspect(logo)),
             f"{brand.name} logo", f"{brand.name} logo")
     for ph in ts.placeholders:
         t = ph.placeholder_format.type
         if t == 3:  # center title
             place(ph, 0.6, 2.9, 11.0, 2.0)
-            ph_style(ph, 54, brand.slide_title_on_dark, bold=True, align="l", anchor="b", font="+mj-lt")
+            ph_style(ph, 54, title_color, bold=True, align="l", anchor="b", font="+mj-lt")
         elif t == 4:  # subtitle
             place(ph, 0.6, 5.05, 11.0, 0.9)
-            ph_style(ph, max(20, brand.slide_body_pt[0] - 4), b.STEEL_LIGHT, align="l", anchor="t")
+            ph_style(ph, max(20, brand.slide_body_pt[0] - 4), sub_color, align="l", anchor="t")
         else:
             ph._element.getparent().remove(ph._element)
-    add_rect(ts.shapes._spTree, PIn(0.6), PIn(4.93), PIn(1.2), PIn(0.06), brand.rule_on_dark, "Accent rule")
+    add_rect(ts.shapes._spTree, PIn(0.6), PIn(4.93), PIn(1.2), PIn(0.06), rule_color, "Accent rule")
 
-    # Section header: Night Slate band, title over the accent rule.
+    # Section header: a band (Night Slate unless the brand asks otherwise), title over the accent rule.
     sh = by_name["Section Header"]
-    dark_layout(sh, b.NIGHT)
+    title_color, sub_color, rule_color, _, mark_file = band(brand, sh, brand.section_bg)
     for ph in sh.placeholders:
         t = ph.placeholder_format.type
         if t == 1:
             place(ph, 0.6, 2.2, 11.0, 1.8)
-            ph_style(ph, 48, brand.slide_title_on_dark, bold=True, align="l", anchor="b")
+            ph_style(ph, 48, title_color, bold=True, align="l", anchor="b")
         elif t == 2:
             place(ph, 0.6, 4.35, 11.0, 1.0)
-            ph_style(ph, max(20, brand.slide_body_pt[0] - 4), b.STEEL_LIGHT, align="l", anchor="t")
+            ph_style(ph, max(20, brand.slide_body_pt[0] - 4), sub_color, align="l", anchor="t")
         else:
             ph._element.getparent().remove(ph._element)
-    add_rect(sh.shapes._spTree, PIn(0.6), PIn(4.15), PIn(1.2), PIn(0.06), brand.rule_on_dark, "Accent rule")
-    add_pic(sh.part, sh.shapes._spTree, brand.path(brand.mark_dark), PIn(0.6), PIn(6.6), PIn(0.5),
+    add_rect(sh.shapes._spTree, PIn(0.6), PIn(4.15), PIn(1.2), PIn(0.06), rule_color, "Accent rule")
+    add_pic(sh.part, sh.shapes._spTree, brand.path(mark_file), PIn(0.6), PIn(6.6), PIn(0.5),
             f"{brand.name} mark", f"{brand.name} mark")
 
     # Footer placeholders on the light layouts would duplicate the master's slide number,

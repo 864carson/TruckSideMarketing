@@ -27,11 +27,14 @@ STEEL_LIGHT = "9AA4AF"  # Slate/Steel 300: secondary text on dark, never on whit
 STEEL = "5B6470"        # Slate/Steel 500: secondary text on light
 STEEL_DARK = "3A4550"   # Slate 600 / Steel 700
 
-# Carson Labs accents. No orange: orange belongs to DrainBid.
-PURPLE = "4C1D95"       # Deep Purple (also DrainBid's quiet-state color)
-LAVENDER = "EDE9FE"     # Carson Labs Lavender = DrainBid purpleTint
+# Carson Labs accents. No orange (DrainBid's), and no Deep Purple, so the
+# parent brand doesn't read as a darker DrainBid.
+STEEL_BLUE = "1E5A8A"   # the one accent: rules, links, table headers, icon plate
+DEEP_STEEL = "17324D"   # dark 2: deep fills, fourth chart series, icon rivets
+STEEL_TINT = "DCEBF7"   # pale blue: input cells, section slides, rule on the icon plate
 
 # DrainBid accents.
+PURPLE = "4C1D95"       # Deep Purple: quiet states, second chart series
 ORANGE = "FF8200"       # UT Orange: action color; never text on white, never a big fill
 ORANGE_TEXT = "9A4A00"  # orange you can read on light backgrounds: links
 MINT_TEXT = "14532D"    # good / above target
@@ -74,6 +77,8 @@ class Brand:
     text_pairs: tuple       # every text/background pairing the templates use
     palette: tuple          # (name, hex, use) for the workbook's Read me sheet
     color_rule: str         # last line of the Read me palette
+    title_slide_bg: str = SLATE   # title and closing slides; a light color gives light slides
+    section_bg: str = NIGHT       # section header slides
 
     def path(self, rel):
         return self.root / rel
@@ -94,15 +99,15 @@ CARSON_LABS = Brand(
     logo_dark="logo/carsonlabs-logo-dark-2400w.png",
     mark_light="mark/carsonlabs-mark-small-512.png",
     mark_dark="mark/carsonlabs-mark-dark-512.png",
-    rule=PURPLE,
+    rule=STEEL_BLUE,
     rule_pt=3,
-    rule_on_dark=LAVENDER,
-    accent_text=PURPLE,
+    rule_on_dark=STEEL_TINT,
+    accent_text=STEEL_BLUE,
     quote_bar=None,
-    table_head=PURPLE,
+    table_head=STEEL_BLUE,
     table_head_text=WHITE,
-    input_fill=LAVENDER,
-    input_text=PURPLE,
+    input_fill=STEEL_TINT,
+    input_text=STEEL_BLUE,
     money_format='#,##0.00;(#,##0.00);"-"',
     slide_bg=WHITE,
     slide_title_on_dark=WHITE,
@@ -111,28 +116,29 @@ CARSON_LABS = Brand(
     slide_table_pt=16,
     slide_chart_pt=12,
     theme_colors={
-        "dk1": SLATE, "lt1": WHITE, "dk2": NIGHT, "lt2": OFF_WHITE,
-        "accent1": PURPLE, "accent2": STEEL, "accent3": STEEL_LIGHT,
-        "accent4": STEEL_DARK, "accent5": STEEL_LINE, "accent6": LAVENDER,
-        "hlink": PURPLE, "folHlink": STEEL,
+        "dk1": SLATE, "lt1": WHITE, "dk2": DEEP_STEEL, "lt2": OFF_WHITE,
+        "accent1": STEEL_BLUE, "accent2": STEEL, "accent3": STEEL_LIGHT,
+        "accent4": DEEP_STEEL, "accent5": STEEL_LINE, "accent6": STEEL_TINT,
+        "hlink": STEEL_BLUE, "folHlink": STEEL,
     },
     text_pairs=(
-        (SLATE, WHITE), (SLATE, OFF_WHITE), (STEEL, WHITE), (STEEL, OFF_WHITE),
-        (PURPLE, WHITE), (PURPLE, LAVENDER), (OFF_WHITE, SLATE), (OFF_WHITE, NIGHT),
-        (STEEL_LIGHT, SLATE), (STEEL_LIGHT, NIGHT), (LAVENDER, SLATE), (WHITE, PURPLE),
+        (SLATE, WHITE), (SLATE, OFF_WHITE), (SLATE, STEEL_TINT), (STEEL, WHITE), (STEEL, OFF_WHITE),
+        (STEEL, STEEL_TINT), (STEEL_BLUE, WHITE), (STEEL_BLUE, OFF_WHITE), (STEEL_BLUE, STEEL_TINT),
+        (WHITE, STEEL_BLUE), (OFF_WHITE, STEEL_BLUE),
     ),
     palette=(
-        ("Dark Slate", SLATE, "Text, headers, dark bands"),
-        ("Night Slate", NIGHT, "Deepest band"),
-        ("Deep Purple", PURPLE, "The one accent: table headers, links, first chart series"),
-        ("Lavender", LAVENDER, "Input cells, soft fills; the rule on dark plates"),
-        ("Steel 700", STEEL_DARK, "Chart series"),
-        ("Steel 500", STEEL, "Secondary text"),
-        ("Steel 300", STEEL_LIGHT, "Chart series; secondary text on dark only"),
-        ("Steel 200", STEEL_LINE, "Hairlines and borders"),
-        ("Off-White", OFF_WHITE, "Page tint; text on dark"),
+        ("Steel Blue", STEEL_BLUE, "The one accent: rules, links, table headers, first chart series, icons"),
+        ("Deep Steel", DEEP_STEEL, "Deep fills; fourth chart series"),
+        ("Pale Blue", STEEL_TINT, "Input cells, section slides, soft fills"),
+        ("Dark Slate", SLATE, "Text; the letters on the logo plate"),
+        ("Off-White", OFF_WHITE, "The logo plate; page tint"),
+        ("Steel 500", STEEL, "Secondary text; second chart series"),
+        ("Steel 300", STEEL_LIGHT, "Third chart series; rivets; never text on white"),
+        ("Steel 200", STEEL_LINE, "Hairlines, borders, the plate's outline"),
     ),
-    color_rule="No orange: orange belongs to DrainBid.",
+    color_rule="No orange (DrainBid's) and no Deep Purple: the parent brand stays steel and blue.",
+    title_slide_bg=WHITE,
+    section_bg=STEEL_TINT,
 )
 
 DRAINBID = Brand(
@@ -209,6 +215,11 @@ def contrast(fg, bg):
 
     a, b = sorted((lum(fg), lum(bg)), reverse=True)
     return (a + 0.05) / (b + 0.05)
+
+
+def is_dark(color):
+    """True when white text reads on it, so the slide flips to light text."""
+    return contrast(WHITE, color) >= 4.5
 
 
 def check_contrast(brand):

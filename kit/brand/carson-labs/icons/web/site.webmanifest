@@ -1,8 +1,8 @@
 {
   "name": "Carson Labs",
   "short_name": "Carson Labs",
-  "theme_color": "#1C242B",
-  "background_color": "#121826",
+  "theme_color": "#1E5A8A",
+  "background_color": "#F4F6F8",
   "display": "standalone",
   "icons": [
     {

@@ -1,14 +1,13 @@
 {
   "color": {
+    "steelBlue": "#1E5A8A",
+    "deepSteel": "#17324D",
+    "paleBlue": "#DCEBF7",
     "slate": "#1C242B",
-    "night": "#121826",
     "offWhite": "#F4F6F8",
-    "purple": "#4C1D95",
-    "lavender": "#EDE9FE",
     "steel500": "#5B6470",
     "steel300": "#9AA4AF",
     "steel200": "#D5DAE0",
-    "steel700": "#3A4550",
     "white": "#FFFFFF"
   },
   "role": {
@@ -17,15 +16,14 @@
     "text": "#1C242B",
     "textMuted": "#5B6470",
     "border": "#D5DAE0",
-    "accent": "#4C1D95",
-    "accentSoft": "#EDE9FE",
-    "link": "#4C1D95",
-    "focus": "#4C1D95",
-    "chrome": "#1C242B",
-    "chromeDeep": "#121826",
-    "onChrome": "#F4F6F8",
-    "onChromeMuted": "#9AA4AF",
-    "onChromeRule": "#EDE9FE"
+    "accent": "#1E5A8A",
+    "accentSoft": "#DCEBF7",
+    "link": "#1E5A8A",
+    "focus": "#1E5A8A",
+    "onAccent": "#FFFFFF",
+    "chrome": "#F4F6F8",
+    "onChrome": "#1C242B",
+    "chromeBorder": "#D5DAE0"
   },
   "font": {
     "display": "\"Barlow Condensed\", \"Arial Narrow\", sans-serif",
@@ -34,15 +32,15 @@
   "office": {
     "dk1": "#1C242B",
     "lt1": "#FFFFFF",
-    "dk2": "#121826",
+    "dk2": "#17324D",
     "lt2": "#F4F6F8",
-    "accent1": "#4C1D95",
+    "accent1": "#1E5A8A",
     "accent2": "#5B6470",
     "accent3": "#9AA4AF",
-    "accent4": "#3A4550",
+    "accent4": "#17324D",
     "accent5": "#D5DAE0",
-    "accent6": "#EDE9FE",
-    "hlink": "#4C1D95",
+    "accent6": "#DCEBF7",
+    "hlink": "#1E5A8A",
     "folHlink": "#5B6470"
   }
 }

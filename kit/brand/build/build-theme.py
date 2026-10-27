@@ -45,15 +45,15 @@ def write_thmx(brand, path):
 
 TOKENS = {
     "color": {
-        "slate": b.SLATE, "night": b.NIGHT, "offWhite": b.OFF_WHITE, "purple": b.PURPLE,
-        "lavender": b.LAVENDER, "steel500": b.STEEL, "steel300": b.STEEL_LIGHT,
-        "steel200": b.STEEL_LINE, "steel700": b.STEEL_DARK, "white": b.WHITE,
+        "steelBlue": b.STEEL_BLUE, "deepSteel": b.DEEP_STEEL, "paleBlue": b.STEEL_TINT,
+        "slate": b.SLATE, "offWhite": b.OFF_WHITE, "steel500": b.STEEL, "steel300": b.STEEL_LIGHT,
+        "steel200": b.STEEL_LINE, "white": b.WHITE,
     },
     "role": {
         "background": b.WHITE, "backgroundTint": b.OFF_WHITE, "text": b.SLATE, "textMuted": b.STEEL,
-        "border": b.STEEL_LINE, "accent": b.PURPLE, "accentSoft": b.LAVENDER, "link": b.PURPLE,
-        "focus": b.PURPLE, "chrome": b.SLATE, "chromeDeep": b.NIGHT, "onChrome": b.OFF_WHITE,
-        "onChromeMuted": b.STEEL_LIGHT, "onChromeRule": b.LAVENDER,
+        "border": b.STEEL_LINE, "accent": b.STEEL_BLUE, "accentSoft": b.STEEL_TINT, "link": b.STEEL_BLUE,
+        "focus": b.STEEL_BLUE, "onAccent": b.WHITE, "chrome": b.OFF_WHITE, "onChrome": b.SLATE,
+        "chromeBorder": b.STEEL_LINE,
     },
     "font": {
         "display": f'"{b.DISPLAY_FONT}", "Arial Narrow", sans-serif',
