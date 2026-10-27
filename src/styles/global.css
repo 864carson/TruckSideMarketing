@@ -539,7 +539,12 @@ a {
   overflow-wrap: anywhere;
 }
 .tile dd small {
-  display: block;
+  /*
+   * The unit sits right after the number: "0.3 in", "2.5%". Inline-block, so a unit too long
+   * for the rest of the line ("rollo (4 x 300 pies)" at 320 px) drops below as a whole.
+   */
+  display: inline-block;
+  line-height: 1.3;
   font-family: var(--font-body);
   font-size: var(--db-font-size-sm);
   font-weight: 400;
