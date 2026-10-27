@@ -36,10 +36,12 @@ same('overlap', site.DEFAULT_FABRIC_OVERLAP_IN, app.DEFAULT_FABRIC_OVERLAP_IN);
 const keys = (o) => JSON.stringify(Object.keys(o).sort());
 if (keys(site.PIPE_TYPES) !== keys(app.PIPE_TYPES)) (failures++, console.error('pipe types differ'));
 if (keys(site.FABRIC_ROLL_SIZES) !== keys(app.FABRIC_ROLL_SIZES)) (failures++, console.error('fabric rolls differ'));
+if (JSON.stringify([...site.BACKFILL_KEYS].sort()) !== keys(app.BACKFILL_TYPES ?? {})) (failures++, console.error('backfills differ'));
+if (site.DEFAULT_BACKFILL !== app.DEFAULT_BACKFILL) (failures++, console.error('default backfill differs'));
 for (const k of Object.keys(app.PIPE_TYPES)) same(`OD ${k}`, site.PIPE_TYPES[k].outsideDiameterIn, app.PIPE_TYPES[k].outsideDiameterIn);
 for (const p of app.JOB_PRESETS) {
   const s = site.JOB_PRESETS.find((x) => x.key === p.key);
-  if (!s || s.depth_in !== p.depth_in || s.width_in !== p.width_in || s.pipe_type !== p.pipe_type) (failures++, console.error(`preset ${p.key} differs`));
+  if (!s || s.depth_in !== p.depth_in || s.width_in !== p.width_in || s.pipe_type !== p.pipe_type || s.backfill !== p.backfill) (failures++, console.error(`preset ${p.key} differs`));
 }
 
 // Random takeoffs, with and without a ground fall, and their costing.
@@ -54,6 +56,7 @@ for (let i = 0; i < 5000; i++) {
     pipe_type: pick(Object.keys(app.PIPE_TYPES)),
     fabric_roll: pick(Object.keys(app.FABRIC_ROLL_SIZES)),
     ground_drop_per_10ft: Math.random() < 0.5 ? null : rand(4, 2),
+    backfill: pick(site.BACKFILL_KEYS),
   };
   const a = app.calculateDrainageTakeoff(input);
   const s = site.calculateDrainageTakeoff(input);

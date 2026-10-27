@@ -1,13 +1,15 @@
 ---
 /**
  * French drain material calculator: the crew app's takeoff form (EST-01) on the web. Job type
- * chips, trench size and pipe in; pipe, gravel, fabric and soil out as you type, with an
- * optional ground fall (the trench deepens like the app's) and optional material prices.
+ * chips, trench size, pipe and backfill in; pipe, gravel, fabric and soil out as you type, with
+ * an optional ground fall (the trench deepens like the app's) and optional material prices. A
+ * soil backfill (catch basin line, downspout extension) uses no gravel or fabric, so their
+ * fields and totals hide.
  */
 import Field from './Field.astro';
 import { langFromPath } from '../../i18n';
 import { calculatorStrings } from '../../i18n/calculators';
-import { DEFAULT_FABRIC_ROLL, FABRIC_ROLL_SIZES, JOB_PRESETS, PIPE_KEYS, type FabricRollKey } from '../../lib/calculators/takeoff';
+import { BACKFILL_KEYS, DEFAULT_FABRIC_ROLL, FABRIC_ROLL_SIZES, JOB_PRESETS, PIPE_KEYS, type FabricRollKey } from '../../lib/calculators/takeoff';
 
 const lang = langFromPath(Astro.url.pathname);
 const s = calculatorStrings[lang];
@@ -23,7 +25,7 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
       <div class="chips">
         {JOB_PRESETS.map((p) => (
           <label class="chip">
-            <input type="radio" name="preset" value={p.key} checked={p.key === start.key} data-depth={p.depth_in} data-width={p.width_in} data-pipe={p.pipe_type} />
+            <input type="radio" name="preset" value={p.key} checked={p.key === start.key} data-depth={p.depth_in} data-width={p.width_in} data-pipe={p.pipe_type} data-backfill={p.backfill} />
             <span>{s.presets[p.key]}</span>
           </label>
         ))}
@@ -37,6 +39,19 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
       <Field name="width" label={d.width} unit={s.in} unitLabel={s.inches} value={start.width_in} />
     </div>
 
+    <fieldset>
+      <legend>{d.backfill}</legend>
+      <div class="chips">
+        {BACKFILL_KEYS.map((b) => (
+          <label class="chip">
+            <input type="radio" name="backfill" value={b} checked={b === start.backfill} />
+            <span>{s.backfills[b]}</span>
+          </label>
+        ))}
+      </div>
+      <p class="field__hint">{d.backfillHint}</p>
+    </fieldset>
+
     <div class="calc__row calc__row--2">
       <div class="field">
         <label for="calc-pipe">{d.pipe}</label>
@@ -46,7 +61,7 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
           </select>
         </div>
       </div>
-      <div class="field">
+      <div class="field" data-out="rollField">
         <label for="calc-roll">{d.roll}</label>
         <div class="field__control">
           <select id="calc-roll" name="roll">
@@ -63,8 +78,8 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
       <p class="field__hint">{d.pricesHint}</p>
       <div class="calc__row calc__row--2">
         <Field name="pipePrice" label={d.pipePrice} prefix="$" unit={d.perFoot} unitLabel={`${s.markup.dollars} ${d.perFoot}`} />
-        <Field name="gravelPrice" label={d.gravelPrice} prefix="$" unit={d.perTon} unitLabel={`${s.markup.dollars} ${d.perTon}`} />
-        <Field name="fabricPrice" label={d.fabricPrice} prefix="$" unit={d.perRoll} unitLabel={`${s.markup.dollars} ${d.perRoll}`} />
+        <div data-out="gravelPriceField"><Field name="gravelPrice" label={d.gravelPrice} prefix="$" unit={d.perTon} unitLabel={`${s.markup.dollars} ${d.perTon}`} /></div>
+        <div data-out="fabricPriceField"><Field name="fabricPrice" label={d.fabricPrice} prefix="$" unit={d.perRoll} unitLabel={`${s.markup.dollars} ${d.perRoll}`} /></div>
         <Field name="dumpPrice" label={d.dumpPrice} prefix="$" unit={d.perCuYd} unitLabel={`${s.markup.dollars} ${d.perCuYd}`} />
       </div>
     </fieldset>
@@ -78,10 +93,11 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
       <div data-out="totals" hidden>
         <dl class="tiles">
           <div class="tile"><dt>{d.tilePipe}</dt><dd><span data-out="pipe"></span> <small>{d.unitLf}</small></dd></div>
-          <div class="tile"><dt>{d.tileGravel}</dt><dd><span data-out="gravel"></span> <small>{d.unitTons}</small></dd></div>
-          <div class="tile"><dt>{d.tileFabric}</dt><dd><span data-out="fabric"></span> <small data-out="fabricUnit"></small></dd></div>
+          <div class="tile" data-out="gravelTile"><dt>{d.tileGravel}</dt><dd><span data-out="gravel"></span> <small>{d.unitTons}</small></dd></div>
+          <div class="tile" data-out="fabricTile"><dt>{d.tileFabric}</dt><dd><span data-out="fabric"></span> <small data-out="fabricUnit"></small></dd></div>
           <div class="tile"><dt>{d.tileSoil}</dt><dd><span data-out="soil"></span> <small>{d.unitCuYd}</small></dd></div>
         </dl>
+        <p data-out="soilNote" hidden>{d.soilNote}</p>
         <p data-out="depthNote" hidden></p>
         <p class="calc__note" data-out="deeperNote" hidden></p>
         <div data-out="cost" hidden>
@@ -108,7 +124,7 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
 
 <script>
   import { bind, formatters, live, strings } from '../../lib/calculators/client';
-  import { calculateDrainageTakeoff, costTakeoff, type FabricRollKey, type PipeKey } from '../../lib/calculators/takeoff';
+  import { calculateDrainageTakeoff, costTakeoff, type BackfillKey, type FabricRollKey, type PipeKey } from '../../lib/calculators/takeoff';
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-calc="drain"]')) {
     const ui = bind(root);
@@ -116,12 +132,13 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
     const d = s.drain;
     const f = formatters(ui.lang);
 
-    // A job type chip fills in its typical depth, width and pipe.
+    // A job type chip fills in its typical depth, width, pipe and backfill.
     root.querySelectorAll<HTMLInputElement>('input[name="preset"]').forEach((chip) =>
       chip.addEventListener('change', () => {
         ui.field('depth').value = chip.dataset.depth!;
         ui.field('width').value = chip.dataset.width!;
         ui.field<HTMLSelectElement>('pipe').value = chip.dataset.pipe!;
+        root.querySelector<HTMLInputElement>(`input[name="backfill"][value="${chip.dataset.backfill}"]`)!.checked = true;
       }),
     );
 
@@ -130,6 +147,11 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
       const depth = ui.value('depth');
       const width = ui.value('width');
       const groundFall = ui.value('groundFall');
+      // Gravel and fabric only go with a stone backfill: hide their fields and totals otherwise.
+      const backfill = (ui.checked('backfill') ?? 'stone') as BackfillKey;
+      const stone = backfill === 'stone';
+      for (const key of ['rollField', 'gravelPriceField', 'fabricPriceField', 'gravelTile', 'fabricTile']) ui.show(key, stone);
+      ui.show('soilNote', !stone);
 
       let message: string | null = null;
       if (length === null || depth === null || width === null) message = d.enter;
@@ -151,6 +173,7 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
         pipe_type: ui.field<HTMLSelectElement>('pipe').value as PipeKey,
         fabric_roll: ui.field<HTMLSelectElement>('roll').value as FabricRollKey,
         ground_drop_per_10ft: groundFall,
+        backfill,
       });
 
       ui.set('pipe', f.num(t.pipe.display.linearFeet));
@@ -159,7 +182,12 @@ const rolls = Object.keys(FABRIC_ROLL_SIZES) as FabricRollKey[];
       const rollSize = s.rolls[ui.field<HTMLSelectElement>('roll').value as FabricRollKey];
       ui.set('fabricUnit', `${t.fabric.display.rolls === 1 ? d.unitRoll : d.unitRolls} (${rollSize})`);
       ui.set('soil', f.num(t.excavation.display.haulOffCuYd, 1));
-      ui.set('details', d.details(f.num(t.trench.volumeCuYd, 2), f.num(t.fabric.display.squareFeet), f.num(t.fabric.display.wrapWidthFt, 2)));
+      ui.set(
+        'details',
+        stone
+          ? d.details(f.num(t.trench.volumeCuYd, 2), f.num(t.fabric.display.squareFeet), f.num(t.fabric.display.wrapWidthFt, 2))
+          : d.detailsSoil(f.num(t.trench.volumeCuYd, 2), f.num(t.excavation.backfillCuYd, 2)),
+      );
 
       const profile = t.trench.profile;
       ui.show('depthNote', profile !== null);

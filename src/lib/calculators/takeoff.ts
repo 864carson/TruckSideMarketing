@@ -57,14 +57,23 @@ export const FABRIC_ROLL_SIZES: Record<FabricRollKey, { widthFt: number; lengthF
 
 export const DEFAULT_FABRIC_ROLL: FabricRollKey = '4x300';
 
+/**
+ * What goes back around the pipe: stone wrapped in fabric (a French or curtain drain), or the
+ * dug soil (a solid line to a catch basin, a downspout extension), which needs no stone or
+ * fabric and leaves only the soil the pipe takes up to haul off.
+ */
+export type BackfillKey = 'stone' | 'soil';
+export const BACKFILL_KEYS: BackfillKey[] = ['stone', 'soil'];
+export const DEFAULT_BACKFILL: BackfillKey = 'stone';
+
 export type PresetKey = 'french_drain' | 'catch_basin' | 'downspout_extension' | 'curtain_drain';
 
-/** The crew app's job-type chips: a typical depth, width and pipe for each. */
-export const JOB_PRESETS: { key: PresetKey; depth_in: number; width_in: number; pipe_type: PipeKey }[] = [
-  { key: 'french_drain', depth_in: 18, width_in: 6, pipe_type: 'CORRUGATED_4_PERFORATED' },
-  { key: 'catch_basin', depth_in: 12, width_in: 6, pipe_type: 'PVC_4_SD_SOLID' },
-  { key: 'downspout_extension', depth_in: 8, width_in: 4, pipe_type: 'CORRUGATED_4_SOLID' },
-  { key: 'curtain_drain', depth_in: 24, width_in: 8, pipe_type: 'CORRUGATED_4_PERF_SOCK' },
+/** The crew app's job-type chips: a typical depth, width, pipe and backfill for each. */
+export const JOB_PRESETS: { key: PresetKey; depth_in: number; width_in: number; pipe_type: PipeKey; backfill: BackfillKey }[] = [
+  { key: 'french_drain', depth_in: 18, width_in: 6, pipe_type: 'CORRUGATED_4_PERFORATED', backfill: 'stone' },
+  { key: 'catch_basin', depth_in: 12, width_in: 6, pipe_type: 'PVC_4_SD_SOLID', backfill: 'soil' },
+  { key: 'downspout_extension', depth_in: 8, width_in: 4, pipe_type: 'CORRUGATED_4_SOLID', backfill: 'soil' },
+  { key: 'curtain_drain', depth_in: 24, width_in: 8, pipe_type: 'CORRUGATED_4_PERF_SOCK', backfill: 'stone' },
 ];
 
 // ---- Slope (packages/takeoff/src/slope.js) ----------------------------------
@@ -147,6 +156,8 @@ export interface TakeoffInput {
   ground_drop_per_10ft?: number | null;
   /** The fall the pipe needs, inches per 10 ft (1 by default). */
   pipe_drop_per_10ft?: number;
+  /** 'stone' by default. */
+  backfill?: BackfillKey;
 }
 
 export function calculateTrenchProfile(lengthFt: number, headDepthIn: number, groundDropPer10Ft: number | null, pipeDropPer10Ft: number) {
@@ -171,7 +182,11 @@ export function calculateTrenchProfile(lengthFt: number, headDepthIn: number, gr
   };
 }
 
-/** Full takeoff for one trench run, with the app's defaults for waste, swell, stone density and overlap. */
+/**
+ * Full takeoff for one trench run, with the app's defaults for waste, swell, stone density and
+ * overlap. With a soil backfill, stone and fabric are zero and only the pipe's own volume of
+ * soil is hauled off.
+ */
 export function calculateDrainageTakeoff(input: TakeoffInput) {
   const lengthFt = input.length_ft;
   const depthIn = input.depth_in;
@@ -181,6 +196,8 @@ export function calculateDrainageTakeoff(input: TakeoffInput) {
   const roll = FABRIC_ROLL_SIZES[input.fabric_roll ?? DEFAULT_FABRIC_ROLL];
   const groundDrop = input.ground_drop_per_10ft ?? null;
   const pipeDrop = input.pipe_drop_per_10ft ?? SLOPE_THRESHOLDS.minimum;
+  const backfill = input.backfill ?? DEFAULT_BACKFILL;
+  const stone = backfill === 'stone';
 
   const profile = calculateTrenchProfile(lengthFt, depthIn, groundDrop, pipeDrop);
   // A sloped floor holds the same as a level one at the average depth.
@@ -193,17 +210,20 @@ export function calculateDrainageTakeoff(input: TakeoffInput) {
 
   const pipeFeet = lengthFt * (1 + waste);
 
-  const netVolumeCuYd = (trenchVolumeCuFt - pipeDisplacementCuFt) / CU_FT_PER_CU_YD;
+  const netVolumeCuYd = stone ? (trenchVolumeCuFt - pipeDisplacementCuFt) / CU_FT_PER_CU_YD : 0;
   const tons = netVolumeCuYd * DEFAULT_AGGREGATE_DENSITY_TONS_PER_CU_YD * (1 + waste);
 
   const wrapWidthFt = (widthIn + 2 * effectiveDepthIn + widthIn + DEFAULT_FABRIC_OVERLAP_IN) / IN_PER_FT;
-  const fabricSqFt = lengthFt === 0 ? 0 : lengthFt * wrapWidthFt;
+  const fabricSqFt = lengthFt === 0 || !stone ? 0 : lengthFt * wrapWidthFt;
   const rolls = fabricSqFt / (roll.widthFt * roll.lengthFt);
 
   const bankVolumeCuYd = trenchVolumeCuFt / CU_FT_PER_CU_YD;
-  const haulOffCuYd = bankVolumeCuYd * (1 + DEFAULT_SOIL_SWELL_FACTOR);
+  // Soil backfill: everything dug goes back in except where the pipe sits.
+  const backfillCuYd = stone ? 0 : (trenchVolumeCuFt - pipeDisplacementCuFt) / CU_FT_PER_CU_YD;
+  const haulOffCuYd = (bankVolumeCuYd - backfillCuYd) * (1 + DEFAULT_SOIL_SWELL_FACTOR);
 
   return {
+    backfill,
     trench: { volumeCuYd: bankVolumeCuYd, profile },
     pipe: { linearFeet: pipeFeet, display: { linearFeet: ceilTo(pipeFeet, 0) } },
     aggregate: { netVolumeCuYd, tons, display: { tons: ceilTo(tons, 1) } },
@@ -214,7 +234,7 @@ export function calculateDrainageTakeoff(input: TakeoffInput) {
       rolls,
       display: { wrapWidthFt: roundTo(wrapWidthFt, 2), squareFeet: ceilTo(fabricSqFt, 0), rolls: ceilTo(rolls, 0) },
     },
-    excavation: { bankVolumeCuYd, haulOffCuYd, display: { haulOffCuYd: ceilTo(haulOffCuYd, 1) } },
+    excavation: { bankVolumeCuYd, backfillCuYd, haulOffCuYd, display: { haulOffCuYd: ceilTo(haulOffCuYd, 1) } },
   };
 }
 
@@ -237,15 +257,16 @@ export interface MaterialPrices {
 
 /**
  * Each priced line costs the quantity the job uses (rounded to 2 places), not the rounded-up
- * order, so leftover stone and fabric aren't charged to this job. Lines without a price are null.
+ * order, so leftover stone and fabric aren't charged to this job. Lines without a price are null,
+ * and so are gravel and fabric for a soil backfill (the app leaves those lines off).
  */
 export function costTakeoff(takeoff: Takeoff, prices: MaterialPrices) {
   const line = (quantity: number, price: number | null | undefined) =>
     price === null || price === undefined ? null : round2(roundTo(quantity, 2) * price);
   const lines = {
     pipe: line(takeoff.pipe.linearFeet, prices.pipePerFoot),
-    gravel: line(takeoff.aggregate.tons, prices.gravelPerTon),
-    fabric: line(takeoff.fabric.rolls, prices.fabricPerRoll),
+    gravel: takeoff.backfill === 'soil' ? null : line(takeoff.aggregate.tons, prices.gravelPerTon),
+    fabric: takeoff.backfill === 'soil' ? null : line(takeoff.fabric.rolls, prices.fabricPerRoll),
     dump: line(takeoff.excavation.haulOffCuYd, prices.dumpPerCuYd),
   };
   const priced = Object.values(lines).filter((v): v is number => v !== null);

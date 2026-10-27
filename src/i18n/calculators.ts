@@ -5,7 +5,7 @@
  * The math is in src/lib/calculators/takeoff.ts.
  */
 import type { Lang } from './index';
-import type { FabricRollKey, PipeKey, PresetKey, SlopeStatus } from '../lib/calculators/takeoff';
+import type { BackfillKey, FabricRollKey, PipeKey, PresetKey, SlopeStatus } from '../lib/calculators/takeoff';
 
 /** Each calculator's page, in both languages. */
 export const calculatorPages = {
@@ -59,6 +59,10 @@ const en = {
     '6x300': '6 x 300 ft',
     '12.5x360': '12.5 x 360 ft',
   } satisfies Record<FabricRollKey, string>,
+  backfills: {
+    stone: 'Gravel and fabric',
+    soil: 'Dug soil',
+  } satisfies Record<BackfillKey, string>,
   slopeStatus: {
     insufficient: 'Insufficient slope',
     standard: 'Standard drainage slope',
@@ -71,7 +75,11 @@ const en = {
   } satisfies Record<SlopeStatus, string>,
   drain: {
     jobType: 'Job type',
-    jobTypeHint: 'Sets a typical depth, width and pipe. Change any of them.',
+    jobTypeHint: 'Sets a typical depth, width, pipe and backfill. Change any of them.',
+    backfill: 'Backfill',
+    backfillHint: 'What goes back around the pipe.',
+    soilNote: 'The dug soil goes back in, so no gravel or fabric. Soil out is only what the pipe takes up.',
+    detailsSoil: (volume: string, back: string) => `Trench: ${volume} cu yd dug, ${back} cu yd put back around the pipe.`,
     length: 'Trench length',
     depth: 'Depth',
     depthAtHead: 'Depth at the head',
@@ -205,6 +213,10 @@ const es: Strings = {
     '6x300': '6 x 300 pies',
     '12.5x360': '12.5 x 360 pies',
   },
+  backfills: {
+    stone: 'Grava y geotextil',
+    soil: 'Tierra excavada',
+  },
   slopeStatus: {
     insufficient: 'Pendiente insuficiente',
     standard: 'Pendiente de drenaje normal',
@@ -217,7 +229,11 @@ const es: Strings = {
   },
   drain: {
     jobType: 'Tipo de trabajo',
-    jobTypeHint: 'Pone una profundidad, un ancho y un tubo típicos. Cambie lo que quiera.',
+    jobTypeHint: 'Pone una profundidad, un ancho, un tubo y un relleno típicos. Cambie lo que quiera.',
+    backfill: 'Relleno',
+    backfillHint: 'Lo que vuelve alrededor del tubo.',
+    soilNote: 'La tierra excavada vuelve a la zanja, así que no lleva grava ni geotextil. La tierra a sacar es solo lo que ocupa el tubo.',
+    detailsSoil: (volume, back) => `Zanja: ${volume} yd³ excavadas, ${back} yd³ vuelven alrededor del tubo.`,
     length: 'Largo de la zanja',
     depth: 'Profundidad',
     depthAtHead: 'Profundidad al inicio',
