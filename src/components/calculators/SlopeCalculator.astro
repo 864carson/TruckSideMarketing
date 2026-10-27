@@ -109,12 +109,12 @@ const sl = s.slope;
         const profile = calculateTrenchProfile(length!, head!, slope.dropPer10FtExact, target)!;
         const outlet = met ? head! : profile.display.dischargeDepthIn;
         ui.set('outletDepth', f.num(outlet, 1));
-        ui.set(
-          'trench',
-          met
-            ? sl.trenchFollows(f.num(head!, 1))
-            : sl.trench(f.num(head!, 1), f.num(outlet), f.num(profile.display.addedDepthIn), f.num(target, 2)),
-        );
+        // Depths are below the ground at each end, so the floor drops the ground's fall plus any added depth.
+        const floorDrop = fall! + (outlet - head!);
+        const dig = met
+          ? sl.trenchFollows(f.num(head!, 1))
+          : sl.trench(f.num(head!, 1), f.num(outlet), f.num(profile.display.addedDepthIn), f.num(target, 2));
+        ui.set('trench', `${dig} ${sl.floorDrop(f.num(floorDrop, 1))}`);
       }
     };
 
