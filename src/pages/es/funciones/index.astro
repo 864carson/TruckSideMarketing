@@ -1,0 +1,59 @@
+---
+/** Features in Spanish: the same sections as src/pages/features/index.astro. Keep the two in step. */
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import { featurePages } from '../../../config/site';
+import { features } from '../../../lib/plans';
+import { localizeLink } from '../../../i18n';
+
+const blurbs: Record<string, string> = {
+  '/features/estimates': 'Cálculo de la zanja, sus precios de materiales y la cotización enviada por mensaje con un toque.',
+  '/features/payments': 'Depósitos al firmar, facturas por mensaje, tarjetas guardadas y temporadas prepagadas.',
+  '/features/scheduling': 'Tablero de agenda, rutas del día, días de lluvia, registros del 811 y permisos de la cuadrilla.',
+  '/features/crew-app': 'Botones grandes, inglés o español, y sigue funcionando sin señal.',
+  '/features/reports': '$/h en cada trabajo, costeo del trabajo y qué clientes conviene subir de precio.',
+};
+const pages = featurePages.map((p) => ({ ...localizeLink(p, 'es'), blurb: blurbs[p.href] }));
+---
+
+<Base title="Funciones" description="Todo lo que DrainBid hace por los contratistas de drenaje y jardinería: cotizaciones, pagos, agenda, la app de la cuadrilla y reportes de rentabilidad.">
+  <Hero tone="light" eyebrow="Funciones" secondary={{ href: '/es/funciones/todas', label: `Vea las ${features.length} funciones` }}>
+    <Fragment slot="headline">Cotice, cobre y dirija la cuadrilla</Fragment>
+    <Fragment slot="subhead">Una app para la oficina, otra para la cuadrilla, y páginas sencillas que su cliente abre desde un mensaje.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <ul class="feature-index grid grid--3">
+        {pages.map((p) => (
+          <li class="card">
+            <h2><a href={p.href}>{p.label}</a></h2>
+            <p>{p.blurb}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .feature-index {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .feature-index h2 {
+    font-size: 32px;
+  }
+  .feature-index h2 a {
+    color: var(--db-text);
+    text-decoration: none;
+  }
+  .feature-index h2 a:hover {
+    color: var(--db-link);
+    text-decoration: underline;
+  }
+</style>

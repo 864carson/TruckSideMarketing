@@ -1,10 +1,11 @@
 ---
 /**
  * A product screen from kit/screenshots: phone screens in a phone frame (cropped to the
- * top of the screen), desktop screens in a browser window. Alt text comes from src/lib/screens.ts.
+ * top of the screen), desktop screens in a browser window. On Spanish pages the screen and its alt text are in Spanish (src/lib/screens.ts).
  */
 import { Image } from 'astro:assets';
 import { screen, type ScreenId } from '../lib/screens';
+import { langFromPath } from '../i18n';
 
 interface Props {
   id: ScreenId;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const { id, eager = false } = Astro.props;
-const { src, alt, kind } = screen(id);
+const { src, alt, kind } = screen(id, langFromPath(Astro.url.pathname));
 const loading = eager ? 'eager' : 'lazy';
 ---
 

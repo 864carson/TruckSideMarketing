@@ -1,0 +1,78 @@
+---
+/**
+ * One legal document (src/legal), laid out like the app's own legal pages: draft notice
+ * while details are missing, title, version and date, intro, numbered sections, and links
+ * to the other legal pages.
+ */
+import { legalDraft, legalPages, type LegalDocument } from '../legal';
+
+interface Props {
+  doc: LegalDocument;
+}
+
+const { doc } = Astro.props;
+const effective = new Date(`${doc.effectiveDate}T00:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+const others = legalPages.filter((p) => p.key !== doc.key);
+---
+
+<section class="band">
+  <article class="container prose legal">
+    {legalDraft && (
+      <p class="legal__draft" role="note">
+        <strong>Draft.</strong> Some details below are still to be filled in.
+      </p>
+    )}
+    <h1>{doc.title}</h1>
+    <p class="muted">Version {doc.version} · Effective {effective}</p>
+    {doc.intro.map((block) => (Array.isArray(block) ? <ul>{block.map((li) => <li>{li}</li>)}</ul> : <p>{block}</p>))}
+    {doc.sections.map((section) => (
+      <section id={section.id} aria-labelledby={`${section.id}-heading`}>
+        <h2 id={`${section.id}-heading`}>{section.heading}</h2>
+        {section.body.map((block) => (Array.isArray(block) ? <ul>{block.map((li) => <li>{li}</li>)}</ul> : <p>{block}</p>))}
+      </section>
+    ))}
+    <nav class="legal__others" aria-label="Other legal pages">
+      <ul>{others.map((p) => <li><a href={p.href}>{p.title}</a></li>)}</ul>
+    </nav>
+  </article>
+</section>
+
+<style>
+  .legal h2 {
+    font-size: 28px;
+    margin-top: var(--db-space-xxl);
+  }
+  .legal li {
+    margin-bottom: var(--db-space-sm);
+  }
+  .legal__draft {
+    background: var(--db-alert-bg);
+    border: 1px solid var(--db-alert-border);
+    border-radius: var(--db-radius-md);
+    color: var(--db-alert-text);
+    padding: var(--db-space-md) var(--db-space-lg);
+  }
+  .legal__others {
+    margin-top: var(--db-space-xxxl);
+    padding-top: var(--db-space-lg);
+    border-top: 1px solid var(--db-border);
+  }
+  .legal__others ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--db-space-xl);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .legal__others a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

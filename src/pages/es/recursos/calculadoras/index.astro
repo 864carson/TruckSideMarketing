@@ -1,0 +1,22 @@
+---
+/** Calculators in Spanish: the same sections as src/pages/resources/calculators/index.astro. Keep the two in step. */
+import Base from '../../../../layouts/Base.astro';
+import Hero from '../../../../components/Hero.astro';
+import FinalCta from '../../../../components/FinalCta.astro';
+import CalculatorList from '../../../../components/calculators/CalculatorList.astro';
+---
+
+<Base title="Calculadoras de drenaje" description="Calculadoras gratis para contratistas de drenaje: materiales para drenaje francés (tubo, grava, geotextil y acarreo), pendiente de drenaje, y margen de ganancia y margen.">
+  <Hero tone="light" eyebrow="Calculadoras" secondary={{ href: '/es/recursos/calculadoras/drenaje-frances', label: 'Empiece con los materiales para drenaje francés' }}>
+    <Fragment slot="headline">Calculadoras gratis para trabajos de drenaje</Fragment>
+    <Fragment slot="subhead">Calcule materiales, pendiente y precio antes de cotizar. Usan los mismos cálculos que el cotizador de DrainBid.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <CalculatorList />
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
