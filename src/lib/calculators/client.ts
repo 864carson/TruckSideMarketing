@@ -31,7 +31,9 @@ export function formatters(lang: Lang) {
   const fixed = (value: number, digits: number) =>
     new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
   const money = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(value);
-  return { num, fixed, money };
+  /** Whole dollars, for yearly totals: "$288,889". */
+  const dollars = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+  return { num, fixed, money, dollars };
 }
 
 /** The calculator's fields and outputs by their data attributes. */

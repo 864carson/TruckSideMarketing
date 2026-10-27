@@ -1,0 +1,92 @@
+---
+/**
+ * The markup a business needs (src/lib/calculators/overhead.ts): a year of overhead and job
+ * costs and the profit wanted in; sales, markup and margin out, and the markup that only pays
+ * the overhead. "Use this markup" puts the result into the markup calculator on the same page.
+ */
+import Field from './Field.astro';
+import { langFromPath } from '../../i18n';
+import { calculatorStrings } from '../../i18n/calculators';
+
+const lang = langFromPath(Astro.url.pathname);
+const s = calculatorStrings[lang];
+const o = s.overhead;
+---
+
+<div class="calc" data-calc="overhead">
+  <form class="calc__form" onsubmit="return false" aria-labelledby="find-markup">
+    <Field name="overhead" label={o.overhead} prefix="$" unitLabel={s.markup.dollars} hint={o.overheadHint} placeholder="60,000" />
+    <Field name="jobCosts" label={o.jobCosts} prefix="$" unitLabel={s.markup.dollars} hint={o.jobCostsHint} placeholder="200,000" />
+    <Field name="profitGoal" label={o.profit} unit="%" unitLabel={s.markup.percent} hint={o.profitHint} placeholder="10" />
+  </form>
+
+  <section class="calc__results" aria-labelledby="overhead-results-title">
+    <h3 id="overhead-results-title">{o.results}</h3>
+    <noscript><p class="calc__message">{s.noscript}</p></noscript>
+    <div aria-live="polite">
+      <p class="calc__message" data-out="message">{o.enter}</p>
+      <div data-out="totals" hidden>
+        <dl class="tiles">
+          <div class="tile"><dt>{o.markup}</dt><dd><span data-out="markupPct"></span><small>%</small></dd></div>
+          <div class="tile"><dt>{o.margin}</dt><dd><span data-out="marginPct"></span><small>%</small></dd></div>
+          <div class="tile tile--wide"><dt>{o.sales}</dt><dd data-out="sales"></dd></div>
+          <div class="tile tile--wide"><dt>{o.profitDollars}</dt><dd data-out="profit"></dd></div>
+        </dl>
+        <p data-out="breakEven"></p>
+        <button type="button" class="button button--secondary" data-out="use">{o.use}</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { bind, formatters, live, strings } from '../../lib/calculators/client';
+  import { markupForOverhead } from '../../lib/calculators/overhead';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-calc="overhead"]')) {
+    const ui = bind(root);
+    const o = strings().overhead;
+    const f = formatters(ui.lang);
+    let markup: number | null = null;
+
+    const update = () => {
+      const overhead = ui.value('overhead');
+      const jobCosts = ui.value('jobCosts');
+      const profit = ui.value('profitGoal');
+
+      let message: string | null = null;
+      if (overhead === null || jobCosts === null || profit === null) message = o.enter;
+      else if (jobCosts <= 0) message = o.costsPositive;
+      else if (overhead < 0 || profit < 0) message = o.notNegative;
+      else if (profit >= 100) message = o.profitTooHigh;
+
+      ui.set('message', message ?? '');
+      ui.show('message', message !== null);
+      ui.show('totals', message === null);
+      markup = null;
+      if (message !== null) return;
+
+      const r = markupForOverhead(jobCosts!, overhead!, profit!);
+      markup = r.markupPercent;
+      ui.set('markupPct', f.num(r.markupPercent, 1));
+      ui.set('marginPct', f.num(r.marginPercent, 1));
+      ui.set('sales', f.dollars(r.sales));
+      ui.set('profit', f.dollars(r.profit));
+      ui.set('breakEven', o.breakEven(f.num(r.breakEvenMarkupPercent, 1), f.num(r.overheadPercent, 1)));
+    };
+
+    // Into the markup calculator above: markup mode, this markup, then its cost field.
+    ui.out('use').addEventListener('click', () => {
+      const calc = document.querySelector<HTMLElement>('[data-calc="markup"]');
+      if (!calc || markup === null) return;
+      calc.querySelector<HTMLInputElement>('input[name="mode"][value="markup"]')!.checked = true;
+      const field = calc.querySelector<HTMLInputElement>('input[name="markup"]')!;
+      field.value = String(Math.round(markup * 10) / 10);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      calc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      calc.querySelector<HTMLInputElement>('input[name="cost"]')!.focus({ preventScroll: true });
+    });
+
+    live(root, update);
+  }
+</script>

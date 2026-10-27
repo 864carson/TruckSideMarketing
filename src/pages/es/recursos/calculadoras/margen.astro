@@ -5,6 +5,7 @@ import Hero from '../../../../components/Hero.astro';
 import FeatureBlock from '../../../../components/FeatureBlock.astro';
 import FinalCta from '../../../../components/FinalCta.astro';
 import MarkupCalculator from '../../../../components/calculators/MarkupCalculator.astro';
+import OverheadCalculator from '../../../../components/calculators/OverheadCalculator.astro';
 import CalculatorList from '../../../../components/calculators/CalculatorList.astro';
 import { priceFromMarkup } from '../../../../lib/calculators/takeoff';
 
@@ -12,7 +13,7 @@ const pct = new Intl.NumberFormat('es-US', { maximumFractionDigits: 1 });
 const rows = [20, 25, 30, 40, 50, 75, 100].map((markup) => ({ markup, margin: priceFromMarkup(100, markup).marginPercent! }));
 ---
 
-<Base title="Calculadora de margen de ganancia y margen" description="Calculadora gratis de margen de ganancia y margen para contratistas: ingrese su costo y un margen de ganancia, un margen deseado o su precio para ver el precio, la ganancia y los márgenes.">
+<Base title="Calculadora de margen de ganancia y margen" description="Calculadora gratis de margen de ganancia y margen para contratistas: ingrese su costo y un margen de ganancia, un margen deseado o su precio para ver el precio, la ganancia y los márgenes. Luego vea el margen de ganancia que piden sus gastos generales y su meta de ganancia.">
   <Hero tone="light" eyebrow="Calculadoras" secondary={{ href: '/es/recursos/calculadoras', label: 'Todas las calculadoras' }}>
     <Fragment slot="headline">Calculadora de margen de ganancia</Fragment>
     <Fragment slot="subhead">Ingrese lo que le cuesta el trabajo y el margen de ganancia o el margen que quiere. Vea el precio y lo que le queda.</Fragment>
@@ -36,6 +37,25 @@ const rows = [20, 25, 30, 40, 50, 75, 100].map((markup) => ({ markup, margin: pr
         </tbody>
       </table>
     </section>
+  </div>
+
+  <section class="band band--white find" aria-labelledby="find-markup">
+    <div class="container">
+      <div class="prose">
+        <h2 id="find-markup">El margen de ganancia que necesita su negocio</h2>
+        <p>Su margen de ganancia tiene que pagar más que el trabajo. También cubre sus gastos generales y deja la ganancia que quiere. Use los números de un año: los del año pasado o los que espera este año.</p>
+      </div>
+      <OverheadCalculator />
+      <div class="prose">
+        <h3>Cómo funciona</h3>
+        <p>Lo que cobra en un año tiene que cubrir los costos de sus trabajos, sus gastos generales y su ganancia. Así que las ventas que necesita son los costos de trabajos más los gastos generales, divididos entre lo que queda después de la ganancia: (costos de trabajos + gastos generales) ÷ (1 − ganancia).</p>
+        <p>Digamos que tiene $200,000 de costos de trabajos y $60,000 de gastos generales, y quiere 10% de ganancia. Necesita $288,889 en ventas: un margen de ganancia de 44.4%, o un margen de 30.8%, en cada trabajo. Un margen de ganancia de 30% parece sano, pero aquí deja $260,000. Eso paga los gastos generales y no deja nada.</p>
+        <p>Es un promedio de todos sus trabajos. Los trabajos chicos y los viajes largos cargan más gastos generales por cada dólar, así que cotícelos más alto.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
 
     <FeatureBlock title="Costo, margen de ganancia y margen en cada concepto" screen="D5-04" plan="Free Starter">
       <p>Las cotizaciones de DrainBid muestran el costo, el margen de ganancia y el margen al momento en cada concepto. Su cuadrilla solo ve los precios para el cliente, nunca sus costos ni márgenes.</p>
@@ -66,6 +86,15 @@ const rows = [20, 25, 30, 40, 50, 75, 100].map((markup) => ({ markup, margin: pr
   }
   .how thead th + th {
     text-align: right;
+  }
+  .find h2 {
+    margin-top: 0;
+  }
+  .find .calc {
+    margin: var(--db-space-xxl) 0;
+  }
+  .find h3 {
+    margin-top: 0;
   }
   .more {
     padding: var(--db-space-xxxl) 0 var(--section-y);
