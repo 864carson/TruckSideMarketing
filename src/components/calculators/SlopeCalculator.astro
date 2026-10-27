@@ -86,7 +86,7 @@ const sl = s.slope;
       const slope = slopeFromFall(length!, fall!);
       const passes = slope.status !== 'insufficient';
       ui.out('status').className = `status ${passes ? 'status--pass' : 'status--fail'}`;
-      ui.set('statusLabel', s.slopeStatus[slope.status]);
+      ui.set('statusLabel', sl.industryRating[slope.status]);
       ui.set('statusAdvice', s.slopeAdvice[slope.status]);
       ui.set('perTen', f.fixed(slope.dropPer10Ft, 1));
       ui.set('grade', f.num(slope.percent, 2));
