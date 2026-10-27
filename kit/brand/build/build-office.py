@@ -1,12 +1,13 @@
-"""Writes ../office: Word letterhead and report (.dotx), PowerPoint (.potx) and
-Excel (.xltx) templates, all on the Carson Labs theme.
+"""Writes each brand's office/ folder: Word letterhead and report (.dotx),
+PowerPoint (.potx) and Excel (.xltx) templates on the brand's theme.
 
-    python3 kit/brand/carson-labs/build/build-office.py
+    python3 kit/brand/build/build-office.py [drainbid] [carsonlabs]
 
 Needs python-docx, python-pptx and openpyxl (with Pillow).
 """
 import io
 import re
+import sys
 import zipfile
 
 import docx
@@ -20,6 +21,7 @@ from openpyxl import Workbook
 from openpyxl.drawing.image import Image as XlImage
 from openpyxl.styles import Alignment, Border, Font, NamedStyle, PatternFill, Side
 from openpyxl.worksheet.table import Table, TableFormula, TableStyleInfo
+from PIL import Image
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor as PRGB
@@ -29,19 +31,20 @@ from pptx.util import Emu, Inches as PIn, Pt as PPt
 
 import brand as b
 
-OUT = b.ROOT / "office"
-LOGO_LIGHT = b.ROOT / "logo/carsonlabs-logo-horizontal-light-2400w.png"
-LOGO_STACKED_DARK = b.ROOT / "logo/carsonlabs-logo-dark-2400w.png"
-MARK_SMALL = b.ROOT / "mark/carsonlabs-mark-small-512.png"
-
 MAIN_TYPES = {
     "word/document.xml": ("wordprocessingml.document.main", "wordprocessingml.template.main"),
     "ppt/presentation.xml": ("presentationml.presentation.main", "presentationml.template.main"),
 }
 
 
-def finish_package(data, path):
-    """Swap in the Carson Labs theme, switch the main part to its template
+def aspect(path):
+    """Height over width of an image file."""
+    with Image.open(path) as im:
+        return im.height / im.width
+
+
+def finish_package(brand, data, path):
+    """Swap in the brand's theme, switch the main part to its template
     content type, and drop the library's stock thumbnail."""
     src = zipfile.ZipFile(io.BytesIO(data))
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as out:
@@ -51,7 +54,7 @@ def finish_package(data, path):
                 continue
             body = src.read(name)
             if re.fullmatch(r"(word|ppt|xl)/theme/theme\d+\.xml", name):
-                body = b.theme_xml()
+                body = b.theme_xml(brand)
             elif name == "[Content_Types].xml":
                 text = body.decode("utf8")
                 for old, new in MAIN_TYPES.values():
@@ -63,6 +66,14 @@ def finish_package(data, path):
             elif name == "_rels/.rels":
                 body = re.sub(rb'<Relationship [^>]*Target="docProps/thumbnail.jpeg"\s*/>', b"", body)
             out.writestr(item, body)
+
+
+def describe(props, brand, title):
+    props.title = title
+    props.author = brand.name
+    props.last_modified_by = brand.name
+    props.keywords = f"{brand.name}; template"
+    props.comments = f"{brand.name} brand template. Fonts: Barlow Condensed Bold and Inter (kit/fonts/desktop)."
 
 
 # ---------------------------------------------------------------- Word
@@ -100,8 +111,9 @@ AFTER_TBLBORDERS = ("w:shd", "w:tblLayout", "w:tblCellMar", "w:tblLook", "w:tblC
 AFTER_TBLCELLMAR = ("w:tblLook", "w:tblCaption", "w:tblDescription")
 
 
-def para_border(paragraph, edge, size_pt, color, space=0):
-    ppr = paragraph._p.get_or_add_pPr()
+def para_border(target, edge, size_pt, color, space=0):
+    """Adds a border to a paragraph or a paragraph style."""
+    ppr = target._p.get_or_add_pPr() if hasattr(target, "_p") else target.element.get_or_add_pPr()
     borders = ppr.find(qn("w:pBdr"))
     if borders is None:
         borders = docx_xml(f"<w:pBdr {nsdecls('w')}/>")
@@ -154,7 +166,31 @@ def no_borders(table):
         *AFTER_TBLCELLMAR)
 
 
-def base_document(title, subject):
+def table_style_name(brand):
+    return f"{brand.name} Table"
+
+
+def add_table_style(brand, document):
+    """A custom table style: brand header row with bold text, Slate 200
+    hairlines between rows, no vertical rules."""
+    style_id = table_style_name(brand).replace(" ", "")
+    xml = f'''<w:style {nsdecls("w")} w:type="table" w:customStyle="1" w:styleId="{style_id}">
+  <w:name w:val="{table_style_name(brand)}"/><w:basedOn w:val="TableNormal"/><w:uiPriority w:val="40"/><w:qFormat/>
+  <w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>
+  <w:rPr><w:sz w:val="19"/></w:rPr>
+  <w:tblPr><w:tblBorders>
+    <w:top w:val="single" w:sz="4" w:space="0" w:color="{b.STEEL_LINE}"/>
+    <w:bottom w:val="single" w:sz="4" w:space="0" w:color="{b.STEEL_LINE}"/>
+    <w:insideH w:val="single" w:sz="4" w:space="0" w:color="{b.STEEL_LINE}"/>
+  </w:tblBorders>
+  <w:tblCellMar><w:top w:w="72" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="72" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr>
+  <w:tblStylePr w:type="firstRow"><w:rPr><w:b/><w:color w:val="{brand.table_head_text}"/></w:rPr>
+    <w:tcPr><w:shd w:val="clear" w:color="auto" w:fill="{brand.table_head}"/></w:tcPr></w:tblStylePr>
+</w:style>'''
+    document.styles.element.append(docx_xml(xml))
+
+
+def base_document(brand, title):
     d = docx.Document()
     st = d.styles
     normal = st["Normal"]
@@ -164,13 +200,13 @@ def base_document(title, subject):
     pf.line_spacing = Pt(14)
     pf.space_after = Pt(8)
 
-    for name, size, color, before, after in (
-        ("Title", 34, b.SLATE, 0, 6),
-        ("Heading 1", 22, b.SLATE, 20, 6),
-        ("Heading 2", 16, b.SLATE, 14, 4),
+    for name, size, before, after in (
+        ("Title", 34, 0, 6),
+        ("Heading 1", 22, 20, 6),
+        ("Heading 2", 16, 14, 4),
     ):
         s = st[name]
-        style_font(s, b.DISPLAY_FONT, size, color, bold=True)
+        style_font(s, b.DISPLAY_FONT, size, b.SLATE, bold=True)
         s.paragraph_format.space_before = Pt(before)
         s.paragraph_format.space_after = Pt(after)
         s.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
@@ -180,7 +216,7 @@ def base_document(title, subject):
         title_ppr.remove(el)
 
     h3 = st["Heading 3"]
-    style_font(h3, b.BODY_FONT, 10.5, b.PURPLE, bold=True)
+    style_font(h3, b.BODY_FONT, 10.5, brand.accent_text, bold=True)
     h3.paragraph_format.space_before = Pt(10)
     h3.paragraph_format.space_after = Pt(2)
 
@@ -189,8 +225,11 @@ def base_document(title, subject):
         st["Subtitle"].element.rPr.remove(el)
     st["Subtitle"].paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
     style_font(st["Caption"], b.BODY_FONT, 8.5, b.STEEL, bold=False)
-    style_font(st["Quote"], b.BODY_FONT, 12, b.PURPLE, italic=False)
-    st["Quote"].paragraph_format.left_indent = Inches(0.25)
+    quote = st["Quote"]
+    style_font(quote, b.BODY_FONT, 12, brand.accent_text, italic=False)
+    quote.paragraph_format.left_indent = Inches(0.25)
+    if brand.quote_bar:
+        para_border(quote, "left", 3, brand.quote_bar, space=8)
     for name in ("List Bullet", "List Number"):
         st[name].paragraph_format.space_after = Pt(4)
     for name in ("Header", "Footer"):
@@ -198,15 +237,9 @@ def base_document(title, subject):
         # The stock center and right tabs assume 1 in margins; each header sets its own.
         st[name].paragraph_format.tab_stops.clear_all()
 
-    props = d.core_properties
-    props.title = title
-    props.subject = subject
-    props.author = b.COMPANY
-    props.last_modified_by = b.COMPANY
-    props.comments = "Carson Labs brand template. Fonts: Barlow Condensed Bold and Inter (see fonts/)."
-    props.keywords = "Carson Labs; template"
+    describe(d.core_properties, brand, title)
     d._body.clear_content()
-    add_table_style(d)
+    add_table_style(brand, d)
     return d
 
 
@@ -217,10 +250,10 @@ def letter_size(section, top, bottom, left, right, header, footer):
     section.header_distance, section.footer_distance = Inches(header), Inches(footer)
 
 
-def continuation_header(header, text_width, label=None):
+def continuation_header(brand, header, text_width, label=None):
     p = tight(header.paragraphs[0])
     p.paragraph_format.tab_stops.add_tab_stop(Inches(text_width), WD_TAB_ALIGNMENT.RIGHT)
-    p.add_run().add_picture(str(MARK_SMALL), width=Inches(0.4 if label is None else 0.3))
+    p.add_run().add_picture(str(brand.path(brand.mark_light)), width=Inches(0.4 if label is None else 0.3))
     if label:
         small_run(p, "   " + label, 8)
     p.add_run("\t")
@@ -231,23 +264,29 @@ def continuation_header(header, text_width, label=None):
         add_field(p, "NUMPAGES", size=8, color=b.STEEL)
 
 
-def build_letterhead(path):
-    """Style guide "Letterhead (US Letter, portrait)", in Carson Labs colors:
-    the accent rule is Deep Purple because orange is DrainBid's."""
-    d = base_document("Carson Labs letterhead", "Letter")
+def save_docx(brand, d, path):
+    buf = io.BytesIO()
+    d.save(buf)
+    finish_package(brand, buf.getvalue(), path)
+
+
+def build_letterhead(brand, path):
+    """Style guide "Letterhead (US Letter, portrait)". Carson Labs swaps the
+    orange rule for Deep Purple because orange is DrainBid's."""
+    d = base_document(brand, f"{brand.name} letterhead")
     s = d.sections[0]
     letter_size(s, top=1.75, bottom=0.95, left=0.75, right=0.75, header=0.6, footer=0.5)
     s.different_first_page_header_footer = True
     text_width = 7.0
 
-    # First page: logo left, three contact lines right, then the purple rule.
+    # First page: logo left, three contact lines right, then the accent rule.
     fh = s.first_page_header
     t = fh.add_table(rows=1, cols=2, width=Inches(text_width))
     t.alignment = WD_TABLE_ALIGNMENT.LEFT
     no_borders(t)
     left, right = t.rows[0].cells
     left.width, right.width = Inches(3.0), Inches(4.0)
-    tight(left.paragraphs[0]).add_run().add_picture(str(LOGO_LIGHT), width=Inches(1.6))
+    tight(left.paragraphs[0]).add_run().add_picture(str(brand.path(brand.logo_light)), width=Inches(1.6))
     lines = ["[Street address]", "[City, ST ZIP]", "[Phone]  ·  [Email]  ·  [Website]"]
     for i, line in enumerate(lines):
         p = right.paragraphs[0] if i == 0 else right.add_paragraph()
@@ -261,14 +300,14 @@ def build_letterhead(path):
     fmt.line_spacing_rule = WD_LINE_SPACING.EXACTLY
     fmt.line_spacing = Pt(2)
     fmt.space_before = Pt(16)
-    para_border(rule, "bottom", 3, b.PURPLE)
+    para_border(rule, "bottom", brand.rule_pt, brand.rule)
 
-    continuation_header(s.header, text_width)
+    continuation_header(brand, s.header, text_width)
 
     for footer in (s.first_page_footer, s.footer):
         p = tight(footer.paragraphs[0])
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        small_run(p, f"{b.LEGAL_NAME}  ·  [City, State]", 7.5)
+        small_run(p, f"{brand.legal_line}  ·  [City, State]", 7.5)
 
     # The date sits at 1.75 in and the recipient block at 2.0 in from the top edge,
     # 0.875 in from the left, to show through a #10 window envelope.
@@ -292,15 +331,12 @@ def build_letterhead(path):
     d.add_paragraph("Thank you for your time.")
     d.add_paragraph("Sincerely,").paragraph_format.space_after = Pt(36)
     tight(d.add_paragraph("[Your name]"))
-    tight(d.add_paragraph(f"[Title], {b.COMPANY}"))
-
-    buf = io.BytesIO()
-    d.save(buf)
-    finish_package(buf.getvalue(), path)
+    tight(d.add_paragraph(f"[Title], {brand.signature_org}"))
+    save_docx(brand, d, path)
 
 
-def build_report(path):
-    d = base_document("Carson Labs report", "Report")
+def build_report(brand, path):
+    d = base_document(brand, f"{brand.name} report")
     s = d.sections[0]
     letter_size(s, top=1.0, bottom=1.0, left=1.0, right=1.0, header=0.5, footer=0.5)
     s.different_first_page_header_footer = True
@@ -308,7 +344,7 @@ def build_report(path):
 
     # Cover
     p = tight(d.add_paragraph(), after=0)
-    p.add_run().add_picture(str(LOGO_LIGHT), width=Inches(2.2))
+    p.add_run().add_picture(str(brand.path(brand.logo_light)), width=Inches(2.2))
     spacer = d.add_paragraph()
     spacer.paragraph_format.space_before = Pt(150)
     d.add_paragraph("[Report title, eight words at most]", style="Title")
@@ -317,12 +353,12 @@ def build_report(path):
     r.paragraph_format.space_before = Pt(10)
     r.paragraph_format.space_after = Pt(14)
     r.paragraph_format.right_indent = Inches(text_width - 1.2)
-    para_border(r, "bottom", 3, b.PURPLE)
+    para_border(r, "bottom", brand.rule_pt, brand.rule)
     tight(d.add_paragraph("Prepared for [name or organization]"), after=2)
     tight(d.add_paragraph("[Month year]  ·  Version [1.0]"), after=0)
     fine = d.add_paragraph()
     fine.paragraph_format.space_before = Pt(170)
-    small_run(fine, f"{b.LEGAL_NAME}. Confidential: prepared for the named recipient only.", 7.5)
+    small_run(fine, f"{brand.legal_line}. Confidential: prepared for the named recipient only.", 7.5)
     d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     # Contents and sample body
@@ -341,11 +377,12 @@ def build_report(path):
                  "Put numbers in tables, not in long sentences."):
         d.add_paragraph(line, style="List Bullet")
     d.add_paragraph("Findings", style="Heading 2")
-    d.add_paragraph("Tables use the Carson Labs table style: Deep Purple header, light rules, numbers right-aligned.")
+    d.add_paragraph(f"Tables use the {table_style_name(brand)} style: a brand-color header row, light rules, "
+                    "numbers right-aligned.")
     rows = [("Item", "Measure", "Value"), ("[Item]", "[Unit]", "[0]"), ("[Item]", "[Unit]", "[0]"),
             ("[Item]", "[Unit]", "[0]")]
     t = d.add_table(rows=len(rows), cols=3)
-    t.style = d.styles["Carson Labs Table"]
+    t.style = d.styles[table_style_name(brand)]
     for i, row in enumerate(rows):
         for j, val in enumerate(row):
             cell = t.cell(i, j)
@@ -356,42 +393,20 @@ def build_report(path):
             if i == 0:
                 # Word applies the style's header row; this makes LibreOffice and Google Docs match.
                 cell._tc.get_or_add_tcPr().append(
-                    docx_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{b.PURPLE}"/>'))
+                    docx_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{brand.table_head}"/>'))
                 run = cp.runs[0]
                 run.font.bold = True
-                run.font.color.rgb = rgb(b.WHITE)
+                run.font.color.rgb = rgb(brand.table_head_text)
     d.add_paragraph("Table 1. [Caption: what the table shows and where the numbers come from.]", style="Caption")
     d.add_paragraph("Detail", style="Heading 3")
-    d.add_paragraph("Heading 3 is a short purple run-in heading for detail inside a section.")
+    d.add_paragraph("Heading 3 is a short bold run-in heading for detail inside a section.")
     d.add_paragraph("A pull quote or key takeaway goes in the Quote style.", style="Quote")
     d.add_paragraph("Next steps", style="Heading 1")
     d.add_paragraph("Say who does what, and by when.")
 
-    continuation_header(s.header, text_width, label="[Report title]")
-    small_run(tight(s.footer.paragraphs[0]), f"{b.LEGAL_NAME}  ·  Confidential", 7.5)
-
-    buf = io.BytesIO()
-    d.save(buf)
-    finish_package(buf.getvalue(), path)
-
-
-def add_table_style(document):
-    """A custom table style: purple header row with white bold text, Steel 200
-    hairlines between rows, no vertical rules."""
-    xml = f'''<w:style {nsdecls("w")} w:type="table" w:customStyle="1" w:styleId="CarsonLabsTable">
-  <w:name w:val="Carson Labs Table"/><w:basedOn w:val="TableNormal"/><w:uiPriority w:val="40"/><w:qFormat/>
-  <w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>
-  <w:rPr><w:sz w:val="19"/></w:rPr>
-  <w:tblPr><w:tblBorders>
-    <w:top w:val="single" w:sz="4" w:space="0" w:color="{b.STEEL_LINE}"/>
-    <w:bottom w:val="single" w:sz="4" w:space="0" w:color="{b.STEEL_LINE}"/>
-    <w:insideH w:val="single" w:sz="4" w:space="0" w:color="{b.STEEL_LINE}"/>
-  </w:tblBorders>
-  <w:tblCellMar><w:top w:w="72" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="72" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr>
-  <w:tblStylePr w:type="firstRow"><w:rPr><w:b/><w:color w:val="FFFFFF"/></w:rPr>
-    <w:tcPr><w:shd w:val="clear" w:color="auto" w:fill="{b.PURPLE}"/></w:tcPr></w:tblStylePr>
-</w:style>'''
-    document.styles.element.append(docx_xml(xml))
+    continuation_header(brand, s.header, text_width, label="[Report title]")
+    small_run(tight(s.footer.paragraphs[0]), f"{brand.legal_line}  ·  Confidential", 7.5)
+    save_docx(brand, d, path)
 
 
 # ---------------------------------------------------------- PowerPoint
@@ -407,13 +422,11 @@ def next_id(sp_tree):
     return max(ids + [1]) + 1
 
 
-def add_pic(part, sp_tree, path, x, y, w, name):
-    from PIL import Image
-    with Image.open(path) as im:
-        h = int(w * im.height / im.width)
+def add_pic(part, sp_tree, path, x, y, w, name, descr):
+    h = int(w * aspect(path))
     _, rid = part.get_or_add_image_part(str(path))
     sp_tree.append(pptx_xml(
-        f'<p:pic {P_NS}><p:nvPicPr><p:cNvPr id="{next_id(sp_tree)}" name="{name}" descr="Carson Labs logo"/>'
+        f'<p:pic {P_NS}><p:nvPicPr><p:cNvPr id="{next_id(sp_tree)}" name="{name}" descr="{descr}"/>'
         f'<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr userDrawn="1"/></p:nvPicPr>'
         f'<p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
         f'<p:spPr><a:xfrm><a:off x="{int(x)}" y="{int(y)}"/><a:ext cx="{int(w)}" cy="{h}"/></a:xfrm>'
@@ -439,19 +452,19 @@ def add_slide_number(sp_tree, color):
         f'<a:t>&#8249;#&#8250;</a:t></a:fld></a:p></p:txBody></p:sp>'))
 
 
-def set_background(cSld, color):
-    for old in cSld.findall(qn_p("bg")):
-        cSld.remove(old)
-    cSld.insert(0, pptx_xml(
-        f'<p:bg {P_NS}><p:bgPr><a:solidFill><a:srgbClr val="{color}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'))
-
-
 def qn_p(tag):
     return "{http://schemas.openxmlformats.org/presentationml/2006/main}" + tag
 
 
 def qn_a(tag):
     return "{http://schemas.openxmlformats.org/drawingml/2006/main}" + tag
+
+
+def set_background(cSld, color):
+    for old in cSld.findall(qn_p("bg")):
+        cSld.remove(old)
+    cSld.insert(0, pptx_xml(
+        f'<p:bg {P_NS}><p:bgPr><a:solidFill><a:srgbClr val="{color}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'))
 
 
 def dark_layout(layout, bg):
@@ -488,7 +501,14 @@ def place(shape, x, y, w, h):
     shape.left, shape.top, shape.width, shape.height = PIn(x), PIn(y), PIn(w), PIn(h)
 
 
-def build_presentation(path):
+def fill_lines(placeholder, lines):
+    tf = placeholder.text_frame
+    for i, line in enumerate(lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.text = line
+
+
+def build_presentation(brand, path):
     prs = Presentation()
     k = WIDE_W / prs.slide_width
     prs.slide_width, prs.slide_height = WIDE_W, WIDE_H
@@ -507,17 +527,19 @@ def build_presentation(path):
         layout = next(l for l in layouts if l.name == name)
         layouts.remove(layout)
 
-    # Master text: Barlow Condensed Bold titles, left aligned; Inter body; purple bullets.
+    # Master text: Barlow Condensed Bold titles, left aligned; Inter body; accent1 bullets.
+    if brand.slide_bg != b.WHITE:
+        set_background(master._element.find(qn_p("cSld")), brand.slide_bg)
     tx = master._element.find(qn_p("txStyles"))
     title_l1 = tx.find(qn_p("titleStyle")).find(qn_a("lvl1pPr"))
     title_l1.set("algn", "l")
     title_rpr = title_l1.find(qn_a("defRPr"))
-    title_rpr.set("sz", "3600")
+    title_rpr.set("sz", str(brand.slide_title_pt * 100))
     title_rpr.set("b", "1")
     body = tx.find(qn_p("bodyStyle"))
-    for lvl, size in zip(range(1, 10), (2000, 1800, 1600, 1400, 1400, 1400, 1400, 1400, 1400)):
+    for lvl, size in zip(range(1, 10), brand.slide_body_pt):
         ppr = body.find(qn_a(f"lvl{lvl}pPr"))
-        ppr.find(qn_a("defRPr")).set("sz", str(size))
+        ppr.find(qn_a("defRPr")).set("sz", str(size * 100))
         if ppr.find(qn_a("buClr")) is None:
             ppr.insert(0, pptx_xml(f'<a:buClr {P_NS}><a:schemeClr val="accent1"/></a:buClr>'))
         spc = ppr.find(qn_a("spcBef"))
@@ -534,11 +556,12 @@ def build_presentation(path):
         body_pr = ph._element.find(qn_p("txBody")).find(qn_a("bodyPr"))
         for fit in body_pr.findall(qn_a("normAutofit")):
             body_pr.remove(fit)
-    # Brand footer: purple rule under the title, mark bottom left, slide number bottom right.
+    # Brand footer: accent rule under the title, mark bottom left, slide number bottom right.
     # It replaces the stock date/footer/number placeholders, which slides never showed anyway.
     tree = master.shapes._spTree
-    add_rect(tree, PIn(0.6), PIn(1.5), PIn(0.9), PIn(0.05), b.PURPLE, "Accent rule")
-    add_pic(master.part, tree, MARK_SMALL, PIn(0.6), PIn(6.86), PIn(0.3), "Carson Labs mark")
+    add_rect(tree, PIn(0.6), PIn(1.5), PIn(0.9), PIn(0.05), brand.rule, "Accent rule")
+    add_pic(master.part, tree, brand.path(brand.mark_light), PIn(0.6), PIn(6.86), PIn(0.3),
+            f"{brand.name} mark", f"{brand.name} mark")
     add_slide_number(tree, b.STEEL)
     for ph in list(master.placeholders):
         if ph.placeholder_format.type in (15, 16, 13):  # slide number, footer, date
@@ -550,42 +573,44 @@ def build_presentation(path):
     for name in ("Content with Caption", "Picture with Caption"):
         by_name[name]._element.set("showMasterSp", "0")
 
-    # Title slide: slate band, stacked dark logo, big left-aligned title.
+    # Title slide: Dark Slate band, dark logo, big left-aligned title.
     ts = by_name["Title Slide"]
     dark_layout(ts, b.SLATE)
-    add_pic(ts.part, ts.shapes._spTree, LOGO_STACKED_DARK, PIn(0.6), PIn(0.6), PIn(1.9), "Carson Labs logo")
+    logo = brand.path(brand.logo_dark)
+    add_pic(ts.part, ts.shapes._spTree, logo, PIn(0.6), PIn(0.6), PIn(1.0 / aspect(logo)),
+            f"{brand.name} logo", f"{brand.name} logo")
     for ph in ts.placeholders:
         t = ph.placeholder_format.type
         if t == 3:  # center title
             place(ph, 0.6, 2.9, 11.0, 2.0)
-            ph_style(ph, 54, b.WHITE, bold=True, align="l", anchor="b", font="+mj-lt")
+            ph_style(ph, 54, brand.slide_title_on_dark, bold=True, align="l", anchor="b", font="+mj-lt")
         elif t == 4:  # subtitle
             place(ph, 0.6, 5.05, 11.0, 0.9)
-            ph_style(ph, 20, b.STEEL_LIGHT, align="l", anchor="t")
+            ph_style(ph, max(20, brand.slide_body_pt[0] - 4), b.STEEL_LIGHT, align="l", anchor="t")
         else:
             ph._element.getparent().remove(ph._element)
-    add_rect(ts.shapes._spTree, PIn(0.6), PIn(4.93), PIn(1.2), PIn(0.06), b.LAVENDER, "Accent rule")
+    add_rect(ts.shapes._spTree, PIn(0.6), PIn(4.93), PIn(1.2), PIn(0.06), brand.rule_on_dark, "Accent rule")
 
-    # Section header: night band, title over a lavender rule.
+    # Section header: Night Slate band, title over the accent rule.
     sh = by_name["Section Header"]
     dark_layout(sh, b.NIGHT)
     for ph in sh.placeholders:
         t = ph.placeholder_format.type
         if t == 1:
             place(ph, 0.6, 2.2, 11.0, 1.8)
-            ph_style(ph, 48, b.WHITE, bold=True, align="l", anchor="b")
+            ph_style(ph, 48, brand.slide_title_on_dark, bold=True, align="l", anchor="b")
         elif t == 2:
             place(ph, 0.6, 4.35, 11.0, 1.0)
-            ph_style(ph, 20, b.STEEL_LIGHT, align="l", anchor="t")
+            ph_style(ph, max(20, brand.slide_body_pt[0] - 4), b.STEEL_LIGHT, align="l", anchor="t")
         else:
             ph._element.getparent().remove(ph._element)
-    add_rect(sh.shapes._spTree, PIn(0.6), PIn(4.15), PIn(1.2), PIn(0.06), b.LAVENDER, "Accent rule")
-    add_pic(sh.part, sh.shapes._spTree, b.ROOT / "mark/carsonlabs-mark-dark-512.png",
-            PIn(0.6), PIn(6.6), PIn(0.5), "Carson Labs mark")
+    add_rect(sh.shapes._spTree, PIn(0.6), PIn(4.15), PIn(1.2), PIn(0.06), brand.rule_on_dark, "Accent rule")
+    add_pic(sh.part, sh.shapes._spTree, brand.path(brand.mark_dark), PIn(0.6), PIn(6.6), PIn(0.5),
+            f"{brand.name} mark", f"{brand.name} mark")
 
     # Footer placeholders on the light layouts would duplicate the master's slide number,
-    # and the stock layouts' text sizes were set for 4:3; cap them at the master's.
-    master_sizes = {f"lvl{i}pPr": sz for i, sz in zip(range(1, 10), (20, 18, 16, 14, 14, 14, 14, 14, 14))}
+    # and the stock layouts' text sizes were set for 4:3; give them the master's.
+    master_sizes = {f"lvl{i}pPr": sz for i, sz in zip(range(1, 10), brand.slide_body_pt)}
     for layout in layouts:
         if layout in (ts, sh):
             continue
@@ -595,12 +620,11 @@ def build_presentation(path):
                 continue
             if ph.placeholder_format.type == 1:
                 continue
-            lst = ph._element.find(qn_p("txBody")).find(qn_a("lstStyle"))
-            for lvl in lst:
+            for lvl in ph._element.find(qn_p("txBody")).find(qn_a("lstStyle")):
                 rpr = lvl.find(qn_a("defRPr"))
-                cap = master_sizes.get(lvl.tag.split("}")[1])
-                if rpr is not None and cap and rpr.get("sz") and int(rpr.get("sz")) > cap * 100:
-                    rpr.set("sz", str(cap * 100))
+                size = master_sizes.get(lvl.tag.split("}")[1])
+                if rpr is not None and size and rpr.get("sz"):
+                    rpr.set("sz", str(size * 100))
 
     # Sample slides showing each layout in use.
     s = prs.slides.add_slide(ts)
@@ -609,10 +633,7 @@ def build_presentation(path):
 
     s = prs.slides.add_slide(by_name["Title and Content"])
     s.shapes.title.text = "Agenda"
-    tf = s.placeholders[1].text_frame
-    for i, line in enumerate(("Where we are", "What we're building", "What we need from you", "Questions")):
-        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.text = line
+    fill_lines(s.placeholders[1], ("Where we are", "What we're building", "What we need from you", "Questions"))
 
     s = prs.slides.add_slide(sh)
     s.shapes.title.text = "Section title"
@@ -620,13 +641,9 @@ def build_presentation(path):
 
     s = prs.slides.add_slide(by_name["Two Content"])
     s.shapes.title.text = "Two ideas side by side"
-    for ph, lines in zip(list(s.placeholders)[1:3], (
-            ("Left column point", "Keep bullets to one line", "Three to five per column"),
-            ("Right column point", "Same length as the left", "Parallel wording reads faster"))):
-        tf = ph.text_frame
-        for i, line in enumerate(lines):
-            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-            p.text = line
+    left, right = list(s.placeholders)[1:3]
+    fill_lines(left, ("Left column point", "One line per bullet", "Three to five per column"))
+    fill_lines(right, ("Right column point", "Same length as the left", "Parallel wording reads faster"))
 
     s = prs.slides.add_slide(by_name["Title Only"])
     s.shapes.title.text = "Charts take the theme colors in order"
@@ -640,46 +657,40 @@ def build_presentation(path):
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.TOP
     chart.legend.include_in_layout = False
-    chart.font.size = PPt(12)
+    chart.font.size = PPt(brand.slide_chart_pt)
     chart.value_axis.has_major_gridlines = True
     chart.value_axis.major_gridlines.format.line.color.rgb = PRGB.from_string(b.STEEL_LINE)
     chart.value_axis.format.line.fill.background()
-    note = s.shapes.add_textbox(PIn(0.6), PIn(6.3), PIn(10), PIn(0.35))
+    note = s.shapes.add_textbox(PIn(0.6), PIn(6.3), PIn(10.5), PIn(0.35))
     note.text_frame.text = "Sample data. Right-click the chart and choose Edit Data to use your own."
     run = note.text_frame.paragraphs[0].runs[0]
-    run.font.size = PPt(11)
+    run.font.size = PPt(12)
     run.font.color.rgb = PRGB.from_string(b.STEEL)
 
     s = prs.slides.add_slide(by_name["Title Only"])
-    s.shapes.title.text = "Tables use the theme's purple header"
+    s.shapes.title.text = "Tables take the theme's first accent"
     rows = [("Item", "Owner", "Due", "Status"), ("[Item]", "[Name]", "[Date]", "[Status]"),
             ("[Item]", "[Name]", "[Date]", "[Status]"), ("[Item]", "[Name]", "[Date]", "[Status]")]
-    tbl = s.shapes.add_table(len(rows), 4, PIn(0.6), PIn(1.8), PIn(12.13), PIn(2.4)).table
+    tbl = s.shapes.add_table(len(rows), 4, PIn(0.6), PIn(1.8), PIn(12.13), PIn(0.6 * len(rows))).table
     for i, row in enumerate(rows):
         for j, val in enumerate(row):
             cell = tbl.cell(i, j)
             cell.text = val
-            cell.text_frame.paragraphs[0].runs[0].font.size = PPt(16)
+            cell.text_frame.paragraphs[0].runs[0].font.size = PPt(brand.slide_table_pt)
 
     s = prs.slides.add_slide(ts)
     s.shapes.title.text = "Thank you"
     s.placeholders[1].text = "[Name]  ·  [Email]  ·  [Phone]"
 
-    props = prs.core_properties
-    props.title = "Carson Labs presentation"
-    props.author = b.COMPANY
-    props.last_modified_by = b.COMPANY
-    props.keywords = "Carson Labs; template"
-    props.comments = "Carson Labs brand template. Fonts: Barlow Condensed Bold and Inter (see fonts/)."
-
+    describe(prs.core_properties, brand, f"{brand.name} presentation")
     buf = io.BytesIO()
     prs.save(buf)
-    finish_package(buf.getvalue(), path)
+    finish_package(brand, buf.getvalue(), path)
 
 
 # --------------------------------------------------------------- Excel
 
-def build_workbook(path):
+def build_workbook(brand, path):
     # openpyxl seeds both the Normal style and font 0 from this module global.
     stock_font = xl_workbook.DEFAULT_FONT
     xl_workbook.DEFAULT_FONT = Font(name=b.BODY_FONT, size=10, color=b.SLATE, family=2, scheme="minor")
@@ -687,41 +698,43 @@ def build_workbook(path):
         wb = Workbook()
     finally:
         xl_workbook.DEFAULT_FONT = stock_font
-    wb.loaded_theme = b.theme_xml()
+    wb.loaded_theme = b.theme_xml(brand)
 
+    pre = brand.style_prefix
     thin = Side(style="thin", color=b.STEEL_LINE)
-    styles = {
-        "CL Title": NamedStyle("CL Title", font=Font(name=b.DISPLAY_FONT, size=24, bold=True, color=b.SLATE)),
-        "CL Heading": NamedStyle("CL Heading", font=Font(name=b.DISPLAY_FONT, size=15, bold=True, color=b.SLATE)),
-        "CL Note": NamedStyle("CL Note", font=Font(name=b.BODY_FONT, size=9, color=b.STEEL)),
-        "CL Input": NamedStyle(
-            "CL Input", font=Font(name=b.BODY_FONT, size=10, color=b.PURPLE),
-            fill=PatternFill("solid", fgColor=b.LAVENDER), border=Border(bottom=thin),
-            number_format='#,##0.00;(#,##0.00);"-"'),
-        "CL Number": NamedStyle(
-            "CL Number", font=Font(name=b.BODY_FONT, size=10, color=b.SLATE), border=Border(bottom=thin),
-            number_format='#,##0.00;(#,##0.00);"-"'),
-        "CL Total": NamedStyle(
-            "CL Total", font=Font(name=b.BODY_FONT, size=10, bold=True, color=b.SLATE),
+    styles = [
+        NamedStyle(f"{pre} Title", font=Font(name=b.DISPLAY_FONT, size=24, bold=True, color=b.SLATE)),
+        NamedStyle(f"{pre} Heading", font=Font(name=b.DISPLAY_FONT, size=15, bold=True, color=b.SLATE)),
+        NamedStyle(f"{pre} Note", font=Font(name=b.BODY_FONT, size=9, color=b.STEEL)),
+        NamedStyle(
+            f"{pre} Input", font=Font(name=b.BODY_FONT, size=10, color=brand.input_text),
+            fill=PatternFill("solid", fgColor=brand.input_fill), border=Border(bottom=thin),
+            number_format=brand.money_format),
+        NamedStyle(
+            f"{pre} Number", font=Font(name=b.BODY_FONT, size=10, color=b.SLATE), border=Border(bottom=thin),
+            number_format=brand.money_format),
+        NamedStyle(
+            f"{pre} Total", font=Font(name=b.BODY_FONT, size=10, bold=True, color=b.SLATE),
             border=Border(top=Side(style="medium", color=b.SLATE), bottom=Side(style="double", color=b.SLATE)),
-            number_format='#,##0.00;(#,##0.00);"-"'),
-    }
-    for st in styles.values():
+            number_format=brand.money_format),
+    ]
+    for st in styles:
         wb.add_named_style(st)
 
     ws = wb.active
     ws.title = "Budget"
     ws.sheet_view.showGridLines = False
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    logo = XlImage(str(LOGO_LIGHT))
-    logo.width, logo.height = 154, int(154 * 253 / 1200)
+    logo_path = brand.path(brand.logo_light)
+    logo = XlImage(str(logo_path))
+    logo.width, logo.height = 154, int(154 * aspect(logo_path))
     ws.add_image(logo, "A1")
-    ws.row_dimensions[1].height = 30
+    ws.row_dimensions[1].height = max(30, logo.height * 0.75 + 6)
     ws["A3"] = "[Workbook title]"
-    ws["A3"].style = "CL Title"
+    ws["A3"].style = f"{pre} Title"
     ws.row_dimensions[3].height = 32
     ws["A4"] = "[One line on what this sheet tracks.]  Shaded cells are inputs; everything else is calculated."
-    ws["A4"].style = "CL Note"
+    ws["A4"].style = f"{pre} Note"
 
     head_row, first, last = 6, 7, 16
     row_sum = "BudgetLines[[#This Row],[Jan]:[Dec]]"
@@ -730,14 +743,14 @@ def build_workbook(path):
         cell = ws.cell(head_row, c, text)
         cell.alignment = Alignment(horizontal="left" if c == 1 else "right")
         # Excel draws this from the table style; set it directly so other apps match.
-        cell.font = Font(name=b.BODY_FONT, size=10, bold=True, color=b.WHITE)
-        cell.fill = PatternFill("solid", fgColor=b.PURPLE)
+        cell.font = Font(name=b.BODY_FONT, size=10, bold=True, color=brand.table_head_text)
+        cell.fill = PatternFill("solid", fgColor=brand.table_head)
     for r in range(first, last + 1):
         ws.cell(r, 1, f"[Line item {r - first + 1}]").border = Border(bottom=thin)
         for c in range(2, 14):
-            ws.cell(r, c).style = "CL Input"
+            ws.cell(r, c).style = f"{pre} Input"
         total = ws.cell(r, 14, f"=SUM({row_sum})")
-        total.style = "CL Number"
+        total.style = f"{pre} Number"
         total.font = Font(name=b.BODY_FONT, size=10, bold=True, color=b.SLATE)
     # The table's own totals row stays at the bottom as rows are added, and the
     # Total column fills itself into new rows.
@@ -753,10 +766,10 @@ def build_workbook(path):
             col.totalsRowFunction = "sum"
     table.tableColumns[-1].calculatedColumnFormula = TableFormula(attr_text=f"SUM({row_sum})")
     ws.add_table(table)
-    ws.cell(tr, 1, "Total").style = "CL Total"
+    ws.cell(tr, 1, "Total").style = f"{pre} Total"
     for c in range(2, 15):
-        ws.cell(tr, c, f"=SUBTOTAL(109,BudgetLines[{headers[c - 1]}])").style = "CL Total"
-    ws.cell(tr + 2, 1, "Press Tab in the last cell, or right-click > Insert > Table Rows Above, to add lines.").style = "CL Note"
+        ws.cell(tr, c, f"=SUBTOTAL(109,BudgetLines[{headers[c - 1]}])").style = f"{pre} Total"
+    ws.cell(tr + 2, 1, "Press Tab in the last cell, or right-click > Insert > Table Rows Above, to add lines.").style = f"{pre} Note"
 
     ws.column_dimensions["A"].width = 30
     for c in range(2, 14):
@@ -770,7 +783,7 @@ def build_workbook(path):
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.page_margins.left = ws.page_margins.right = 0.5
     footer_font = f'&"{b.BODY_FONT},Regular"&8&K{b.STEEL}'
-    ws.oddFooter.left.text = f"{footer_font}{b.LEGAL_NAME}"
+    ws.oddFooter.left.text = f"{footer_font}{brand.legal_line}"
     ws.oddFooter.right.text = f"{footer_font}Page &P of &N"
     ws.oddHeader.right.text = f"{footer_font}&A"
 
@@ -780,38 +793,28 @@ def build_workbook(path):
     rm.column_dimensions["A"].width = 6
     rm.column_dimensions["B"].width = 22
     rm.column_dimensions["C"].width = 12
-    rm.column_dimensions["D"].width = 60
+    rm.column_dimensions["D"].width = 70
     rm["B2"] = "How to use this workbook"
-    rm["B2"].style = "CL Heading"
+    rm["B2"].style = f"{pre} Heading"
+    names = ", ".join(st.name for st in styles)
     tips = [
-        "Inputs are lavender with purple text (cell style CL Input). Formulas are plain.",
-        "Cell styles are under Home > Cell Styles > Custom: CL Title, CL Heading, CL Note, CL Input, CL Number, CL Total.",
-        "Charts and tables take the theme colors: Page Layout > Colors shows Carson Labs.",
-        "Install Barlow Condensed and Inter (fonts folder) before sending a file, or Excel substitutes them.",
+        f"Inputs are shaded (cell style {pre} Input). Formulas are plain.",
+        f"Cell styles are under Home > Cell Styles > Custom: {names}.",
+        f"Charts and tables take the theme colors: Page Layout > Colors shows {brand.name}.",
+        "Install Barlow Condensed and Inter (kit/fonts/desktop) before sending a file, or Excel substitutes them.",
     ]
     for i, tip in enumerate(tips):
         rm.cell(3 + i, 2, tip)
     rm["B9"] = "Palette"
-    rm["B9"].style = "CL Heading"
-    palette = [
-        ("Dark Slate", b.SLATE, "Text, headers, dark bands"),
-        ("Night Slate", b.NIGHT, "Deepest band"),
-        ("Deep Purple", b.PURPLE, "The one accent: table headers, links, first chart series"),
-        ("Lavender", b.LAVENDER, "Input cells, soft fills; the rule on dark plates"),
-        ("Steel 700", b.STEEL_DARK, "Chart series"),
-        ("Steel 500", b.STEEL, "Secondary text"),
-        ("Steel 300", b.STEEL_LIGHT, "Chart series; secondary text on dark only"),
-        ("Steel 200", b.STEEL_LINE, "Hairlines and borders"),
-        ("Off-White", b.OFF_WHITE, "Page tint; text on dark"),
-    ]
-    for i, (name, hex_, use) in enumerate(palette):
+    rm["B9"].style = f"{pre} Heading"
+    for i, (name, hex_, use) in enumerate(brand.palette):
         r = 10 + i
         rm.cell(r, 1).fill = PatternFill("solid", fgColor=hex_)
         rm.cell(r, 2, name)
-        rm.cell(r, 3, f"#{hex_}").style = "CL Note"
-        rm.cell(r, 4, use).style = "CL Note"
+        rm.cell(r, 3, f"#{hex_}").style = f"{pre} Note"
+        rm.cell(r, 4, use).style = f"{pre} Note"
         rm.row_dimensions[r].height = 20
-    rm.cell(20, 2, "No orange: orange belongs to DrainBid.").style = "CL Note"
+    rm.cell(11 + len(brand.palette), 2, brand.color_rule).style = f"{pre} Note"
     rm.page_setup.orientation = "landscape"
     rm.page_setup.paperSize = rm.PAPERSIZE_LETTER
     rm.page_setup.fitToWidth, rm.page_setup.fitToHeight = 1, 0
@@ -819,21 +822,23 @@ def build_workbook(path):
 
     wb.active = 0
     wb.template = True
-    wb.properties.title = "Carson Labs workbook"
-    wb.properties.creator = b.COMPANY
-    wb.properties.lastModifiedBy = b.COMPANY
-    wb.properties.keywords = "Carson Labs; template"
+    wb.properties.title = f"{brand.name} workbook"
+    wb.properties.creator = brand.name
+    wb.properties.lastModifiedBy = brand.name
+    wb.properties.keywords = f"{brand.name}; template"
     wb.save(path)
 
 
 def main():
-    b.check_contrast()
-    OUT.mkdir(exist_ok=True)
-    build_letterhead(OUT / "CarsonLabs-Letterhead.dotx")
-    build_report(OUT / "CarsonLabs-Report.dotx")
-    build_presentation(OUT / "CarsonLabs-Presentation.potx")
-    build_workbook(OUT / "CarsonLabs-Workbook.xltx")
-    print("wrote", ", ".join(sorted(p.name for p in OUT.iterdir())))
+    for brand in b.selected(sys.argv):
+        b.check_contrast(brand)
+        out = brand.path("office")
+        out.mkdir(exist_ok=True)
+        build_letterhead(brand, out / f"{brand.key}-Letterhead.dotx")
+        build_report(brand, out / f"{brand.key}-Report.dotx")
+        build_presentation(brand, out / f"{brand.key}-Presentation.potx")
+        build_workbook(brand, out / f"{brand.key}-Workbook.xltx")
+        print(f"{brand.name}:", ", ".join(sorted(p.name for p in out.iterdir())))
 
 
 if __name__ == "__main__":

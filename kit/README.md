@@ -8,9 +8,9 @@ Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketin
 |---|---|
 | `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 131 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
 | `style-guide/` | The product style guide: voice, color, type, layout, components, marketing site patterns, print, with 14 reference images |
-| `brand/` | Logo (light, dark, black, white; SVG + PNG), the D mark, favicons and web manifest, iOS and Android app icons. See `brand/README.md`. `brand/carson-labs/` is the parent company: logo, icons, Office theme and Word/PowerPoint/Excel templates (see its README) |
+| `brand/` | Logo (light, dark, black, white; SVG + PNG), the D mark, favicons and web manifest, iOS and Android app icons, the DrainBid Office theme and Word/PowerPoint/Excel templates. See `brand/README.md`. `brand/carson-labs/` is the parent company: logo, icons, Office theme and Word/PowerPoint/Excel templates (see its README) |
 | `design-tokens/` | `tokens.css` (the `--db-*` CSS variables the apps use), `base.css` (the web apps' base styles), and the token source (`src/`) |
-| `fonts/` | Barlow Condensed 400/600/700 (headlines) and Inter 400/600 (body), latin woff2, SIL Open Font License |
+| `fonts/` | Barlow Condensed 400/600/700 (headlines) and Inter 400/600 (body), latin woff2, SIL Open Font License. `fonts/desktop/` has TTF/OTF installs for the Office templates |
 | `screenshots/` | 58 real product screens on sample data (phone and desktop; the newest are the customer schedule updates screens). **INDEX.md** says what each shows, which to use where, and which not to publish |
 | `data/` | `plans.json`, `plan-features.json`, `features.json` (generated from the app's code) and the original feature inventory spreadsheet (from Oct 12, before #200, #209 and #211: use `features.json` for current plans) |
 | `CLAUDE.md` | Guidance for Claude (and people) working on the site. Put this kit in the new repo as `kit/` and move `CLAUDE.md` to the repo root; it refers to `kit/...` paths |

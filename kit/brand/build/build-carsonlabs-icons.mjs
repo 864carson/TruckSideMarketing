@@ -1,5 +1,5 @@
 // Renders the Carson Labs app and web icons from mark/carsonlabs-mark-light.svg.
-// Run from anywhere: node kit/brand/carson-labs/build/build-icons.mjs
+// Run from anywhere: node kit/brand/build/build-carsonlabs-icons.mjs
 // Needs Playwright with Chromium and ImageMagick (`convert`) for favicon.ico.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'carson-labs');
 const icons = join(root, 'icons');
 
 const SLATE = '#1C242B';
