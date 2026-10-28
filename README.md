@@ -26,6 +26,33 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/pages/` | Home, Features (overview, five feature pages, every feature), Pricing, Resources, Switch, Customers, legal placeholders, 404 |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
+## Deploy (Cloudflare Pages)
+
+The site is static, so Cloudflare Pages serves `dist/` directly. No adapter or server is needed.
+
+One-time setup, in the Cloudflare dashboard:
+
+1. **Workers & Pages > Create > Pages > Connect to Git**, and pick `864carson/DrainBidMarketing`.
+2. Build settings:
+   - Framework preset: Astro
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Production branch: `main`
+3. **Settings > Variables and Secrets**, for both Production and Preview:
+   - `PUBLIC_SITE_URL`: the site's own URL, e.g. `https://drainbid.com`
+   - `PUBLIC_APP_URL`: the admin site, e.g. `https://admin.drainbid.com`
+
+   Both default to those placeholders when unset. Node comes from `.node-version` (22).
+4. When the domain is bought: **Custom domains > Set up a domain**. If the domain is on Cloudflare, it adds the DNS record itself. Then set `PUBLIC_SITE_URL` to it and redeploy.
+
+After that:
+
+- Every push to `main` deploys to production.
+- Every pull request gets a preview link, posted on the pull request by Cloudflare. Preview links aren't indexed by search engines.
+- Missing pages get `404.html` (from `src/pages/404.astro`). Pages serves it automatically.
+- `public/_headers` sets response headers: long caching for `_astro/`, and `noindex` on the `*.pages.dev` address so only the real domain shows up in search.
+- The **Build** GitHub Action (`.github/workflows/build.yml`) runs `npm run build`, which includes `astro check`, on every pull request, so a broken page shows up before merge.
+
 ## Launch switches
 
 `launch` in `src/config/site.ts` keeps these off the site until they can be claimed (`kit/brief/claims-and-compliance.md`):
@@ -44,4 +71,4 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 - Spanish pages (at least Home and Pricing).
 - Screenshots in DrainBid's own colors. The kit's screens show the sample company's brown chrome.
 - Reports page screenshots (Rate audit, Dashboard).
-- Hosting and deploy.
+- Connect the repo to Cloudflare Pages (see Deploy above), then add the custom domain once it's bought.
