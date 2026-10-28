@@ -2,6 +2,27 @@
 
 The public site that sells DrainBid to drainage and landscaping contractors. It's a static [Astro](https://astro.build) site. The brand, facts, prices and screenshots come from `kit/` (the DrainBid marketing kit). Read `CLAUDE.md` before changing copy.
 
+## Handoff: where things stand (2026-10-28)
+
+Start here if you're picking this up. The rest of this README covers each part in depth.
+
+**State.** Every page is built in English and Spanish, with the free calculators and the legal pages. It isn't hosted yet: the setup is ready for Cloudflare Pages and only needs connecting (Deploy, below). The Build check runs on every pull request.
+
+**To launch the site, in order:**
+1. **Connect Cloudflare Pages** (Deploy, steps 1-3). The site then goes live on its `*.pages.dev` address, kept out of search.
+2. **Buy the domain and set it** (#2; the app repo's #50): Cloudflare custom domain, then `PUBLIC_SITE_URL` and `PUBLIC_APP_URL`.
+3. **Legal details and review**: fill in `src/legal/details.ts` here *and* the app's `src/legal/details.js` with the same values, then a lawyer reviews the text. The legal pages say "draft" and stay out of search until then.
+4. **Plausible** (Analytics, below), once the domain is set.
+5. **A Spanish speaker reviews the Spanish copy.**
+
+**Launch switches wait on the app being live.** Each switch's condition is in the table below. Most say "merged and deployed". The app PRs they name are merged now, but the app isn't hosted yet (app repo #51), so none can be turned on until it is and the feature has been tried there. `emergencyCallouts` is already on: before the site goes live, check the app is live too, or turn it off. Texting numbers have their own checklist in the app repo (`docs/twilio-go-live.md`).
+
+**Rules that matter** (all in `CLAUDE.md`, which wins over anything else):
+- Facts, prices and features come only from `kit/` (`kit/brief/`, `kit/data/*.json`). `kit/brief/claims-and-compliance.md` lists what never to say. A new fact goes into the kit first, from the app repo.
+- One orange "Start free" button per section, to the app's `/signup`. Name is always "DrainBid".
+- Every English page has a Spanish twin under `/es` (Spanish pages, below).
+- The calculators' math is copied from the app. With the app repo checked out next to this one (`../RightHandyman`), run `npm run test:calculators` after changing either side.
+
 ## Run it
 
 ```bash
@@ -72,7 +93,7 @@ After that:
 | `emergencyCallouts` | RightHandyman PR #224 (emergency call-outs on Crew Pro) is merged and deployed | The "Emergency call? Clear the day in 2 taps" block (Crew Pro) on Scheduling and Agenda, the Crew Pro plan row on Pricing and Precios, and F136-F137 on Every feature and Todas. Screenshots: D10-02 (English), D10-01 (Spanish) |
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
-| `ownTextingNumber` | RightHandyman PR #231 (#178) is merged and deployed with Twilio, and a real local and toll-free registration have been approved | The "Your own texting number" row and FAQ answer on Pricing and Precios, and F139 on Every feature and Todas |
+| `ownTextingNumber` | RightHandyman #234 is done: `docs/twilio-go-live.md` in the app repo, through a real local and a real toll-free registration approved | The "Your own texting number" row and FAQ answer on Pricing and Precios, and F139 on Every feature and Todas |
 | `ownStripeAccount` | Production runs `PAYMENTS_MODE=connect` (app PAY-01) after a full Stripe test-mode run, with the new Terms live | Payments and Pagos page blocks, the 0.5% fee note under the plans, the card payments FAQ answers and a "Stripe account I already have" answer, the every-plan row, F138 on Every feature, and the connect versions of the Terms and Privacy Policy, in English and Spanish |
 
 ## Spanish pages
