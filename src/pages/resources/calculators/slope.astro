@@ -1,0 +1,66 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureBlock from '../../../components/FeatureBlock.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import SlopeCalculator from '../../../components/calculators/SlopeCalculator.astro';
+import CalculatorList from '../../../components/calculators/CalculatorList.astro';
+---
+
+<Base title="Drainage slope calculator" description="Free drainage slope calculator: enter the run length and the fall to get inches per 10 feet, percent grade, and whether the pipe drains by gravity.">
+  <Hero tone="light" eyebrow="Calculators" secondary={{ href: '/resources/calculators', label: 'All calculators' }}>
+    <Fragment slot="headline">Drainage slope calculator</Fragment>
+    <Fragment slot="subhead">Enter the run length and the fall. See the inches per 10 feet and whether gravity drainage works.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <SlopeCalculator />
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="prose how">
+      <h2>How much fall a drain needs</h2>
+      <ul>
+        <li><strong>Under 1 in per 10 ft:</strong> insufficient slope. Plan a sump pump or a deeper cut.</li>
+        <li><strong>1 to 2 in per 10 ft:</strong> standard drainage slope.</li>
+        <li><strong>Over 2 in per 10 ft:</strong> optimal gravity flow.</li>
+      </ul>
+      <p>Inches per 10 feet is the total fall divided by the run length, times 10. One inch per 10 feet is a grade of about 0.83%, or 1/10 in per foot.</p>
+      <p>If your pipe needs more than 1 in per 10 ft, change "Slope the pipe needs." The second badge and the "Fall the pipe needs" tile check the run against that slope. Add the depth at the head to see how deep the trench gets at the outlet when the ground falls less than the pipe needs. Both depths are measured down from the ground at that end, so when the ground falls enough they match, and the trench floor still drops as much as the ground does.</p>
+
+      <h3>Example: the ground falls enough</h3>
+      <p>A 25 ft run that falls 8 in is 3.2 in per 10 ft, an optimal slope. For 3 in per 10 ft the pipe needs 7.5 in of fall, and the ground gives you 8. Dig 7 in deep at the head and 7 in at the outlet: the trench follows the ground, and its floor still drops 8 in.</p>
+
+      <h3>Example: the ground falls short</h3>
+      <p>A 60 ft run that falls 9 in is 1.5 in per 10 ft, a standard slope. For 2 in per 10 ft the pipe needs 12 in of fall, 3 in more than the ground gives you. Dig 18 in deep at the head and 21 in at the outlet, so the floor drops the full 12 in.</p>
+    </section>
+
+    <FeatureBlock title="Measure the fall with your phone" plan="Every plan">
+      <p>The DrainBid crew app's sight level uses the phone's camera and motion sensors to measure the yard's fall, with a pass or fail badge. Where the fall is short, the takeoff deepens the trench for you.</p>
+      <p>The photo is stamped with the reading, so the homeowner sees the fall for themselves.</p>
+      <p><a class="text-link" href="/features/estimates">See estimates <span aria-hidden="true">→</span></a></p>
+    </FeatureBlock>
+
+    <section class="more">
+      <h2>More calculators</h2>
+      <CalculatorList except="slope" level="h3" />
+    </section>
+  </div>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .how {
+    padding-top: var(--section-y);
+  }
+  .how h2 {
+    margin-top: 0;
+  }
+  .more {
+    padding: var(--db-space-xxxl) 0 var(--section-y);
+    border-top: 1px solid var(--db-border);
+  }
+</style>

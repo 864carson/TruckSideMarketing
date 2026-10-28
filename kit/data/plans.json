@@ -7,6 +7,11 @@
     "annualPrice": 100
   },
   "paymentGracePeriodDays": 7,
+  "onlinePaymentFee": {
+    "rate": 0.005,
+    "source": "864carson/RightHandyman src/services/payments/applicationFee.js (PAY-01)",
+    "note": "DrainBid's share of each payment a company's customers make online, on every plan. Stripe takes it from the payment into DrainBid's account; it comes out of what the company receives, not what the customer pays, and isn't returned on a refund. Stripe's own processing fees are separate. Charged only once payments run on each company's own Stripe account (launch.ownStripeAccount)."
+  },
   "plans": [
     {
       "key": "free_starter",

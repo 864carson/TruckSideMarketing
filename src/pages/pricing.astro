@@ -4,18 +4,22 @@ import Hero from '../components/Hero.astro';
 import PricingCards from '../components/PricingCards.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { launch } from '../config/site';
-import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat } from '../lib/plans';
+import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat, onlinePaymentFee } from '../lib/plans';
 
 const everyPlan = [
   'English and Spanish everywhere: crew app, office and customer pages',
   'Crew app that works with no signal',
   'Company website with a "Request a bid" form',
   'Two-way texting with customers',
+  ...(launch.ownTextingNumber ? ['Your own texting number, local or toll-free'] : []),
   'Price book and estimate templates',
   'E-signatures on estimates and bills',
   'Proof of insurance shown to customers',
+  ...(launch.ownStripeAccount ? ['Online payments straight to your own Stripe account'] : []),
   'Books export (CSV or Excel, with processor fees)',
   'Costs and margins hidden from crew members',
+  ...(launch.googleReviewRequests ? ['A Google review request texted at the end of every job'] : []),
+  ...(launch.dataExport ? ['Export all your data any time: spreadsheets, a full copy and your photos'] : []),
 ];
 
 const faqs = [
@@ -35,16 +39,53 @@ const faqs = [
     q: 'Can I add more people?',
     a: `Solo Founder includes 2 seats and Crew Pro 5. Add more for ${dollars(extraSeat.monthlyPrice)}/month each.`,
   },
-  {
-    q: 'How do card payments work?',
-    a: 'Your customers pay by card through Stripe. Stripe’s processing fees show on the Books export.',
-  },
+  ...(launch.dataExport
+    ? [
+        {
+          q: 'What if DrainBid isn’t for me?',
+          a: 'Download all your data from Settings › Company: spreadsheets of your customers, jobs, estimates, invoices and payments, a full copy of every record, and your photos. Your customer list imports into most other CRMs.',
+        },
+      ]
+    : []),
+  launch.ownStripeAccount
+    ? {
+        q: 'How do card payments work?',
+        a: `Your customers pay by card into your own Stripe account, and Stripe pays out to your bank. DrainBid keeps ${onlinePaymentFee} of each payment, on every plan. Stripe’s processing fees are separate. Both show on the Books export.`,
+      }
+    : {
+        q: 'How do card payments work?',
+        a: 'Your customers pay by card through Stripe. Stripe’s processing fees show on the Books export.',
+      },
+  ...(launch.ownStripeAccount
+    ? [
+        {
+          q: 'Can I use the Stripe account I already have?',
+          a: 'Yes. Connect it in Settings, or set up a new one there. The account stays yours, and you can disconnect it any time.',
+        },
+      ]
+    : []),
+  ...(launch.ownTextingNumber
+    ? [
+        {
+          q: 'Can I text customers from my own number?',
+          a: 'Yes, on every plan. In Settings › Texting number, pick a local number (needs your EIN) or a toll-free one. The phone carriers review it first, which usually takes a few days. Until they approve it, your texts come from DrainBid’s number with your company name. Calls to your number ring your phone.',
+        },
+      ]
+    : []),
   {
     q: 'Does it work with QuickBooks?',
     a: launch.quickbooksTwoWay
       ? 'Solo Founder posts payments and payout deposits to QuickBooks Online. Crew Pro adds two-way sync: customers, price book, invoices and payments kept the same in both apps.'
       : 'Solo Founder posts payments and payout deposits to QuickBooks Online. Every plan can export your books as CSV or Excel.',
   },
+  ...(launch.googleReviewRequests
+    ? [
+        {
+          q: 'Can DrainBid ask my customers for Google reviews?',
+          a: 'Yes, on every plan, Free Starter included. Add your Google review link in Settings and each customer gets one text asking for a review when you complete their job.',
+        },
+      ]
+    : []),
 ];
 ---
 
@@ -57,6 +98,9 @@ const faqs = [
   <section class="band band--white" id="plans" aria-label="Plans">
     <div class="container">
       <PricingCards />
+      {launch.ownStripeAccount && (
+        <p class="fee-note">Online payments on every plan: DrainBid keeps {onlinePaymentFee} of each payment your customers make. Stripe's processing fees are separate.</p>
+      )}
     </div>
   </section>
 
@@ -85,6 +129,11 @@ const faqs = [
 </Base>
 
 <style>
+  .fee-note {
+    margin: var(--db-space-xl) auto 0;
+    max-width: 60ch;
+    text-align: center;
+  }
   .faq dt {
     font-weight: 600;
     margin-top: var(--db-space-xl);

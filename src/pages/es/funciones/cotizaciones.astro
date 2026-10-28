@@ -1,0 +1,37 @@
+---
+/** Estimates in Spanish: the same sections as src/pages/features/estimates.astro. Keep the two in step. */
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureBlock from '../../../components/FeatureBlock.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+---
+
+<Base title="Software para cotizar drenajes" description="Cotice drenajes franceses y drenaje de patios desde su teléfono: cálculo de la zanja, cantidades de material con sus precios y la cotización enviada por mensaje con un toque.">
+  <Hero tone="light" eyebrow="Cotizaciones" screen="D3-03" secondary={{ href: '/es/precios', label: 'Vea los precios' }}>
+    <Fragment slot="headline">Cotizaciones en minutos, no en la noche</Fragment>
+    <Fragment slot="subhead">Pase de las medidas de la zanja a un enlace de cotización por mensaje antes de salir de la entrada.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Los cálculos los hace la app" screen="D3-04" plan="Free Starter">
+      <p>Ingrese el largo, la profundidad y el ancho de la zanja. DrainBid calcula el tubo, las toneladas de grava y la tela filtrante, redondeados a lo que usted pediría y con el precio de sus propios materiales.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Mida la caída con su teléfono" flip plan="Todos los planes">
+      <p>La mira para medir la pendiente usa la cámara y los sensores de movimiento del teléfono para medir la caída. La foto lleva la lectura grabada, así el propietario ve la caída por sí mismo.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Envíe la cotización con un toque" screen="D3-05">
+      <p>Enviar cotización le manda al cliente por mensaje un enlace a su cotización, en inglés o español. La lee, la firma y paga el depósito desde su teléfono.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Cotice bien también en la oficina" screen="D5-04" flip>
+      <p>Haga cotizaciones en el sitio de la oficina con su lista de precios y sus plantillas, con costo, recargo y margen en cada línea. "Lo que ve el cliente" muestra exactamente lo que recibirá, y se guarda cada revisión.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Seguimiento que se detiene solo" plan="Solo Founder">
+      <p>DrainBid envía un recordatorio por mensaje 48 horas y 5 días después de enviar una cotización. Los mensajes se detienen en cuanto el cliente aprueba, rechaza, paga o responde STOP.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Los trabajos chicos también pagan el viaje" flip plan="Solo Founder">
+      <p>Ponga un cargo mínimo, $350 por defecto, y las reparaciones pequeñas suben a ese monto automáticamente.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

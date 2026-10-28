@@ -1,0 +1,47 @@
+---
+/** Resources in Spanish: the same sections as src/pages/resources.astro. Keep the two in step. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+
+// Guides and help articles go here as they're written, in both languages.
+const resources = [
+  { href: '/es/recursos/calculadoras', title: 'Calculadoras de drenaje', text: 'Materiales para drenaje francés, pendiente de drenaje, y margen de ganancia y margen. Gratis, con los mismos cálculos que el cotizador de DrainBid.' },
+  { href: '/es/cambiarse', title: 'Cámbiese desde Jobber o Yardbook', text: 'Importe sus clientes y siga donde se quedó.' },
+  { href: '/es/funciones/todas', title: 'Todas las funciones de DrainBid', text: 'La lista completa, por app, con el plan desde el que está cada una.' },
+  { href: '/es/precios', title: 'Planes y precios', text: 'Lo que incluye cada plan y cuánto cuesta.' },
+];
+---
+
+<Base title="Recursos" description="Guías para contratistas de drenaje y jardinería que usan DrainBid.">
+  <Hero tone="light" eyebrow="Recursos" secondary={{ href: '/es/funciones', label: 'Vea las funciones' }}>
+    <Fragment slot="headline">Guías para empezar</Fragment>
+    <Fragment slot="subhead">Cómo configurar DrainBid, traer sus clientes y elegir el plan correcto.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <ul class="resource-list grid grid--3">
+        {resources.map((r) => (
+          <li class="card">
+            <h2><a href={r.href}>{r.title}</a></h2>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .resource-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .resource-list h2 {
+    font-size: 28px;
+  }
+</style>

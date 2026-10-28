@@ -6,21 +6,24 @@ Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketin
 
 | Folder | What's in it |
 |---|---|
-| `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 131 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
+| `brief/` | **product-brief.md** (what DrainBid is, the 4 pillars with their features, proof points) · **pricing-and-plans.md** (prices, seats, caps, features by plan) · **feature-list.md** (all 135 features by app and area) · **claims-and-compliance.md** (what not to claim, SMS/TCPA, legal pages) · **site-plan-and-app-links.md** (pages, which screenshots go where, sign-up/log-in links, SEO terms) |
 | `style-guide/` | The product style guide: voice, color, type, layout, components, marketing site patterns, print, with 14 reference images |
-| `brand/` | Logo (light, dark, black, white; SVG + PNG), the D mark, favicons and web manifest, iOS and Android app icons. See `brand/README.md` |
+| `brand/` | Logo (light, dark, black, white; SVG + PNG), the D mark, favicons and web manifest, iOS and Android app icons, the DrainBid Office theme and Word/PowerPoint/Excel templates. See `brand/README.md`. `brand/carson-labs/` is the parent company: logo, icons, Office theme and Word/PowerPoint/Excel templates (see its README) |
 | `design-tokens/` | `tokens.css` (the `--db-*` CSS variables the apps use), `base.css` (the web apps' base styles), and the token source (`src/`) |
-| `fonts/` | Barlow Condensed 400/600/700 (headlines) and Inter 400/600 (body), latin woff2, SIL Open Font License |
+| `fonts/` | Barlow Condensed 400/600/700 (headlines) and Inter 400/600 (body), latin woff2, SIL Open Font License. `fonts/desktop/` has TTF/OTF installs for the Office templates |
 | `screenshots/` | 58 real product screens on sample data (phone and desktop; the newest are the customer schedule updates screens). **INDEX.md** says what each shows, which to use where, and which not to publish |
 | `data/` | `plans.json`, `plan-features.json`, `features.json` (generated from the app's code) and the original feature inventory spreadsheet (from Oct 12, before #200, #209 and #211: use `features.json` for current plans) |
 | `CLAUDE.md` | Guidance for Claude (and people) working on the site. Put this kit in the new repo as `kit/` and move `CLAUDE.md` to the repo root; it refers to `kit/...` paths |
 
 ## What changed in this version
 
-- **Customer schedule updates (PR #211).** From the deposit to the first day, the homeowner gets a booking confirmation (every plan), "still on the schedule" texts, a site-prep checklist a week before, a 48-hour confirmation with the time and weather, and the crew's "On my way" text with an ETA (Solo Founder). Added to the product brief (pillar 3), pricing, the feature list (4 new features, 131 in all), the site plan, and claims-and-compliance (how to describe it: not "live tracking", weather is US only). Three new admin screenshots.
+- **Emergency call-outs (RightHandyman PRs #223 and #224, Crew Pro).** When an emergency pulls a crew off its route, two taps on the crew app's Today screen move that crew's remaining stops to the front of the next workday and text those customers the company's own emergency message; finished stops stay. New plan feature `emergency_callouts` (Crew Pro) in `data/plan-features.json`, F136 and F137 in `data/features.json` and the feature list (137 in all), the product brief (pillar 3, proof point: 2 taps, flow D10), pricing, the site plan, and claims-and-compliance (how to describe it). New screens `product-flows/D10-01.png`, `D10-02.png` and `product-flows-es/D10-01.png`.
+- **Export your data (RightHandyman PR #220).** The owner can download everything the company has as one .zip (Settings › Company), on every plan: the easy way out that makes trying DrainBid safe. Added as F135 to `data/features.json` and the feature list, to the product brief, to claims-and-compliance (how to describe it), and two new screens in English and Spanish (`admin-export-data.png` desktop and `admin-export-data-phone.png`, Spanish in `admin-es/`), in DrainBid's own colors.
+- **Google review requests (RightHandyman branch `ccr-fd15399f-v449lm`, 2026-10-19).** At the end of every project the customer gets one text with the company's Google review link, on every plan. Added to the product brief (pillar 2), pricing (Free Starter, so every plan), the feature list (3 new features, 134 in all), the site plan, and claims-and-compliance (no review gating or incentives, no promised results). Two new admin screenshots, in English and Spanish (`admin-review-request-sent.png`, `admin-review-request-settings.png`).
 
 ### Earlier
 
+- **Customer schedule updates (PR #211).** From the deposit to the first day, the homeowner gets a booking confirmation (every plan), "still on the schedule" texts, a site-prep checklist a week before, a 48-hour confirmation with the time and weather, and the crew's "On my way" text with an ETA (Solo Founder). Added to the product brief (pillar 3), pricing, the feature list (4 new features, 131 in all), the site plan, and claims-and-compliance (how to describe it: not "live tracking", weather is US only). Three new admin screenshots.
 - QuickBooks two-way sync is built (Crew Pro). It's off the "don't claim" list, and the kit says how to describe it accurately. Plans, features and the data files are regenerated (no feature is "not built" any more). There's a new screenshot of its settings card.
 
 ## Colors
@@ -33,10 +36,12 @@ UT Orange #FF8200 (actions) · Dark Slate #1C242B · Night Slate #121826 · Off-
 2. When the iOS and Android apps will be in the stores (no badges until then).
 3. Privacy policy, terms and SMS terms text (none exist yet).
 4. Customer quotes and photos for the proof band (none yet; don't invent them).
-5. Screenshots in DrainBid's own colors: the sample company in these uses its own brown brand color.
+5. ~~Screenshots in DrainBid's own colors~~: done. The product-flow screens were re-run with `--no-branding` (all but the homeowner pages, the company website and S1-05, which show the white-label branding on purpose).
 6. When to headline QuickBooks two-way sync (Crew Pro). It's merged (PR #209); wait until it's deployed and run once against a real QuickBooks sandbox company. `brief/claims-and-compliance.md` says how to describe it.
 7. When to headline customer schedule updates. Built (PR #211); wait until it's merged and deployed. Good candidate for a home page block: "No more 'when are you coming?' calls."
+8. When to headline Google review requests. Built on the RightHandyman branch `ccr-fd15399f-v449lm`; wait until it's merged and deployed. Screenshots of its settings card and the job page's Review request card are in `screenshots/` and `screenshots/admin-es/`.
+9. When to headline Export your data. Built in RightHandyman PR #220; wait until it's merged and deployed (`launch.dataExport`).
 
 ## Keeping it current
 
-Pricing and features change in the app repo. To refresh: `src/config/subscriptionTiers.js` (prices), `src/lib/billing/featureGating.js` (which plan has what), `src/config/featureInventory.js` (the feature list), `assets/brand/`, `docs/style-guide/`, `packages/theme/`, and `node clickthrough/run.js` for new screenshots (`clickthrough/output/screens/`). DrainBid staff can also move features between plans on the admin site (Platform › Plan features), so check there before changing the pricing page.
+Pricing and features change in the app repo. To refresh: `src/config/subscriptionTiers.js` (prices), `src/lib/billing/featureGating.js` (which plan has what), `src/config/featureInventory.js` (the feature list), `assets/brand/`, `docs/style-guide/`, `packages/theme/`, and `node clickthrough/run.js` for new screenshots (`clickthrough/output/screens/`; add `--spanish` for the same screens in Spanish in `screens-es/`, which go in `screenshots/product-flows-es/`). DrainBid staff can also move features between plans on the admin site (Platform › Plan features), so check there before changing the pricing page.

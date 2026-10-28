@@ -1,0 +1,46 @@
+{
+  "color": {
+    "steelBlue": "#1E5A8A",
+    "deepSteel": "#17324D",
+    "paleBlue": "#DCEBF7",
+    "slate": "#1C242B",
+    "offWhite": "#F4F6F8",
+    "steel500": "#5B6470",
+    "steel300": "#9AA4AF",
+    "steel200": "#D5DAE0",
+    "white": "#FFFFFF"
+  },
+  "role": {
+    "background": "#FFFFFF",
+    "backgroundTint": "#F4F6F8",
+    "text": "#1C242B",
+    "textMuted": "#5B6470",
+    "border": "#D5DAE0",
+    "accent": "#1E5A8A",
+    "accentSoft": "#DCEBF7",
+    "link": "#1E5A8A",
+    "focus": "#1E5A8A",
+    "onAccent": "#FFFFFF",
+    "chrome": "#F4F6F8",
+    "onChrome": "#1C242B",
+    "chromeBorder": "#D5DAE0"
+  },
+  "font": {
+    "display": "\"Barlow Condensed\", \"Arial Narrow\", sans-serif",
+    "body": "\"Inter\", -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+  },
+  "office": {
+    "dk1": "#1C242B",
+    "lt1": "#FFFFFF",
+    "dk2": "#17324D",
+    "lt2": "#F4F6F8",
+    "accent1": "#1E5A8A",
+    "accent2": "#5B6470",
+    "accent3": "#9AA4AF",
+    "accent4": "#17324D",
+    "accent5": "#D5DAE0",
+    "accent6": "#DCEBF7",
+    "hlink": "#1E5A8A",
+    "folHlink": "#5B6470"
+  }
+}

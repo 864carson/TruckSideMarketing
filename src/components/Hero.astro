@@ -6,6 +6,7 @@
 import Screenshot from './Screenshot.astro';
 import { links } from '../config/site';
 import type { ScreenId } from '../lib/screens';
+import { langFromPath, t } from '../i18n';
 
 interface Props {
   /** Dark Slate for the home page; Off-White for inner pages. */
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const { tone = 'dark', eyebrow, screen, secondary } = Astro.props;
+const s = t(langFromPath(Astro.url.pathname));
 ---
 
 <section class:list={['band', 'hero', { 'band--dark': tone === 'dark' }]}>
@@ -25,7 +27,7 @@ const { tone = 'dark', eyebrow, screen, secondary } = Astro.props;
       <h1><slot name="headline" /></h1>
       <p class="hero__sub"><slot name="subhead" /></p>
       <div class="actions">
-        <a class="button button--primary button--large" href={links.signup}>Start free</a>
+        <a class="button button--primary button--large" href={links.signup} data-cta="hero">{s.startFree}</a>
         {secondary && <a class="text-link" href={secondary.href}>{secondary.label} <span aria-hidden="true">→</span></a>}
       </div>
       <slot name="note" />

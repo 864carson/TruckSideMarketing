@@ -1,0 +1,67 @@
+---
+/** The slope calculator in Spanish: the same sections as src/pages/resources/calculators/slope.astro. Keep the two in step. */
+import Base from '../../../../layouts/Base.astro';
+import Hero from '../../../../components/Hero.astro';
+import FeatureBlock from '../../../../components/FeatureBlock.astro';
+import FinalCta from '../../../../components/FinalCta.astro';
+import SlopeCalculator from '../../../../components/calculators/SlopeCalculator.astro';
+import CalculatorList from '../../../../components/calculators/CalculatorList.astro';
+---
+
+<Base title="Calculadora de pendiente de drenaje" description="Calculadora gratis de pendiente de drenaje: ingrese el largo del tramo y la caída y obtenga las pulgadas cada 10 pies, el porcentaje de pendiente y si el tubo drena por gravedad.">
+  <Hero tone="light" eyebrow="Calculadoras" secondary={{ href: '/es/recursos/calculadoras', label: 'Todas las calculadoras' }}>
+    <Fragment slot="headline">Calculadora de pendiente de drenaje</Fragment>
+    <Fragment slot="subhead">Ingrese el largo del tramo y la caída. Vea las pulgadas cada 10 pies y si el drenaje por gravedad funciona.</Fragment>
+  </Hero>
+
+  <section class="band band--white">
+    <div class="container">
+      <SlopeCalculator />
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="prose how">
+      <h2>Cuánta caída necesita un drenaje</h2>
+      <ul>
+        <li><strong>Menos de 1 pulg. cada 10 pies:</strong> pendiente insuficiente. Planee una bomba de sumidero o un corte más profundo.</li>
+        <li><strong>De 1 a 2 pulg. cada 10 pies:</strong> pendiente de drenaje normal.</li>
+        <li><strong>Más de 2 pulg. cada 10 pies:</strong> flujo por gravedad óptimo.</li>
+      </ul>
+      <p>Las pulgadas cada 10 pies son la caída total dividida entre el largo del tramo, por 10. Una pulgada cada 10 pies es una pendiente de cerca de 0.83%, o 1/10 pulg. por pie.</p>
+      <p>Si su tubo necesita más de 1 pulg. cada 10 pies, cambie "Pendiente que necesita el tubo". La segunda indicación y el recuadro "Caída que necesita el tubo" revisan el tramo con esa pendiente. Agregue la profundidad al inicio para ver qué tan profunda queda la zanja en la salida cuando el terreno baja menos de lo que necesita el tubo. Las dos profundidades se miden desde el suelo en ese extremo, así que cuando el terreno baja lo suficiente son iguales, y el fondo de la zanja baja tanto como el terreno.</p>
+
+      <h3>Ejemplo: el terreno baja lo suficiente</h3>
+      <p>Un tramo de 25 pies que baja 8 pulg. tiene 3.2 pulg. cada 10 pies, una pendiente óptima. Para 3 pulg. cada 10 pies el tubo necesita 7.5 pulg. de caída, y el terreno le da 8. Excave 7 pulg. al inicio y 7 pulg. en la salida: la zanja sigue el terreno y su fondo igual baja 8 pulg.</p>
+
+      <h3>Ejemplo: al terreno le falta caída</h3>
+      <p>Un tramo de 60 pies que baja 9 pulg. tiene 1.5 pulg. cada 10 pies, una pendiente normal. Para 2 pulg. cada 10 pies el tubo necesita 12 pulg. de caída, 3 pulg. más de lo que le da el terreno. Excave 18 pulg. al inicio y 21 pulg. en la salida, para que el fondo baje las 12 pulg. completas.</p>
+    </section>
+
+    <FeatureBlock title="Mida la caída con su teléfono" plan="Todos los planes">
+      <p>El nivel de la app de la cuadrilla de DrainBid usa la cámara y los sensores de movimiento del teléfono para medir la caída del terreno, con una insignia de aprobado o no aprobado. Donde falta caída, el cálculo de materiales hace la zanja más profunda por usted.</p>
+      <p>La foto lleva la lectura impresa, así que el dueño de la casa ve la caída por sí mismo.</p>
+      <p><a class="text-link" href="/es/funciones/cotizaciones">Vea las cotizaciones <span aria-hidden="true">→</span></a></p>
+    </FeatureBlock>
+
+    <section class="more">
+      <h2>Más calculadoras</h2>
+      <CalculatorList except="slope" level="h3" />
+    </section>
+  </div>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .how {
+    padding-top: var(--section-y);
+  }
+  .how h2 {
+    margin-top: 0;
+  }
+  .more {
+    padding: var(--db-space-xxxl) 0 var(--section-y);
+    border-top: 1px solid var(--db-border);
+  }
+</style>

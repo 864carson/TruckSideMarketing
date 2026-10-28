@@ -1,6 +1,6 @@
 {
-  "generatedFrom": "864carson/RightHandyman (branch with PR #211, customer schedule updates), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
-  "generatedAt": "2026-10-16",
+  "generatedFrom": "864carson/RightHandyman (PR #224, emergency call-outs on Crew Pro), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
+  "generatedAt": "2026-10-21",
   "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
   "planFeatures": [
     {
@@ -56,6 +56,15 @@
       "planKey": "free_starter",
       "built": true,
       "checkedByApp": true
+    },
+    {
+      "key": "google_review_requests",
+      "name": "Automatic Google review requests",
+      "description": "Text the customer a link to your Google review page at the end of every project (turned on in Settings with your review link).",
+      "plan": "Free Starter",
+      "planKey": "free_starter",
+      "built": true,
+      "checkedByApp": false
     },
     {
       "key": "multi_seat_access",
@@ -214,6 +223,15 @@
       "key": "rate_audit",
       "name": "Rate audit & unprofitable customer reports",
       "description": "Which recurring accounts earn under your hourly target, and what to reprice or drop.",
+      "plan": "Crew Pro",
+      "planKey": "growth_crew",
+      "built": true,
+      "checkedByApp": true
+    },
+    {
+      "key": "emergency_callouts",
+      "name": "Emergency call-outs",
+      "description": "Clear the rest of one crew's day in two taps when an emergency pulls it off the route, and text those customers your own emergency message.",
       "plan": "Crew Pro",
       "planKey": "growth_crew",
       "built": true,

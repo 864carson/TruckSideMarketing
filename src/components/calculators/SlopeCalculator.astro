@@ -1,0 +1,123 @@
+---
+/**
+ * Drainage slope calculator: a run's length and fall in; inches per 10 feet with the app's
+ * pass/fail classes (EST-05a), grade, and the fall and trench depth the pipe needs. The app's
+ * class always uses its fixed 1 and 2 in cut-offs; a second badge judges the fall against the
+ * slope the user says the pipe needs, and the needed fall and outlet depth are tiles, so both
+ * of those fields visibly change the results.
+ */
+import Field from './Field.astro';
+import { langFromPath } from '../../i18n';
+import { calculatorStrings } from '../../i18n/calculators';
+import { SLOPE_THRESHOLDS } from '../../lib/calculators/takeoff';
+
+const lang = langFromPath(Astro.url.pathname);
+const s = calculatorStrings[lang];
+const sl = s.slope;
+---
+
+<div class="calc" data-calc="slope">
+  <form class="calc__form" onsubmit="return false" aria-label={s.list.cards.slope.title}>
+    <div class="calc__row calc__row--2">
+      <Field name="length" label={sl.length} unit={s.ft} unitLabel={s.feet} placeholder="60" />
+      <Field name="fall" label={sl.fall} unit={s.in} unitLabel={s.inches} hint={sl.fallHint} placeholder="9" />
+    </div>
+    <div class="calc__row calc__row--2">
+      <Field name="target" label={sl.target} unit={sl.targetUnit} hint={sl.targetHint} value={SLOPE_THRESHOLDS.minimum} />
+      <Field name="headDepth" label={sl.headDepth} unit={s.in} unitLabel={s.inches} hint={sl.headDepthHint} />
+    </div>
+  </form>
+
+  <section class="calc__results" aria-labelledby="calc-results-title">
+    <h2 id="calc-results-title">{s.results}</h2>
+    <noscript><p class="calc__message">{s.noscript}</p></noscript>
+    <div aria-live="polite">
+      <p class="calc__message" data-out="message">{sl.enter}</p>
+      <div data-out="totals" hidden>
+        <div class="status" data-out="status">
+          <strong data-out="statusLabel"></strong>
+          <p data-out="statusAdvice"></p>
+        </div>
+        <div class="status" data-out="target">
+          <strong data-out="targetLabel"></strong>
+          <p data-out="needed"></p>
+        </div>
+        <dl class="tiles">
+          <div class="tile"><dt>{sl.perTen}</dt><dd data-out="perTen"></dd></div>
+          <div class="tile"><dt>{sl.grade}</dt><dd><span data-out="grade"></span><small>%</small></dd></div>
+          <div class="tile"><dt>{sl.perFoot}</dt><dd><span data-out="perFoot"></span> <small>{s.in}</small></dd></div>
+          <div class="tile"><dt>{sl.angle}</dt><dd><span data-out="angle"></span><small>°</small></dd></div>
+          <div class="tile"><dt>{sl.fallNeeded}</dt><dd><span data-out="fallNeeded"></span> <small>{s.in}</small></dd></div>
+          <div class="tile" data-out="outletTile" hidden><dt>{sl.outletDepth}</dt><dd><span data-out="outletDepth"></span> <small>{s.in}</small></dd></div>
+        </dl>
+        <p data-out="trench" hidden></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { bind, formatters, live, strings } from '../../lib/calculators/client';
+  import { calculateTrenchProfile, fallNeeded, slopeFromFall } from '../../lib/calculators/takeoff';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-calc="slope"]')) {
+    const ui = bind(root);
+    const s = strings();
+    const sl = s.slope;
+    const f = formatters(ui.lang);
+
+    const update = () => {
+      const length = ui.value('length');
+      const fall = ui.value('fall');
+      const targetValue = ui.value('target');
+      const target = targetValue !== null && targetValue > 0 ? targetValue : 1;
+      const head = ui.value('headDepth');
+
+      let message: string | null = null;
+      if (length === null || fall === null) message = sl.enter;
+      else if (length <= 0 || fall < 0) message = sl.mustBePositive;
+      else if (length > 5000 || fall > 1200) message = sl.tooBig;
+
+      ui.set('message', message ?? '');
+      ui.show('message', message !== null);
+      ui.show('totals', message === null);
+      if (message !== null) return;
+
+      const slope = slopeFromFall(length!, fall!);
+      const passes = slope.status !== 'insufficient';
+      ui.out('status').className = `status ${passes ? 'status--pass' : 'status--fail'}`;
+      ui.set('statusLabel', sl.industryRating[slope.status]);
+      ui.set('statusAdvice', s.slopeAdvice[slope.status]);
+      ui.set('perTen', f.fixed(slope.dropPer10Ft, 1));
+      ui.set('grade', f.num(slope.percent, 2));
+      ui.set('perFoot', f.num(slope.inPerFt, 2));
+      ui.set('angle', f.num(slope.degrees, 2));
+
+      // Judged against the slope the pipe needs, not the app's fixed classes above.
+      const needed = fallNeeded(length!, target);
+      const more = needed - fall!;
+      const met = more <= 0.05;
+      ui.out('target').className = `status ${met ? 'status--pass' : 'status--fail'}`;
+      ui.set('targetLabel', met ? sl.targetMet(f.num(target, 2)) : sl.targetShort(f.num(target, 2)));
+      ui.set('needed', `${sl.needed(f.num(target, 2), f.num(length!, 1), f.num(needed, 1))} ${met ? sl.enough : sl.short(f.num(more, 1))}`);
+      ui.set('fallNeeded', f.num(needed, 1));
+
+      const hasHead = head !== null && head > 0;
+      ui.show('trench', hasHead);
+      ui.show('outletTile', hasHead);
+      if (hasHead) {
+        const profile = calculateTrenchProfile(length!, head!, slope.dropPer10FtExact, target)!;
+        const outlet = met ? head! : profile.display.dischargeDepthIn;
+        ui.set('outletDepth', f.num(outlet, 1));
+        // Depths are below the ground at each end, so the floor drops the ground's fall plus any added depth.
+        const floorDrop = fall! + (outlet - head!);
+        const dig = met
+          ? sl.trenchFollows(f.num(head!, 1))
+          : sl.trench(f.num(head!, 1), f.num(outlet), f.num(profile.display.addedDepthIn), f.num(target, 2));
+        ui.set('trench', `${dig} ${sl.floorDrop(f.num(floorDrop, 1))}`);
+      }
+    };
+
+    live(root, update);
+  }
+</script>
