@@ -31,6 +31,34 @@ Needs Node 22+. Copy `.env.example` to `.env` to set the domains.
 | `src/i18n/` | Spanish: the shared components' strings, which pages have a Spanish version, and the plan features and every feature (`features.es.ts`) in Spanish |
 | `public/` | Favicons and the web manifest, copied from `kit/brand/icons/web` |
 
+## Deploy (Cloudflare Pages)
+
+The site is static, so Cloudflare Pages serves `dist/` directly. No adapter or server is needed.
+
+One-time setup, in the Cloudflare dashboard:
+
+1. **Workers & Pages > Create > Pages > Connect to Git**, and pick `864carson/DrainBidMarketing`.
+2. Build settings:
+   - Framework preset: Astro
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Production branch: `main`
+3. **Settings > Variables and Secrets**, for both Production and Preview:
+   - `PUBLIC_SITE_URL`: the site's own URL, e.g. `https://drainbid.com`
+   - `PUBLIC_APP_URL`: the admin site, e.g. `https://admin.drainbid.com`
+   - `PUBLIC_PLAUSIBLE_SCRIPT_URL`: optional, Production only (see Analytics)
+
+   Both default to those placeholders when unset. Node comes from `.node-version` (22).
+4. When the domain is bought: **Custom domains > Set up a domain**. If the domain is on Cloudflare, it adds the DNS record itself. Then set `PUBLIC_SITE_URL` to it and redeploy.
+
+After that:
+
+- Every push to `main` deploys to production.
+- Every pull request gets a preview link, posted on the pull request by Cloudflare. Preview links aren't indexed by search engines.
+- Missing pages get `404.html` (from `src/pages/404.astro`). Pages serves it automatically.
+- `public/_headers` sets response headers: long caching for `_astro/`, and `noindex` on the `*.pages.dev` address so only the real domain shows up in search.
+- The **Build** GitHub Action (`.github/workflows/build.yml`) runs `npm run build`, which includes `astro check`, on every pull request, so a broken page shows up before merge.
+
 ## Launch switches
 
 `launch` in `src/config/site.ts` keeps these off the site until they can be claimed (`kit/brief/claims-and-compliance.md`):
@@ -87,5 +115,5 @@ Plausible ignores `localhost`, so `npm run dev` doesn't count. Sign-ups themselv
 - Production domains (`PUBLIC_SITE_URL`, `PUBLIC_APP_URL`). The defaults are placeholders.
 - Legal details: contact email, mailing address, governing-law state, court venue and retention period, in `src/legal/details.ts` and the app's `src/legal/details.js`. Until they're filled in, the legal pages show `[TBD: ...]`, say they're a draft, and stay noindex and out of the sitemap; filling in the last one publishes them. The Spanish legal pages (`/es/legal/...`) stay placeholders, noindex and out of the sitemap until legal supplies its own translation. Have a lawyer review the text before launch.
 - A Spanish speaker's review of the Spanish copy.
-- Hosting and deploy.
+- Connect the repo to Cloudflare Pages (see Deploy above), then add the custom domain once it's bought.
 - A Plausible account and `PUBLIC_PLAUSIBLE_SCRIPT_URL` (see Analytics).
