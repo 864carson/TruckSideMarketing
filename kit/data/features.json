@@ -1,8 +1,8 @@
 {
   "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
-  "generatedAt": "2026-10-19",
-  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21. F139 (Your own texting number) added from RightHandyman PR #231, 2026-10-24.",
-  "count": 139,
+  "generatedAt": "2026-10-29",
+  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21. F139 (Your own texting number) added from RightHandyman PR #231, 2026-10-24. Trades (RightHandyman #253-#255), 2026-10-29: F001, F006, F031, F046 and F047 reworded, F140 (landscaping & hardscape calculators) and F141 (price book quote) added; the app's inventory got F139 to match in #256.",
+  "count": 141,
   "features": [
     {
       "id": "F001",
@@ -10,7 +10,7 @@
       "area": "Account & sign-in",
       "name": "Self-serve company sign-up",
       "feature": null,
-      "description": "Name your company, pick a company ID and sign in with Google or GitHub; the account starts on Free Starter.",
+      "description": "Name your company, pick a company ID and the work you do (drainage, landscaping, hardscape, irrigation), and sign in with Google or GitHub; the account starts on Free Starter.",
       "plan": "All plans",
       "built": true
     },
@@ -60,7 +60,7 @@
       "area": "Settings",
       "name": "Company settings",
       "feature": null,
-      "description": "Company name, alert phone for business texts, estimate validity (days), logo URL and contract terms.",
+      "description": "Company name, the work you do, alert phone for business texts, estimate validity (days), logo URL and contract terms.",
       "plan": "All plans",
       "built": true
     },
@@ -320,7 +320,7 @@
       "area": "Jobs",
       "name": "Create / edit job",
       "feature": null,
-      "description": "Customer, title, site/property, description, fixed price or time & materials, crew hours per visit, type of work, 811 locate required, weather sensitive, crew notes.",
+      "description": "Customer, title, site/property, description, fixed price or time & materials, crew hours per visit, type of work, 811 locate required (off by default for recurring maintenance), weather sensitive, crew notes.",
       "plan": "All plans",
       "built": true
     },
@@ -470,7 +470,7 @@
       "area": "Estimating",
       "name": "Contract terms",
       "feature": null,
-      "description": "Standard terms (access, buried utilities, site conditions, warranty) on every estimate; replace with your own.",
+      "description": "Standard terms (access, buried utilities, site conditions, warranty) on every estimate, plus a term for each kind of work you do (plant care, pavers and block, irrigation systems); replace with your own.",
       "plan": "All plans",
       "built": true
     },
@@ -480,7 +480,7 @@
       "area": "Price book",
       "name": "Price book items",
       "feature": null,
-      "description": "Searchable catalog with cost, markup and customer price; add, edit, hide items; starter set of ~15 items.",
+      "description": "Searchable catalog with cost, markup and customer price; add, edit, hide items; starter items and templates for each kind of work you do.",
       "plan": "All plans",
       "built": true
     },
@@ -1391,6 +1391,26 @@
       "name": "Your own texting number",
       "feature": null,
       "description": "Settings > Texting number: get a local number (needs the company's EIN) or a toll-free one for customer texts. DrainBid registers it with the phone carriers; until they approve it, texts come from DrainBid's number with the company name. Replies come straight to the company, and calls to the number ring its alert phone. US only.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F140",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Landscaping & hardscape calculators",
+      "feature": null,
+      "description": "Measure on the price book quote: mulch, soil or rock by area and depth; sod pallets; seed; plants by spacing; edging; pavers with base and bedding sand; retaining wall block and caps. Quantities round up to what you order and go on the estimate as your price book items; works with no signal.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F141",
+      "app": "Crew app",
+      "area": "Estimating",
+      "name": "Price book quote (any trade)",
+      "feature": null,
+      "description": "New Estimate offers the drainage takeoff or a quote from the price book: start from a template for the work you do, add items, set quantities and a labor price; works with no signal. Companies that don't do drainage go straight to it.",
       "plan": "All plans",
       "built": true
     }
