@@ -81,6 +81,13 @@ export const featurePages: NavLink[] = [
   { href: '/features/reports', label: 'Reports', es: 'Reportes' },
 ];
 
+/** Pages for each trade, listed under Features (its overview and the header's current page) and in the footer. */
+export const tradePages: NavLink[] = [
+  { href: '/landscaping', label: 'Landscaping', es: 'Jardinería' },
+  { href: '/hardscape', label: 'Hardscape', es: 'Paisajismo duro' },
+  { href: '/irrigation', label: 'Irrigation', es: 'Riego' },
+];
+
 export const mainNav: NavLink[] = [
   { href: '/features', label: 'Features', es: 'Funciones' },
   { href: '/pricing', label: 'Pricing', es: 'Precios' },
@@ -92,9 +99,7 @@ export const footerNav = {
   product: [
     ...featurePages,
     { href: '/features/all', label: 'Every feature', es: 'Todas las funciones' },
-    { href: '/landscaping', label: 'Landscaping', es: 'Jardinería' },
-    { href: '/hardscape', label: 'Hardscape', es: 'Paisajismo duro' },
-    { href: '/irrigation', label: 'Irrigation', es: 'Riego' },
+    ...tradePages,
     { href: '/pricing', label: 'Pricing', es: 'Precios' },
   ],
   company: [

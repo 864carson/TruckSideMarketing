@@ -3,7 +3,7 @@
 import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import FinalCta from '../../../components/FinalCta.astro';
-import { featurePages } from '../../../config/site';
+import { featurePages, tradePages } from '../../../config/site';
 import { features } from '../../../lib/plans';
 import { localizeLink } from '../../../i18n';
 
@@ -15,6 +15,12 @@ const blurbs: Record<string, string> = {
   '/features/reports': '$/h en cada trabajo, costeo del trabajo y qué clientes conviene subir de precio.',
 };
 const pages = featurePages.map((p) => ({ ...localizeLink(p, 'es'), blurb: blurbs[p.href] }));
+const tradeBlurbs: Record<string, string> = {
+  '/landscaping': 'Plantillas de mantillo y corte de césped, calculadoras para jardineras, pasto y semilla, y temporadas prepagadas.',
+  '/hardscape': 'Adoquines, base, arena, bloques y remates con sus medidas, y cobro por avance.',
+  '/irrigation': 'La plantilla de zona de riego, piezas de riego en su lista de precios y reparaciones chicas que sí pagan.',
+};
+const trades = tradePages.map((p) => ({ ...localizeLink(p, 'es'), blurb: tradeBlurbs[p.href] }));
 ---
 
 <Base title="Funciones" description="Todo lo que DrainBid hace por los contratistas de drenaje y jardinería: cotizaciones, pagos, agenda, la app de la cuadrilla y reportes de rentabilidad.">
@@ -33,6 +39,15 @@ const pages = featurePages.map((p) => ({ ...localizeLink(p, 'es'), blurb: blurbs
           </li>
         ))}
       </ul>
+      <h2 class="trade-title">Por oficio</h2>
+      <ul class="feature-index feature-index--trades grid grid--3">
+        {trades.map((p) => (
+          <li class="card">
+            <h3><a href={p.href}>{p.label}</a></h3>
+            <p>{p.blurb}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -45,14 +60,20 @@ const pages = featurePages.map((p) => ({ ...localizeLink(p, 'es'), blurb: blurbs
     padding: 0;
     margin: 0;
   }
-  .feature-index h2 {
+  .feature-index h2,
+  .feature-index h3 {
     font-size: 32px;
   }
-  .feature-index h2 a {
+  .trade-title {
+    margin: var(--db-space-xxxl) 0 var(--db-space-xl);
+  }
+  .feature-index h2 a,
+  .feature-index h3 a {
     color: var(--db-text);
     text-decoration: none;
   }
-  .feature-index h2 a:hover {
+  .feature-index h2 a:hover,
+  .feature-index h3 a:hover {
     color: var(--db-link);
     text-decoration: underline;
   }
