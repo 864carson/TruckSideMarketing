@@ -3,8 +3,11 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import PricingCards from '../components/PricingCards.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { launch } from '../config/site';
+import { launch, tradePages } from '../config/site';
 import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat, onlinePaymentFee } from '../lib/plans';
+import { localizeLink } from '../i18n';
+
+const tradeLinks = tradePages.map((p) => localizeLink(p, 'en'));
 
 const everyPlan = [
   'English and Spanish everywhere: crew app, office and customer pages',
@@ -12,7 +15,8 @@ const everyPlan = [
   'Company website with a "Request a bid" form',
   'Two-way texting with customers',
   ...(launch.ownTextingNumber ? ['Your own texting number, local or toll-free'] : []),
-  'Price book and estimate templates',
+  'A starter price book and estimate templates for your trade: drainage, landscaping, hardscape or irrigation',
+  'Landscaping and hardscape calculators in the crew app',
   'E-signatures on estimates and bills',
   'Proof of insurance shown to customers',
   ...(launch.ownStripeAccount ? ['Online payments straight to your own Stripe account'] : []),
@@ -22,7 +26,12 @@ const everyPlan = [
   ...(launch.dataExport ? ['Export all your data any time: spreadsheets, a full copy and your photos'] : []),
 ];
 
-const faqs = [
+const faqs: { q: string; a: string; links?: { href: string; label: string; hreflang?: string }[] }[] = [
+  {
+    q: 'Does it work for landscaping, hardscape and irrigation?',
+    a: 'Yes. The starter price book, templates and calculators for each trade are on every plan, Free Starter included. See how it works for:',
+    links: tradeLinks,
+  },
   {
     q: 'How do I buy a paid plan?',
     a: 'Sign up free first. Paid plans are bought inside the app, in Settings › Plan & billing.',
@@ -117,7 +126,14 @@ const faqs = [
           {faqs.map((f) => (
             <>
               <dt>{f.q}</dt>
-              <dd>{f.a}</dd>
+              <dd>
+                {f.a}
+                {f.links && (
+                  <ul class="faq-links">
+                    {f.links.map((l) => <li><a href={l.href} hreflang={l.hreflang}>{l.label}</a></li>)}
+                  </ul>
+                )}
+              </dd>
             </>
           ))}
         </dl>
@@ -140,5 +156,13 @@ const faqs = [
   }
   .faq dd {
     margin: var(--db-space-xs) 0 0;
+  }
+  .faq-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--db-space-xs) var(--db-space-lg);
+    list-style: none;
+    margin: var(--db-space-xs) 0 0;
+    padding: 0;
   }
 </style>
