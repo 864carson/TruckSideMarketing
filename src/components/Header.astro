@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { links, mainNav } from '../config/site';
+import { links, mainNav, tradePages } from '../config/site';
 import { langFromPath, localizeLink, normalizePath, pageInEachLang, t } from '../i18n';
 
 const path = normalizePath(Astro.url.pathname);
@@ -8,7 +8,10 @@ const lang = langFromPath(path);
 const s = t(lang);
 const home = lang === 'es' ? '/es' : '/';
 const nav = mainNav.map((item) => localizeLink(item, lang));
-const current = (href: string) => path === href || path.startsWith(`${href}/`);
+// The trade pages sit at the top level but belong to Features, so Features stays current on them.
+const tradePaths = tradePages.map((p) => localizeLink(p, lang).href);
+const featuresHref = localizeLink(mainNav[0], lang).href;
+const current = (href: string) => path === href || path.startsWith(`${href}/`) || (href === featuresHref && tradePaths.includes(path));
 
 // The language switch goes to this page in the other language, or that language's home page.
 const other = lang === 'es' ? 'en' : 'es';
