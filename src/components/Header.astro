@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { links, mainNav, tradePages } from '../config/site';
+import { featurePages, links, mainNav, tradePages } from '../config/site';
 import { langFromPath, localizeLink, normalizePath, pageInEachLang, t } from '../i18n';
 
 const path = normalizePath(Astro.url.pathname);
@@ -13,6 +13,14 @@ const tradePaths = tradePages.map((p) => localizeLink(p, lang).href);
 const featuresHref = localizeLink(mainNav[0], lang).href;
 const current = (href: string) => path === href || path.startsWith(`${href}/`) || (href === featuresHref && tradePaths.includes(path));
 
+// Features opens a menu: its pages, then the trade pages. The rest of the nav stays plain links.
+const featureLinks = [{ href: '/features', label: 'Overview', es: 'Resumen' }, ...featurePages, { href: '/features/all', label: 'Every feature', es: 'Todas las funciones' }].map((l) =>
+  localizeLink(l, lang)
+);
+const tradeLinks = tradePages.map((l) => localizeLink(l, lang));
+const features = nav[0];
+const rest = nav.slice(1);
+
 // The language switch goes to this page in the other language, or that language's home page.
 const other = lang === 'es' ? 'en' : 'es';
 const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/');
@@ -24,7 +32,26 @@ const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/
 
     <nav aria-label={s.navLabel} class="site-nav site-nav--wide">
       <ul>
-        {nav.map((item) => (
+        <li class="nav-drop-item">
+          <details class="nav-drop" data-nav-drop>
+            <summary class:list={{ 'is-current': current(features.href) }}>{features.label}</summary>
+            <div class="nav-drop__panel">
+              <div>
+                <p class="nav-drop__title" id="nav-features-title">{s.navFeatures}</p>
+                <ul aria-labelledby="nav-features-title">
+                  {featureLinks.map((l) => <li><a href={l.href} hreflang={l.hreflang} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="nav-drop__title" id="nav-trades-title">{s.navByTrade}</p>
+                <ul aria-labelledby="nav-trades-title">
+                  {tradeLinks.map((l) => <li><a href={l.href} hreflang={l.hreflang} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+        {rest.map((item) => (
           <li><a href={item.href} hreflang={item.hreflang} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
         <li><a href={links.login} data-cta="header">{s.logIn}</a></li>
@@ -37,7 +64,20 @@ const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/
       <summary>{s.menu}</summary>
       <nav aria-label={s.navLabel} class="site-nav">
         <ul>
-          {nav.map((item) => (
+          <li>
+            <details class="nav-sub" data-nav-drop>
+              <summary class:list={{ 'is-current': current(features.href) }}>{features.label}</summary>
+              <p class="nav-sub__title">{s.navFeatures}</p>
+              <ul>
+                {featureLinks.map((l) => <li><a href={l.href} hreflang={l.hreflang} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+              </ul>
+              <p class="nav-sub__title">{s.navByTrade}</p>
+              <ul>
+                {tradeLinks.map((l) => <li><a href={l.href} hreflang={l.hreflang} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+              </ul>
+            </details>
+          </li>
+          {rest.map((item) => (
             <li><a href={item.href} hreflang={item.hreflang} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
           <li><a href={links.login} data-cta="menu">{s.logIn}</a></li>
@@ -48,6 +88,24 @@ const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/
     </details>
   </div>
 </header>
+
+<script>
+  // The Features menus are <details>, so they open and close without this. It adds what a menu
+  // should also do: Escape closes it (back to its button), and a click elsewhere closes it.
+  const drops = [...document.querySelectorAll<HTMLDetailsElement>('[data-nav-drop]')];
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const d of drops) {
+      if (d.open && d.contains(document.activeElement)) {
+        d.open = false;
+        d.querySelector('summary')?.focus();
+      }
+    }
+  });
+  document.addEventListener('click', (e) => {
+    for (const d of drops) if (d.open && !d.contains(e.target as Node) && d.classList.contains('nav-drop')) d.open = false;
+  });
+</script>
 
 <style>
   .site-header {
@@ -90,6 +148,86 @@ const switchHref = pageInEachLang(path)?.[other] ?? (other === 'es' ? '/es' : '/
 
   .site-nav--wide {
     display: none;
+  }
+
+  /* Features: a summary that looks like the other links, with a chevron. */
+  .nav-drop summary,
+  .nav-sub summary {
+    display: flex;
+    align-items: center;
+    gap: var(--db-space-xs);
+    min-height: 44px;
+    color: var(--db-on-chrome);
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .nav-drop summary::-webkit-details-marker,
+  .nav-sub summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-drop summary::after,
+  .nav-sub summary::after {
+    content: '';
+    width: 0.45em;
+    height: 0.45em;
+    margin-left: 0.15em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+  }
+  .nav-drop[open] summary::after,
+  .nav-sub[open] summary::after {
+    transform: translateY(15%) rotate(-135deg);
+  }
+  .nav-drop summary:hover,
+  .nav-drop summary.is-current,
+  .nav-sub summary.is-current {
+    color: var(--db-action);
+  }
+  .nav-drop-item {
+    position: relative;
+  }
+  .nav-drop__panel {
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--db-space-xl));
+    z-index: 5;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: var(--db-space-xxl);
+    padding: var(--db-space-xl);
+    background: var(--db-chrome);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--db-radius-md);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .site-nav--wide .nav-drop__panel ul {
+    display: block;
+  }
+  .nav-drop__title,
+  .nav-sub__title {
+    margin: 0 0 var(--db-space-xs);
+    color: var(--db-on-chrome-muted);
+    font-size: var(--db-font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .nav-drop__panel a[aria-current='page'] {
+    color: var(--db-action);
+  }
+  /* In the phone menu, the Features pages sit indented under it. */
+  .nav-sub ul {
+    padding-left: var(--db-space-lg);
+  }
+  .nav-sub__title {
+    margin-top: var(--db-space-md);
+    padding-left: var(--db-space-lg);
+  }
+  .site-menu .nav-sub summary {
+    min-height: 52px;
+    font-size: var(--db-font-size-lg);
   }
   @media (min-width: 1024px) {
     .site-nav--wide {
