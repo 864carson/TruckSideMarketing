@@ -4,6 +4,10 @@ import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import FeatureBlock from '../../../components/FeatureBlock.astro';
 import FinalCta from '../../../components/FinalCta.astro';
+import { tradePages } from '../../../config/site';
+import { localizeLink } from '../../../i18n';
+
+const trades = tradePages.map((p) => localizeLink(p, 'es'));
 ---
 
 <Base title="App de la cuadrilla para contratistas de drenaje" description="La app de la cuadrilla de DrainBid para iPhone y Android: la ruta de hoy, marcar entrada, cronómetro y fotos. Funciona sin señal, en inglés y español.">
@@ -21,6 +25,10 @@ import FinalCta from '../../../components/FinalCta.astro';
     </FeatureBlock>
     <FeatureBlock title="Inglés o español, con un toque" screen="D7-03">
       <p>Cada pantalla cambia entre inglés y español, así cada miembro de la cuadrilla trabaja en el idioma que prefiere.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Cotice cualquier oficio desde el patio" screen="crew-measure-pavers" flip plan="Todos los planes">
+      <p>Empiece con una plantilla de su oficio, o mida jardineras, patios y muros: la app calcula las cantidades y las agrega a la cotización con sus precios. También funciona sin señal.</p>
+      <p>Vea cómo funciona para {trades.map((t, i) => (<>{i > 0 && (i === trades.length - 1 ? ' y ' : ', ')}<a href={t.href}>{t.label.toLowerCase()}</a></>))}.</p>
     </FeatureBlock>
   </div>
 

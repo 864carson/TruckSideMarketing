@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import FeatureBlock from '../../components/FeatureBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import { tradePages } from '../../config/site';
+import { localizeLink } from '../../i18n';
+
+const trades = tradePages.map((p) => localizeLink(p, 'en'));
 ---
 
 <Base title="Crew app for drainage contractors" description="The DrainBid crew app for iPhone and Android: today's route, clock in, job timer and photos. Works with no signal, in English and Spanish.">
@@ -20,6 +24,10 @@ import FinalCta from '../../components/FinalCta.astro';
     </FeatureBlock>
     <FeatureBlock title="English or Spanish, one tap" screen="D7-03">
       <p>Every screen switches between English and Spanish, so each crew member works in the language they prefer.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Quote any trade from the yard" screen="crew-measure-pavers" flip plan="Every plan">
+      <p>Start from a template for your trade, or measure beds, patios and walls: the app works out the quantities and adds them to the estimate at your prices. It works with no signal too.</p>
+      <p>See how it works for {trades.map((t, i) => (<>{i > 0 && (i === trades.length - 1 ? ' and ' : ', ')}<a href={t.href}>{t.label.toLowerCase()}</a></>))}.</p>
     </FeatureBlock>
   </div>
 
