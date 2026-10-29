@@ -4,8 +4,11 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import PricingCards from '../../components/PricingCards.astro';
 import FinalCta from '../../components/FinalCta.astro';
-import { launch } from '../../config/site';
+import { launch, tradePages } from '../../config/site';
 import { lowestPaidMonthly, dollars, paymentGracePeriodDays, extraSeat, onlinePaymentFee } from '../../lib/plans';
+import { localizeLink } from '../../i18n';
+
+const tradeLinks = tradePages.map((p) => localizeLink(p, 'es'));
 
 const everyPlan = [
   'Inglés y español en todo: app de la cuadrilla, oficina y páginas para clientes',
@@ -13,7 +16,8 @@ const everyPlan = [
   'Sitio web de su empresa con un formulario para pedir cotización',
   'Mensajes de texto en ambos sentidos con sus clientes',
   ...(launch.ownTextingNumber ? ['Su propio número de mensajes, local o gratuito'] : []),
-  'Lista de precios y plantillas de cotización',
+  'Lista de precios inicial y plantillas de cotización para su oficio: drenaje, jardinería, paisajismo duro o riego',
+  'Calculadoras de jardinería y paisajismo duro en la app de la cuadrilla',
   'Firmas electrónicas en cotizaciones y facturas',
   'Comprobante de seguro visible para sus clientes',
   ...(launch.ownStripeAccount ? ['Pagos en línea directo a su propia cuenta de Stripe'] : []),
@@ -23,7 +27,12 @@ const everyPlan = [
   ...(launch.dataExport ? ['Exporte todos sus datos cuando quiera: hojas de cálculo, una copia completa y sus fotos'] : []),
 ];
 
-const faqs = [
+const faqs: { q: string; a: string; links?: { href: string; label: string; hreflang?: string }[] }[] = [
+  {
+    q: '¿Sirve para jardinería, paisajismo duro y riego?',
+    a: 'Sí. La lista de precios inicial, las plantillas y las calculadoras de cada oficio están en todos los planes, también en Free Starter. Vea cómo funciona para:',
+    links: tradeLinks,
+  },
   {
     q: '¿Cómo compro un plan de pago?',
     a: 'Primero regístrese gratis. Los planes de pago se compran dentro de la app, en Configuración › Plan y facturación.',
@@ -118,7 +127,14 @@ const faqs = [
           {faqs.map((f) => (
             <>
               <dt>{f.q}</dt>
-              <dd>{f.a}</dd>
+              <dd>
+                {f.a}
+                {f.links && (
+                  <ul class="faq-links">
+                    {f.links.map((l) => <li><a href={l.href} hreflang={l.hreflang}>{l.label}</a></li>)}
+                  </ul>
+                )}
+              </dd>
             </>
           ))}
         </dl>
@@ -141,5 +157,13 @@ const faqs = [
   }
   .faq dd {
     margin: var(--db-space-xs) 0 0;
+  }
+  .faq-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--db-space-xs) var(--db-space-lg);
+    list-style: none;
+    margin: var(--db-space-xs) 0 0;
+    padding: 0;
   }
 </style>
