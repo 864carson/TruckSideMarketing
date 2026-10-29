@@ -1,0 +1,43 @@
+---
+/** For irrigation crews, in Spanish: the same sections as src/pages/irrigation.astro. Keep the two in step. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Base title="App para cotizar riego" description="Cotice zonas de riego y reparaciones desde su teléfono: empiece con una plantilla, agregue rociadores, válvulas y tubo de su lista de precios y envíe la cotización con un toque.">
+  <Hero tone="light" eyebrow="Riego" screen="crew-zone-template" secondary={{ href: '/es/precios', label: 'Vea los precios' }}>
+    <Fragment slot="headline">Cotice una zona nueva desde el patio</Fragment>
+    <Fragment slot="subhead">Empiece con la plantilla de zona de riego, ajuste los rociadores y el tubo, y envíe la cotización con un toque.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Empiece con la plantilla de zona de riego" plan="Todos los planes">
+      <p>La plantilla trae una válvula de zona, unos 100 pies de tubo, seis rociadores, horas de cuadrilla y un cargo por viaje. Cambie las cantidades, agregue rotores o un controlador de su lista de precios y envíela; funciona sin señal.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Una lista de precios que sabe de riego" flip plan="Todos los planes">
+      <p>Elija riego al registrarse, y su lista de precios empieza con tubo, rociadores y rotores, válvulas de zona y un controlador, con precios típicos que usted cambia por los suyos.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Las reparaciones chicas también pagan el viaje" plan="Solo Founder">
+      <p>Ponga un cargo mínimo, $350 por defecto, y un rociador roto o una sola válvula se sube a ese mínimo automáticamente.</p>
+    </FeatureBlock>
+    <FeatureBlock title="¿Trabajo extra? Apruébelo por mensaje" screen="D6-05" flip plan="Solo Founder">
+      <p>Tome una foto del trabajo extra, póngale precio y el propietario lo aprueba en su teléfono con un toque. El monto aprobado se suma al total del trabajo y a la factura.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Sepa dónde están las líneas antes de zanjar" screen="D2-03" plan="Solo Founder">
+      <p>La cuadrilla anota el ticket del 811 y toma fotos de las marcas antes de excavar, con el ticket, el lugar y la hora grabados.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Venda las visitas de la temporada por adelantado" flip plan="Solo Founder">
+      <p>Ofrezca un plan prepagado para una temporada de visitas, con hasta 25% de descuento, y cada visita se descuenta del plan. O envíele al cliente un enlace para guardar su tarjeta y cobre cada visita.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Visitas de servicio en el orden más corto" screen="D1-01" plan="Crew Pro">
+      <p>Con un toque se reordena el día de una cuadrilla para manejar lo menos posible, respetando las paradas fijas y los horarios de los clientes, y le muestra lo que ahorró.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Términos para los sistemas que usted no instaló" flip plan="Todos los planes">
+      <p>Cada cotización lleva términos estándar que firma su cliente, más uno sobre el suministro de agua y los sistemas existentes cuando usted hace riego. Cambie cualquiera por los suyos.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

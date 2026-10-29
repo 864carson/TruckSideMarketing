@@ -29,6 +29,8 @@ const pagePairs: { en: string; es: string }[] = [
   { en: '/resources/calculators/markup', es: '/es/recursos/calculadoras/margen' },
   { en: '/switch', es: '/es/cambiarse' },
   { en: '/landscaping', es: '/es/jardineria' },
+  { en: '/hardscape', es: '/es/paisajismo-duro' },
+  { en: '/irrigation', es: '/es/riego' },
   { en: '/customers', es: '/es/clientes' },
   { en: '/legal/privacy', es: '/es/legal/privacidad' },
   { en: '/legal/terms', es: '/es/legal/terminos' },

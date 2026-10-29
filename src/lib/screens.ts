@@ -205,8 +205,18 @@ export const screens = {
   },
   'crew-measure-pavers': {
     kind: 'phone',
-    alt: 'DrainBid crew app measuring a 144 sq ft paver patio: 159 sq ft of pavers, 2.2 yd of compacted base and bedding sand, each matched to a price book item',
+    alt: 'DrainBid crew app measuring a 144 sq ft paver patio: 159 sq ft of pavers, 2.2 yd of compacted base and 0.5 yd of bedding sand, each matched to a price book item',
     altEs: 'App de la cuadrilla de DrainBid midiendo un patio de adoquines de 144 pies cuadrados: 159 pies² de adoquines, 2.2 yd de base compactada y arena de asiento, cada uno con su concepto de la lista de precios',
+  },
+  'crew-measure-wall': {
+    kind: 'phone',
+    alt: 'DrainBid crew app measuring a retaining wall 20 ft long and 2 ft high: 63 wall blocks and 16 caps, each matched to a price book item',
+    altEs: 'App de la cuadrilla de DrainBid midiendo un muro de contención de 20 pies de largo y 2 de alto: 63 bloques de muro y 16 remates, cada uno con su concepto de la lista de precios',
+  },
+  'crew-zone-template': {
+    kind: 'phone',
+    alt: 'DrainBid crew app starting an estimate from the Add a sprinkler zone template: a zone valve, 100 ft of pipe, six spray heads, crew hours and a trip charge',
+    altEs: 'App de la cuadrilla de DrainBid empezando una cotización con la plantilla Add a sprinkler zone: una válvula de zona, 100 pies de tubo, seis rociadores, horas de cuadrilla y un cargo por viaje',
   },
   'admin-quickbooks-two-way': {
     kind: 'desktop',

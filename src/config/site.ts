@@ -92,7 +92,9 @@ export const footerNav = {
   product: [
     ...featurePages,
     { href: '/features/all', label: 'Every feature', es: 'Todas las funciones' },
-    { href: '/landscaping', label: 'For landscapers', es: 'Para jardinería' },
+    { href: '/landscaping', label: 'Landscaping', es: 'Jardinería' },
+    { href: '/hardscape', label: 'Hardscape', es: 'Paisajismo duro' },
+    { href: '/irrigation', label: 'Irrigation', es: 'Riego' },
     { href: '/pricing', label: 'Pricing', es: 'Precios' },
   ],
   company: [
