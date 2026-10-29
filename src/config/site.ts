@@ -81,11 +81,35 @@ export const featurePages: NavLink[] = [
   { href: '/features/reports', label: 'Reports', es: 'Reportes' },
 ];
 
-/** Pages for each trade, listed under Features (its overview and the header's current page) and in the footer. */
-export const tradePages: NavLink[] = [
-  { href: '/landscaping', label: 'Landscaping', es: 'Jardinería' },
-  { href: '/hardscape', label: 'Hardscape', es: 'Paisajismo duro' },
-  { href: '/irrigation', label: 'Irrigation', es: 'Riego' },
+/** A trade page, with the one-line summary its card shows (components/TradeCards.astro). */
+type TradePage = NavLink & { summary: string; summaryEs: string };
+
+/**
+ * Pages for each trade: the header's Features menu, the trade cards on the home page and the
+ * Features overview, and the footer.
+ */
+export const tradePages: TradePage[] = [
+  {
+    href: '/landscaping',
+    label: 'Landscaping',
+    es: 'Jardinería',
+    summary: 'Templates for mulch and mowing, calculators for beds, sod and seed, and pre-pay seasons.',
+    summaryEs: 'Plantillas de mantillo y corte de césped, calculadoras para jardineras, pasto y semilla, y temporadas prepagadas.',
+  },
+  {
+    href: '/hardscape',
+    label: 'Hardscape',
+    es: 'Paisajismo duro',
+    summary: 'Pavers, base, sand, wall block and caps from your measurements, and progress billing.',
+    summaryEs: 'Adoquines, base, arena, bloques y remates con sus medidas, y cobro por avance.',
+  },
+  {
+    href: '/irrigation',
+    label: 'Irrigation',
+    es: 'Riego',
+    summary: 'The sprinkler zone template, irrigation parts in your price book, and small repairs that pay.',
+    summaryEs: 'La plantilla de zona de riego, piezas de riego en su lista de precios y reparaciones chicas que sí pagan.',
+  },
 ];
 
 export const mainNav: NavLink[] = [

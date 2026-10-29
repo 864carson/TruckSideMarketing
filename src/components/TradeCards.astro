@@ -1,0 +1,46 @@
+---
+/**
+ * The trade pages as a row of cards, under a "By trade" heading: on the home page and the
+ * Features overview, in the page's language. The cards come from tradePages in src/config/site.ts.
+ */
+import { tradePages } from '../config/site';
+import { langFromPath, localizeLink, t } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const s = t(lang);
+const cards = tradePages.map((p) => ({ ...localizeLink(p, lang), summary: lang === 'es' ? p.summaryEs : p.summary }));
+---
+
+<div class="trades">
+  <h2 id="trades-title">{s.navByTrade}</h2>
+  <ul class="trades__list grid grid--3" aria-labelledby="trades-title">
+    {cards.map((c) => (
+      <li class="card">
+        <h3><a href={c.href} hreflang={c.hreflang}>{c.label}</a></h3>
+        <p>{c.summary}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .trades {
+    margin-top: var(--db-space-xxxl);
+  }
+  .trades h2 {
+    margin-bottom: var(--db-space-xl);
+  }
+  .trades__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .trades__list h3 a {
+    color: var(--db-text);
+    text-decoration: none;
+  }
+  .trades__list h3 a:hover {
+    color: var(--db-link);
+    text-decoration: underline;
+  }
+</style>
