@@ -1,0 +1,43 @@
+---
+/** For landscapers, in Spanish: the same sections as src/pages/landscaping.astro. Keep the two in step. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Base title="App para cotizar jardinería" description="Cotice mantillo, pasto en rollo, adoquines y plantas desde su teléfono: plantillas para el trabajo que hace, calculadoras que le dan las cantidades y la cotización enviada por mensaje con un toque.">
+  <Hero tone="light" eyebrow="Jardinería y paisajismo duro" screen="crew-pricebook-quote" secondary={{ href: '/es/precios', label: 'Vea los precios' }}>
+    <Fragment slot="headline">Cotice jardinería antes de salir del patio</Fragment>
+    <Fragment slot="subhead">Empiece con una plantilla, calcule el mantillo, el pasto o los adoquines con sus medidas y envíe la cotización con un toque.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Empiece con una plantilla, no en blanco" plan="Todos los planes">
+      <p>Elija una plantilla para el trabajo, como renovar el mantillo o un patio de adoquines, ponga las cantidades y agregue lo que falte de su lista de precios. Funciona sin señal y se envía cuando vuelve a tener cobertura.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Mida, y el pedido sale justo" screen="crew-measure-pavers" flip plan="Todos los planes">
+      <p>Ingrese el área y la profundidad de una jardinera, los pies cuadrados de pasto, semilla o adoquines, o el largo y el alto de un muro de contención. DrainBid redondea a lo que usted pediría, de yardas de mantillo a tarimas de pasto y remates de muro, y lo agrega a la cotización con sus precios.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Una lista de precios para su oficio" plan="Todos los planes">
+      <p>Al registrarse, dígale a DrainBid el trabajo que hace: jardinería, paisajismo duro, riego o drenaje. Recibe conceptos y plantillas para empezar en cada uno, con precios típicos que usted cambia por los suyos.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Vea qué paradas semanales dejan ganancia" screen="admin-stop-rate-badges" flip plan="Solo Founder">
+      <p>Tome el tiempo de cada parada y DrainBid la marca en verde, amarillo o rojo según su tarifa por hora objetivo. En Crew Pro, la auditoría de tarifas le muestra a qué clientes recurrentes subirles el precio.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Cobre la temporada por adelantado" plan="Solo Founder">
+      <p>Ofrezca un plan prepagado para una temporada de visitas, con hasta 25% de descuento, y cada visita se descuenta del plan. O envíele al cliente un enlace para guardar su tarjeta y cobre cada visita.</p>
+    </FeatureBlock>
+    <FeatureBlock title="¿Llovió? Mueva el día en 3 toques" screen="D8-02" flip plan="Solo Founder">
+      <p>Mueva todas las paradas de un día a otra fecha y avísele a cada cliente la nueva por mensaje. La ruta conserva su orden.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Términos hechos para el trabajo" plan="Todos los planes">
+      <p>Cada cotización lleva términos estándar que firma su cliente, más uno por cada oficio que usted hace: el cuidado de las plantas después de instalarlas, los adoquines y bloques, y los sistemas de riego existentes. Cambie cualquiera por los suyos.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Su cuadrilla puede trabajar en español" flip>
+      <p>La app de la cuadrilla, la oficina y cada página que ve su cliente cambian entre inglés y español con un toque. Las cotizaciones salen en el idioma del cliente.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

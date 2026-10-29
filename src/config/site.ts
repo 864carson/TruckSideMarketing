@@ -89,7 +89,12 @@ export const mainNav: NavLink[] = [
 ];
 
 export const footerNav = {
-  product: [...featurePages, { href: '/features/all', label: 'Every feature', es: 'Todas las funciones' }, { href: '/pricing', label: 'Pricing', es: 'Precios' }],
+  product: [
+    ...featurePages,
+    { href: '/features/all', label: 'Every feature', es: 'Todas las funciones' },
+    { href: '/landscaping', label: 'For landscapers', es: 'Para jardinería' },
+    { href: '/pricing', label: 'Pricing', es: 'Precios' },
+  ],
   company: [
     ...(launch.customerStories ? [{ href: '/customers', label: 'Customers', es: 'Clientes' }] : []),
     { href: '/resources', label: 'Resources', es: 'Recursos' },

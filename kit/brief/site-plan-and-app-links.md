@@ -16,6 +16,7 @@ Suggested mapping of pages to content in this kit:
 | Features › Reports | Pillar 4 | D9-01 to D9-03; crops: `../screenshots/admin-stops-under-target.png`, `admin-stop-rate-badges.png`, `admin-rate-audit.png`, `admin-business-overview.png` |
 | Pricing | `pricing-and-plans.md`, `../data/plans.json` | — |
 | Switching from Jobber/Yardbook | Import flow | S1-14 |
+| For landscapers (`/landscaping`, Spanish `/es/jardineria`) | Other trades: price book quote from a template, Measure calculators, starter price book and contract terms by trade, plus recurring-work features (stop rate badges, pre-pay season plans, rain day) | crew-pricebook-quote, crew-measure-pavers (`../screenshots/`), admin-stop-rate-badges, D8-02 |
 
 Spanish: the product is fully bilingual and many crews and homeowners prefer Spanish. Consider a Spanish version of at least Home and Pricing.
 
@@ -34,4 +35,4 @@ App-side settings to update when the domains are chosen: `OAUTH_REDIRECT_URIS`, 
 
 ## SEO starting points
 
-drainage contractor software, French drain estimate app, drainage estimating software, landscaping estimate app, yard drainage bid, contractor text-to-pay, Jobber alternative for drainage, Yardbook alternative, 811 locate photo log, software para contratistas de drenaje.
+drainage contractor software, French drain estimate app, drainage estimating software, landscaping estimate app, mulch calculator, paver estimate app, lawn care pre-pay plans, yard drainage bid, contractor text-to-pay, Jobber alternative for drainage, Yardbook alternative, 811 locate photo log, software para contratistas de drenaje.

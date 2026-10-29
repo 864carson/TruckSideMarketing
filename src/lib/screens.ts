@@ -6,7 +6,8 @@
  * pages and company website (D4-*, D5-01, D6-04, D6-05, D7-04, D7-05) and S1-05 show the sample
  * company's own logo and brown brand color (white-label branding).
  * Spanish pages use the same screen in Spanish when there is one: product-flows-es/ (every
- * product-flows screen) and admin-es/ (some of the admin-*.png crops).
+ * product-flows screen), admin-es/ (some of the admin-*.png crops) and crew-es/ (the crew-*.png
+ * screens).
  */
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
@@ -196,6 +197,16 @@ export const screens = {
     kind: 'phone',
     alt: 'DrainBid admin site on a phone: Export your data, with a Download all data button',
     altEs: 'El sitio de la oficina de DrainBid en un teléfono: Exporte sus datos, con el botón Descargar todos los datos',
+  },
+  'crew-pricebook-quote': {
+    kind: 'phone',
+    alt: 'DrainBid crew app starting an estimate from the Mulch bed refresh template, with the yards of mulch, crew hours and trip charge to adjust',
+    altEs: 'App de la cuadrilla de DrainBid empezando una cotización con la plantilla Mulch bed refresh, con las yardas de mantillo, las horas de la cuadrilla y el cargo por viaje para ajustar',
+  },
+  'crew-measure-pavers': {
+    kind: 'phone',
+    alt: 'DrainBid crew app measuring a 144 sq ft paver patio: 159 sq ft of pavers, 2.2 yd of compacted base and bedding sand, each matched to a price book item',
+    altEs: 'App de la cuadrilla de DrainBid midiendo un patio de adoquines de 144 pies cuadrados: 159 pies² de adoquines, 2.2 yd de base compactada y arena de asiento, cada uno con su concepto de la lista de precios',
   },
   'admin-quickbooks-two-way': {
     kind: 'desktop',

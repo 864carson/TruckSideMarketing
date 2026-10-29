@@ -1,0 +1,48 @@
+---
+/**
+ * For landscapers: the trades work in the app (RightHandyman #253-#257) -- the price book quote
+ * (F141), the Measure calculators (F140), starter price books and contract terms by trade (F047,
+ * F046) -- with the recurring-work features they already had. Spanish: src/pages/es/jardineria.astro;
+ * keep the two in step.
+ */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FeatureBlock from '../components/FeatureBlock.astro';
+import FinalCta from '../components/FinalCta.astro';
+---
+
+<Base title="Landscaping estimate app" description="Quote mulch, sod, pavers and planting from your phone: templates for the work you do, calculators that size the order, and estimates texted in one tap.">
+  <Hero tone="light" eyebrow="Landscaping and hardscape" screen="crew-pricebook-quote" secondary={{ href: '/pricing', label: 'See pricing' }}>
+    <Fragment slot="headline">Quote landscaping jobs before you leave the yard</Fragment>
+    <Fragment slot="subhead">Start from a template, size the mulch, sod or pavers from your measurements, and text the estimate in one tap.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Start from a template, not a blank screen" plan="Every plan">
+      <p>Pick a template for the job, like a mulch bed refresh or a paver patio, set the quantities, and add anything else from your price book. It works with no signal and sends when you're back in range.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Measure it, and the order comes out right" screen="crew-measure-pavers" flip plan="Every plan">
+      <p>Enter the area and depth of a bed, the square feet of sod, seed or pavers, or the length and height of a retaining wall. DrainBid rounds up to what you'd order, from yards of mulch to pallets of sod and wall caps, and adds it to the estimate at your prices.</p>
+    </FeatureBlock>
+    <FeatureBlock title="A starter price book for your trade" plan="Every plan">
+      <p>Tell DrainBid the work you do when you sign up: landscaping, hardscape, irrigation or drainage. You get starter items and templates for each, at typical prices you change to yours.</p>
+    </FeatureBlock>
+    <FeatureBlock title="See which weekly stops pay" screen="admin-stop-rate-badges" flip plan="Solo Founder">
+      <p>Time each stop, and DrainBid marks it green, yellow or red against your target hourly rate. On Crew Pro, the rate audit lists the recurring customers to reprice.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Get the season paid up front" plan="Solo Founder">
+      <p>Offer a pre-pay plan for a season of visits, with a discount of up to 25%, and each visit draws it down. Or text the customer a link to save a card, and charge each visit.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Rained out? Move the day in 3 taps" screen="D8-02" flip plan="Solo Founder">
+      <p>Move a whole day's stops to another date and text every customer the new one. The route keeps its order.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Terms that fit the work" plan="Every plan">
+      <p>Every estimate carries standard terms your customer signs, plus one for each trade you do: plant care after install, pavers and block, and existing irrigation systems. Replace any of them with your own.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Your crew can work in Spanish" flip>
+      <p>The crew app, the office and every page your customer sees switch between English and Spanish with one tap. Quotes go out in the customer's language.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>
