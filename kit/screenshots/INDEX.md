@@ -17,6 +17,10 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 - admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). admin-es/ also has both review request screens (admin-review-request-sent.png, admin-review-request-settings.png), rendered in the same run with the admin site and the company's text language in Spanish, so the customer's text is in Spanish too. The other admin-*.png screens have no Spanish version yet.
 - admin-es/ also has the Spanish "Exporte sus datos" screens (admin-export-data.png, admin-export-data-phone.png), from RightHandyman PR #220.
 
+## Crew app, other trades (crew-*.png, crew-es/)
+
+The price book quote and the Measure calculators (RightHandyman #254, #257), 2026-10-29: the crew app on Expo web in a 390 x 844 window at 3x (1170 px wide, like the phone screens above), signed in as a crew member of the sample company "Acme Drainage" (drainage, landscaping and hardscape, with the starter price book), job "Front beds and patio" at 1428 Elm St, Knoxville. The crew sees prices, never costs. crew-es/ has the same two screens with the app in Spanish; the price book items stay in English, as in the other Spanish screens. Put them in a phone frame.
+
 ## Best candidates for the site
 
 | File | Use |
@@ -32,6 +36,8 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 | admin-stop-rate-badges.png | Reports / Scheduling: a crew's day route with a green $85/hr and a yellow $57/hr "Low margin" badge. Crop of D9-03 |
 | admin-review-request-sent.png | Payments (every plan): a completed job's "Review request" card on the admin site, with the Google review request text the customer got. Admin site in a 520 px wide window at 2x (976 px), so the text stays readable at site sizes; sample data, rendered 2026-10-19 from the RightHandyman branch `ccr-fd15399f-v449lm` build. Best image for the review request block |
 | admin-review-request-settings.png | Payments / Settings (every plan): Settings › Job rules, "Google review requests" (review link, on/off, when to send, language). Same window and build |
+| crew-pricebook-quote.png | Landscaping (every plan): the crew app's price book quote started from the "Mulch bed refresh" template, with the yards of mulch, crew hours and trip charge to adjust. Phone, 390 px wide at 3x (1170 px); Spanish in crew-es/ |
+| crew-measure-pavers.png | Landscaping (every plan): the crew app's Measure card on a 144 sq ft paver patio: 159 sq ft of pavers, 2.2 yd of compacted base and bedding sand, each matched to a price book item. Same size; Spanish in crew-es/ |
 | admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |
