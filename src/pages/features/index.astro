@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import TradeCards from '../../components/TradeCards.astro';
 import FinalCta from '../../components/FinalCta.astro';
-import { featurePages, tradePages } from '../../config/site';
+import { featurePages } from '../../config/site';
 import { features } from '../../lib/plans';
 
 const blurbs: Record<string, string> = {
@@ -11,11 +12,6 @@ const blurbs: Record<string, string> = {
   '/features/scheduling': 'Schedule board, day routes, rain days, 811 site logs and crew permissions.',
   '/features/crew-app': 'Big buttons, English or Spanish, and it keeps working with no signal.',
   '/features/reports': '$/h on every job, job costing, and which customers to reprice.',
-};
-const tradeBlurbs: Record<string, string> = {
-  '/landscaping': 'Templates for mulch and mowing, calculators for beds, sod and seed, and pre-pay seasons.',
-  '/hardscape': 'Pavers, base, sand, wall block and caps from your measurements, and progress billing.',
-  '/irrigation': 'The sprinkler zone template, irrigation parts in your price book, and small repairs that pay.',
 };
 ---
 
@@ -35,15 +31,7 @@ const tradeBlurbs: Record<string, string> = {
           </li>
         ))}
       </ul>
-      <h2 class="trade-title">By trade</h2>
-      <ul class="feature-index feature-index--trades grid grid--3">
-        {tradePages.map((p) => (
-          <li class="card">
-            <h3><a href={p.href}>{p.label}</a></h3>
-            <p>{tradeBlurbs[p.href]}</p>
-          </li>
-        ))}
-      </ul>
+      <TradeCards />
     </div>
   </section>
 
@@ -56,20 +44,14 @@ const tradeBlurbs: Record<string, string> = {
     padding: 0;
     margin: 0;
   }
-  .feature-index h2,
-  .feature-index h3 {
+  .feature-index h2 {
     font-size: 32px;
   }
-  .trade-title {
-    margin: var(--db-space-xxxl) 0 var(--db-space-xl);
-  }
-  .feature-index h2 a,
-  .feature-index h3 a {
+  .feature-index h2 a {
     color: var(--db-text);
     text-decoration: none;
   }
-  .feature-index h2 a:hover,
-  .feature-index h3 a:hover {
+  .feature-index h2 a:hover {
     color: var(--db-link);
     text-decoration: underline;
   }
