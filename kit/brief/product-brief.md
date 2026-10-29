@@ -33,6 +33,7 @@ Everything is in **English and Spanish**, for the crew and for the homeowner, sw
    - Drainage takeoff: trench length/depth/width to pipe, gravel tonnage and filter fabric, priced from your own material prices (Free Starter).
    - Sight-level slope tool: the phone camera and motion sensors measure fall; the photo is watermarked with the reading as gravity proof for the homeowner (every plan).
    - Price book and estimate templates; "Customer sees" preview; revisions with version history.
+   - Other trades, in the crew app: a quote from the price book, started from a template for the work the company does (landscaping, hardscape, irrigation), with quantities set on the spot; calculators size mulch, soil or rock, sod, seed, plants, edging, pavers with base and sand, and retaining wall block from measurements. Works with no signal (every plan).
    - Send quote: one tap texts the homeowner their estimate link, in English or Spanish.
    - Automatic follow-up texts at 48 hours and 5 days (sooner if the estimate expires first); they stop the moment the homeowner approves, declines, pays or texts STOP (Solo Founder).
    - $350 minimum charge floor for small repairs (Solo Founder).
@@ -68,7 +69,7 @@ Every number on the site must be one we can show (style guide). These are true o
 - Homeowner signs and pays the deposit in 4 taps (flow D4).
 - Rain day: whole day moved and every customer texted in 3 taps (flow D8).
 - Emergency call-out: the rest of a crew's day moved and those customers texted in 2 taps, with the finished stop left in place (flow D10).
-- 137 features across the apps (`feature-list.md`).
+- 139 features across the apps (`feature-list.md`).
 - Works offline in the crew app; English and Spanish everywhere.
 
 Not yet provable (need real customers): time saved per bid, % of quotes recovered by follow-ups, days-to-paid, reviews gained from review requests. Leave them off until measured. The platform tracks follow-up conversions (Follow-up report) and import sources, so these can be measured.

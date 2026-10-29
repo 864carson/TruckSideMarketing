@@ -1,18 +1,18 @@
-# Feature list (137 features)
+# Feature list (139 features)
 
-Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-19). Same data: ../data/features.json.
+Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-29). Same data: ../data/features.json.
 
 ## Admin site
 
 ### Account & sign-in
 
-- **Self-serve company sign-up** (All plans): Name your company, pick a company ID and sign in with Google or GitHub; the account starts on Free Starter.
+- **Self-serve company sign-up** (All plans): Name your company, pick a company ID and the work you do (drainage, landscaping, hardscape, irrigation), and sign in with Google or GitHub; the account starts on Free Starter.
 - **Google / GitHub sign-in** (All plans): One-tap sign-in with Google or GitHub; sessions refresh automatically and can be signed out on every device.
 - **English & Spanish** (All plans): Every admin screen switches between English and Spanish with a flag button.
 
 ### Settings
 
-- **Company settings** (All plans): Company name, alert phone for business texts, estimate validity (days), logo URL and contract terms.
+- **Company settings** (All plans): Company name, the work you do, alert phone for business texts, estimate validity (days), logo URL and contract terms.
 - **Logo & colors (branding)** (All plans): Upload a logo; brand colors are pulled from it (or picked) and applied to the admin, crew app, website, estimate pages and emails, with contrast rules that keep everything readable in sunlight.
 - **Proof of insurance** (All plans): Upload certificates of insurance (PDF/photo); tracks expiry, warns before renewal, and shows current certificates on estimates.
 - **Support access log** (All plans): Owners see every time DrainBid support opened their account and what sensitive data was revealed.
@@ -47,7 +47,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Jobs
 
 - **Jobs list** (All plans): All jobs by status.
-- **Create / edit job** (All plans): Customer, title, site/property, description, fixed price or time & materials, crew hours per visit, type of work, 811 locate required, weather sensitive, crew notes.
+- **Create / edit job** (All plans): Customer, title, site/property, description, fixed price or time & materials, crew hours per visit, type of work, 811 locate required (off by default for recurring maintenance), weather sensitive, crew notes.
 - **Job detail** (All plans): Details, schedule, pre-work status, pricing (quoted vs actual labor), change orders, estimates, site logs, time, messages and activity; start/complete/cancel.
 - **Production kickoff checklist** (Crew Pro): Approved estimate becomes a kickoff: signed contract, payment schedule / progress billing, 811 locate, permits, equipment rentals, materials order list, site plan, and a ready-to-mobilize checklist.
 - **Job costing vs estimate** (Solo Founder): Compare the estimate's cost by category with actual expenses and crew labor.
@@ -65,13 +65,13 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Record approval / rejection by staff** (All plans): Record a verbal yes or signed paper copy.
 - **Share links: new link / turn off link** (All plans): Issue a fresh link (old one stops working) or switch a link off; links expire after the validity period.
 - **Deposit settings & record deposit** (Free Starter): None / percent / fixed deposit with live preview and terms-mismatch warning; record check or cash deposits.
-- **Contract terms** (All plans): Standard terms (access, buried utilities, site conditions, warranty) on every estimate; replace with your own.
+- **Contract terms** (All plans): Standard terms (access, buried utilities, site conditions, warranty) on every estimate, plus a term for each kind of work you do (plant care, pavers and block, irrigation systems); replace with your own.
 - **Minimum charge floor** (Solo Founder): Holds estimates to a minimum (default $350) with a 'Mobilization & Base Service Fee' line; per job type amounts; itemized or bundled; optional terms note; waive or set a custom minimum per estimate.
 - **Change order by estimate revision** (All plans): Revise an approved estimate as a change order (new version, original approval kept).
 
 ### Price book
 
-- **Price book items** (All plans): Searchable catalog with cost, markup and customer price; add, edit, hide items; starter set of ~15 items.
+- **Price book items** (All plans): Searchable catalog with cost, markup and customer price; add, edit, hide items; starter items and templates for each kind of work you do.
 - **Estimate templates** (All plans): Reusable line-item packages with totals as you type.
 - **Material prices for takeoffs** (Free Starter): Your costs for pipe per ft, gravel per ton, fabric per roll and dump per cu yd; defaults used until set.
 
@@ -182,6 +182,8 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Quote review & one-tap text send** (Free Starter): Subtotals by materials/labor/disposal, deposit choice, editable text with link, reminder toggle, send by text with the company name at the start.
 - **Estimates tab** (All plans): Drafts to send and quotes waiting on the customer; offline-created estimates shown as 'Not sent yet'.
 - **Minimum charge banner** (Solo Founder): Below / above / waived strip on the quote with enforce switch and per-job minimum.
+- **Landscaping & hardscape calculators** (All plans): Measure on the price book quote: mulch, soil or rock by area and depth; sod pallets; seed; plants by spacing; edging; pavers with base and bedding sand; retaining wall block and caps. Quantities round up to what you order and go on the estimate as your price book items; works with no signal.
+- **Price book quote (any trade)** (All plans): New Estimate offers the drainage takeoff or a quote from the price book: start from a template for the work you do, add items, set quantities and a labor price; works with no signal. Companies that don't do drainage go straight to it.
 
 ### Follow-ups
 
