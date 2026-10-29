@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import TradeCards from '../components/TradeCards.astro';
 import FinalCta from '../components/FinalCta.astro';
 
 // Guides and help articles go here as they're written (SEO starting points:
@@ -29,6 +30,7 @@ const resources = [
           </li>
         ))}
       </ul>
+      <TradeCards />
     </div>
   </section>
 
@@ -43,5 +45,14 @@ const resources = [
   }
   .resource-list h2 {
     font-size: 28px;
+  }
+  /* Dark titles that underline on hover, like the trade cards below and the Features overview. */
+  .resource-list h2 a {
+    color: var(--db-text);
+    text-decoration: none;
+  }
+  .resource-list h2 a:hover {
+    color: var(--db-link);
+    text-decoration: underline;
   }
 </style>
