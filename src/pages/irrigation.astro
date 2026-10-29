@@ -1,0 +1,48 @@
+---
+/**
+ * For irrigation crews: the sprinkler zone template and starter price book (F141, F047), the irrigation
+ * contract term (F046), with the minimum charge, change orders, 811 log, pre-pay plans and route
+ * optimization they use. There's no irrigation calculator: don't promise one. Spanish:
+ * src/pages/es/riego.astro; keep the two in step.
+ */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FeatureBlock from '../components/FeatureBlock.astro';
+import FinalCta from '../components/FinalCta.astro';
+---
+
+<Base title="Irrigation estimate app" description="Quote sprinkler zones and repairs from your phone: start from a template, add heads, valves and pipe from your price book, and text the estimate in one tap.">
+  <Hero tone="light" eyebrow="Irrigation" screen="crew-zone-template" secondary={{ href: '/pricing', label: 'See pricing' }}>
+    <Fragment slot="headline">Quote a new zone from the yard</Fragment>
+    <Fragment slot="subhead">Start from the sprinkler zone template, set the heads and pipe, and text the estimate in one tap.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Start from the sprinkler zone template" plan="Every plan">
+      <p>The template has a zone valve, about 100 feet of pipe, six spray heads, crew hours and a trip charge. Change the quantities, add rotors or a controller from your price book, and send it; it works with no signal.</p>
+    </FeatureBlock>
+    <FeatureBlock title="A price book that knows irrigation" flip plan="Every plan">
+      <p>Pick irrigation when you sign up, and your price book starts with pipe, spray and rotor heads, zone valves and a controller, at typical prices you change to yours.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Small repair calls still pay for the trip" plan="Solo Founder">
+      <p>Set a minimum charge, $350 by default, and a broken head or a single valve is brought up to it automatically.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Extra work? Get it approved by text" screen="D6-05" flip plan="Solo Founder">
+      <p>Photograph the extra work, price it, and the homeowner approves it on their phone in one tap. The approved amount goes on the job total and the bill.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Know where the lines are before you trench" screen="D2-03" plan="Solo Founder">
+      <p>The crew records the 811 ticket and photos of the marks before digging, stamped with the ticket, place and time.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Sell the season's visits up front" flip plan="Solo Founder">
+      <p>Offer a pre-pay plan for a season of visits, with a discount of up to 25%, and each visit draws it down. Or text the customer a link to save a card, and charge each visit.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Service calls in the shortest order" screen="D1-01" plan="Crew Pro">
+      <p>One tap reorders a crew's day for the shortest drive, keeping locked stops and customer time windows, and shows what it saved.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Terms for the systems you didn't install" flip plan="Every plan">
+      <p>Every estimate carries standard terms your customer signs, plus one on water supply and existing systems when you do irrigation. Replace any of them with your own.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

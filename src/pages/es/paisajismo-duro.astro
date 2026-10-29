@@ -1,0 +1,43 @@
+---
+/** For hardscape crews, in Spanish: the same sections as src/pages/hardscape.astro. Keep the two in step. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Base title="App para cotizar paisajismo duro" description="Cotice patios de adoquines y muros de contención desde su teléfono: adoquines, base, arena, bloques y remates calculados con sus medidas, con los precios de su lista y enviados por mensaje con un toque.">
+  <Hero tone="light" eyebrow="Paisajismo duro" screen="crew-measure-wall" secondary={{ href: '/es/precios', label: 'Vea los precios' }}>
+    <Fragment slot="headline">Cotice patios y muros antes de irse</Fragment>
+    <Fragment slot="subhead">Mida el patio o el muro, y DrainBid calcula los adoquines, la base, la arena, los bloques y los remates con sus precios.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Adoquines, base y arena con una sola medida" screen="crew-measure-pavers" plan="Todos los planes">
+      <p>Ingrese el área del patio y la profundidad de la base. DrainBid toma en cuenta los cortes y la compactación, redondea a lo que usted pediría y asigna cada línea a un concepto de su lista de precios.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Bloques y remates con el largo y el alto" flip plan="Todos los planes">
+      <p>Ingrese el largo y el alto del muro y el tamaño de su bloque. Obtiene los bloques y los remates, agregados a la cotización con sus precios.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Empiece con la plantilla de patio de adoquines" plan="Todos los planes">
+      <p>Elija paisajismo duro al registrarse, y su lista de precios empieza con una plantilla de patio de adoquines y conceptos para adoquines, base, arena, bloques de muro y remates. Cambie las cantidades en el lugar; funciona sin señal.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Cobre lo que encuentre al excavar" screen="D6-02" flip plan="Solo Founder">
+      <p>Tome una foto del trabajo extra, póngale precio y envíele al propietario un enlace para aprobarlo con un toque. El monto aprobado se suma al total del trabajo y a la factura.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Registre las marcas del 811 antes de excavar" screen="D2-04" plan="Solo Founder">
+      <p>La cuadrilla anota el número de ticket del 811 y toma una foto de las marcas desde cada ángulo, con el ticket, el lugar y la hora grabados. En Crew Pro, el trabajo no puede empezar hasta que el registro esté hecho.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Cobre los trabajos grandes por etapas" flip plan="Crew Pro">
+      <p>Una cotización aprobada se convierte en una lista de arranque: contrato firmado, calendario de pagos con cobro por avance, 811, permisos, renta de equipo y la lista de pedido de materiales.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Reciba el depósito antes de pedir los bloques" screen="D4-03" plan="Free Starter">
+      <p>Su cliente firma la cotización y paga el depósito con tarjeta en la misma página, en cuatro toques.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Términos que cubren adoquines y bloques" flip plan="Todos los planes">
+      <p>Cada cotización lleva términos estándar que firma su cliente, más uno sobre adoquines, piedra y bloques cuando usted hace paisajismo duro. Cambie cualquiera por los suyos.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

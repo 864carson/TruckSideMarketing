@@ -1,0 +1,48 @@
+---
+/**
+ * For hardscape crews: the paver and wall calculators (F140), the paver patio template and starter
+ * price book (F141, F047), the hardscape contract term (F046), with the change orders, 811 log,
+ * progress billing and deposits big jobs need. Spanish: src/pages/es/paisajismo-duro.astro; keep the
+ * two in step.
+ */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FeatureBlock from '../components/FeatureBlock.astro';
+import FinalCta from '../components/FinalCta.astro';
+---
+
+<Base title="Hardscape estimate app" description="Bid paver patios and retaining walls from your phone: pavers, base, sand, block and caps worked out from your measurements, priced from your price book and texted in one tap.">
+  <Hero tone="light" eyebrow="Hardscape" screen="crew-measure-wall" secondary={{ href: '/pricing', label: 'See pricing' }}>
+    <Fragment slot="headline">Bid patios and walls before you leave</Fragment>
+    <Fragment slot="subhead">Measure the patio or the wall, and DrainBid works out the pavers, base, sand, block and caps at your prices.</Fragment>
+  </Hero>
+
+  <div class="container">
+    <FeatureBlock title="Pavers, base and sand from one measurement" screen="crew-measure-pavers" plan="Every plan">
+      <p>Enter the patio's area and the base depth. DrainBid allows for cuts and compaction, rounds up to what you'd order, and matches each line to an item in your price book.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Block and caps from length and height" flip plan="Every plan">
+      <p>Enter the wall's length and height and your block size. You get the wall block and the caps, added to the estimate at your prices.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Start from the paver patio template" plan="Every plan">
+      <p>Pick hardscape when you sign up, and your price book starts with a paver patio template and items for pavers, base, sand, wall block and caps. Change the quantities on site; it works with no signal.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Charge for what you find in the dig" screen="D6-02" flip plan="Solo Founder">
+      <p>Photograph the extra work, price it, and text the homeowner a link to approve it in one tap. The approved amount goes on the job total and the bill.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Log the 811 marks before you dig" screen="D2-04" plan="Solo Founder">
+      <p>The crew records the 811 ticket and a photo of the marks from each angle, stamped with the ticket, place and time. On Crew Pro, the job can't start until the log is done.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Bill the big jobs in stages" flip plan="Crew Pro">
+      <p>An approved estimate becomes a kickoff checklist: signed contract, payment schedule with progress billing, 811, permits, equipment rentals and the materials order list.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Get the deposit before you order block" screen="D4-03" plan="Free Starter">
+      <p>Your customer signs the estimate and pays the deposit by card on the same page, in four taps.</p>
+    </FeatureBlock>
+    <FeatureBlock title="Terms that cover pavers and block" flip plan="Every plan">
+      <p>Every estimate carries standard terms your customer signs, plus one for pavers, stone and block when you do hardscape. Replace any of them with your own.</p>
+    </FeatureBlock>
+  </div>
+
+  <FinalCta />
+</Base>

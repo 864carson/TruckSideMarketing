@@ -19,7 +19,7 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 
 ## Crew app, other trades (crew-*.png, crew-es/)
 
-The price book quote and the Measure calculators (RightHandyman #254, #257), 2026-10-29: the crew app on Expo web in a 390 x 844 window at 3x (1170 px wide, like the phone screens above), signed in as a crew member of the sample company "Acme Drainage" (drainage, landscaping and hardscape, with the starter price book), job "Front beds and patio" at 1428 Elm St, Knoxville. The crew sees prices, never costs. crew-es/ has the same two screens with the app in Spanish; the price book items stay in English, as in the other Spanish screens. Put them in a phone frame.
+The price book quote and the Measure calculators (RightHandyman #254, #257, #258), 2026-10-29: the crew app on Expo web in a 390 x 844 window at 3x (1170 px wide, like the phone screens above), signed in as a crew member of the sample company "Acme Drainage" (drainage, landscaping, hardscape and irrigation, with the starter price book), jobs "Front beds and patio" and "New sprinkler zone, side yard" (Jane Whitaker, 1428 Elm St) and "Back patio and retaining wall" (Rosa Delgado, 702 Laurel Ave), Knoxville. Retaken 2026-10-29 with RightHandyman #258, so each result offers only matching materials. The crew sees prices, never costs. crew-es/ has the same four screens with the app in Spanish; the price book items stay in English, as in the other Spanish screens. Put them in a phone frame.
 
 ## Best candidates for the site
 
@@ -38,6 +38,8 @@ The price book quote and the Measure calculators (RightHandyman #254, #257), 202
 | admin-review-request-settings.png | Payments / Settings (every plan): Settings › Job rules, "Google review requests" (review link, on/off, when to send, language). Same window and build |
 | crew-pricebook-quote.png | Landscaping (every plan): the crew app's price book quote started from the "Mulch bed refresh" template, with the yards of mulch, crew hours and trip charge to adjust. Phone, 390 px wide at 3x (1170 px); Spanish in crew-es/ |
 | crew-measure-pavers.png | Landscaping (every plan): the crew app's Measure card on a 144 sq ft paver patio: 159 sq ft of pavers, 2.2 yd of compacted base and bedding sand, each matched to a price book item. Same size; Spanish in crew-es/ |
+| crew-measure-wall.png | Hardscape (every plan): the Measure card on a retaining wall 20 ft long and 2 ft high: 63 wall blocks and 16 caps, matched to Retaining wall block and Wall cap. Phone, 1170 px; Spanish in crew-es/ |
+| crew-zone-template.png | Irrigation (every plan): the price book quote started from the "Add a sprinkler zone" template (zone valve, 100 ft of 1 in pipe, six spray heads, crew hours, trip charge) for "New sprinkler zone, side yard". Phone, 1170 px; Spanish in crew-es/ |
 | admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |

@@ -17,6 +17,8 @@ Suggested mapping of pages to content in this kit:
 | Pricing | `pricing-and-plans.md`, `../data/plans.json` | — |
 | Switching from Jobber/Yardbook | Import flow | S1-14 |
 | For landscapers (`/landscaping`, Spanish `/es/jardineria`) | Other trades: price book quote from a template, Measure calculators, starter price book and contract terms by trade, plus recurring-work features (stop rate badges, pre-pay season plans, rain day) | crew-pricebook-quote, crew-measure-pavers (`../screenshots/`), admin-stop-rate-badges, D8-02 |
+| Hardscape (`/hardscape`, Spanish `/es/paisajismo-duro`) | Paver and wall calculators, paver patio template, photo change orders, 811 log, progress billing (Crew Pro), deposits, the hardscape contract term | crew-measure-wall, crew-measure-pavers, D6-02, D2-04, D4-03 |
+| Irrigation (`/irrigation`, Spanish `/es/riego`) | Sprinkler zone template and starter items, minimum charge, photo change orders, 811 log, pre-pay season plans, route optimization (Crew Pro), the irrigation contract term. No irrigation calculator: don't promise one | crew-zone-template, D6-05, D2-03, D1-01 |
 
 Spanish: the product is fully bilingual and many crews and homeowners prefer Spanish. Consider a Spanish version of at least Home and Pricing.
 
@@ -35,4 +37,4 @@ App-side settings to update when the domains are chosen: `OAUTH_REDIRECT_URIS`, 
 
 ## SEO starting points
 
-drainage contractor software, French drain estimate app, drainage estimating software, landscaping estimate app, mulch calculator, paver estimate app, lawn care pre-pay plans, yard drainage bid, contractor text-to-pay, Jobber alternative for drainage, Yardbook alternative, 811 locate photo log, software para contratistas de drenaje.
+drainage contractor software, French drain estimate app, drainage estimating software, landscaping estimate app, mulch calculator, paver estimate app, retaining wall block calculator, irrigation estimate app, sprinkler repair pricing, lawn care pre-pay plans, yard drainage bid, contractor text-to-pay, Jobber alternative for drainage, Yardbook alternative, 811 locate photo log, software para contratistas de drenaje.
