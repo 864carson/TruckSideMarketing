@@ -52,7 +52,7 @@ const receiptsFlipped = launch.ownStripeAccount ? lastFlipped : !lastFlipped;
       </FeatureBlock>
     )}
     {launch.checkCashReceipts && (
-      <FeatureBlock title="Cash and check get a receipt too" plan="Every plan" id="cash-and-check" flip={receiptsFlipped}>
+      <FeatureBlock title="Cash and check get a receipt too" screen="crew-record-payment" plan="Every plan" id="cash-and-check" flip={receiptsFlipped}>
         <p>Record a check or cash payment from the office or the crew app. Your customer gets the same receipt text a card payment sends.</p>
         <p>Paid part of it? Record what they paid. The text and their bill show what's left, and they can pay the rest by card from the same bill.</p>
         <p class="muted">In English or Spanish, and never to a customer who replied STOP.</p>

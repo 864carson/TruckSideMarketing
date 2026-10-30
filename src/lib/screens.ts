@@ -6,8 +6,8 @@
  * pages and company website (D4-*, D5-01, D6-04, D6-05, D7-04, D7-05) and S1-05 show the sample
  * company's own logo and brown brand color (white-label branding).
  * Spanish pages use the same screen in Spanish when there is one: product-flows-es/ (every
- * product-flows screen), admin-es/ (some of the admin-*.png crops) and crew-es/ (the crew-*.png
- * screens).
+ * product-flows screen), admin-es/ (some of the admin-*.png crops), crew-es/ (the crew-*.png
+ * screens) and homeowner-es/.
  */
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
@@ -257,6 +257,26 @@ export const screens = {
     kind: 'desktop',
     alt: 'TruckSide admin site QuickBooks two-way sync settings, with a customer match to review',
     altEs: 'Configuración de la sincronización bidireccional con QuickBooks en el sitio de la oficina de TruckSide, con una coincidencia de cliente por revisar',
+  },
+  'crew-record-payment': {
+    kind: 'phone',
+    alt: 'TruckSide crew app recording $100 cash toward a $257.20 balance, with a note that $157.20 will still be owed and the customer is texted a receipt',
+    altEs: 'App de la cuadrilla de TruckSide registrando $100 en efectivo de un saldo de $257.20, con un aviso de que quedarán $157.20 pendientes y el cliente recibe un recibo por mensaje',
+  },
+  'admin-record-payment': {
+    kind: 'desktop',
+    alt: 'TruckSide admin site recording a $200 check toward a $457.20 balance, with a note that $257.20 will still be owed and the customer is texted a receipt',
+    altEs: 'Sitio de la oficina de TruckSide registrando un cheque de $200 de un saldo de $457.20, con un aviso de que quedarán $257.20 pendientes y el cliente recibe un recibo por mensaje',
+  },
+  'admin-partial-payment': {
+    kind: 'desktop',
+    alt: 'TruckSide admin site invoice after a $200 check: paid so far $200, balance due $257.20, and the receipt texted to the customer',
+    altEs: 'Factura en el sitio de la oficina de TruckSide después de un cheque de $200: pagado hasta ahora $200 y saldo pendiente de $257.20',
+  },
+  'homeowner-bill-partial-payment': {
+    kind: 'phone',
+    alt: "Homeowner's bill on a phone: deposit paid, a $200 payment received, $257.20 balance due and a Pay $257.20 button",
+    altEs: 'La factura del cliente en un teléfono: depósito pagado, un pago recibido de $200, saldo pendiente de $257.20 y el botón Pagar $257.20',
   },
 } satisfies Record<string, Screen>;
 

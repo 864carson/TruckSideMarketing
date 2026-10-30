@@ -53,7 +53,7 @@ const receiptsFlipped = launch.ownStripeAccount ? lastFlipped : !lastFlipped;
       </FeatureBlock>
     )}
     {launch.checkCashReceipts && (
-      <FeatureBlock title="Cheque y efectivo también con recibo" plan="Todos los planes" id="cheque-y-efectivo" flip={receiptsFlipped}>
+      <FeatureBlock title="Cheque y efectivo también con recibo" screen="crew-record-payment" plan="Todos los planes" id="cheque-y-efectivo" flip={receiptsFlipped}>
         <p>Registre un pago en cheque o efectivo desde la oficina o la app del equipo. Su cliente recibe por mensaje el mismo recibo que con un pago con tarjeta.</p>
         <p>¿Pagó una parte? Registre lo que pagó. El mensaje y la factura muestran lo que falta, y puede pagar el resto con tarjeta desde la misma factura.</p>
         <p class="muted">En inglés o español, y nunca a un cliente que respondió STOP.</p>
