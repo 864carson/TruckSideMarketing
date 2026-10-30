@@ -1,6 +1,6 @@
-# Feature list (139 features)
+# Feature list (143 features)
 
-Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-29). Same data: ../data/features.json.
+Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-30). Same data: ../data/features.json.
 
 ## Admin site
 
@@ -67,6 +67,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Deposit settings & record deposit** (Free Starter): None / percent / fixed deposit with live preview and terms-mismatch warning; record check or cash deposits.
 - **Contract terms** (All plans): Standard terms (access, buried utilities, site conditions, warranty) on every estimate, plus a term for each kind of work you do (plant care, pavers and block, irrigation systems); replace with your own.
 - **Minimum charge floor** (Solo Founder): Holds estimates to a minimum (default $350) with a 'Mobilization & Base Service Fee' line; per job type amounts; itemized or bundled; optional terms note; waive or set a custom minimum per estimate.
+- **Minimum per visit** (Solo Founder): Settings > Rules: recurring maintenance, like a mowing visit, is held to its own minimum ($35 to start), not the project minimum. In the crew app, New Job has a Recurring visits switch for landscaping companies.
 - **Change order by estimate revision** (All plans): Revise an approved estimate as a change order (new version, original approval kept).
 
 ### Price book
@@ -99,6 +100,8 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Manual re-sequencing & lock / set time** (All plans): Move stops up/down, lock in place, pin to a requested time.
 - **Schedule history** (Crew Pro): Who scheduled, moved, reordered or locked what and when.
 - **Rain day: batch reschedule** (Solo Founder): Move a whole day's stops for all/selected crews to another date in one step, keeping order, and text every customer the new date.
+- **Skip a visit** (All plans): A weekly or bi-weekly stop's next visits on its job page; skip one with a reason (customer away, lawn dormant) and it leaves that day's route and isn't billed; undo any time. Optionally text the customer, with their next visit.
+- **Seasons on recurring stops** (All plans): On a weekly or bi-weekly stop's job page: the part of the year it runs (say, March 15 to November 15), every year, and optionally every other week from a day in the fall. Off season it's off the route and not billed. A pre-pay plan offer fills in from the season and the visits on the schedule.
 
 ### Time tracking
 
@@ -182,7 +185,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Quote review & one-tap text send** (Free Starter): Subtotals by materials/labor/disposal, deposit choice, editable text with link, reminder toggle, send by text with the company name at the start.
 - **Estimates tab** (All plans): Drafts to send and quotes waiting on the customer; offline-created estimates shown as 'Not sent yet'.
 - **Minimum charge banner** (Solo Founder): Below / above / waived strip on the quote with enforce switch and per-job minimum.
-- **Landscaping & hardscape calculators** (All plans): Measure on the price book quote: mulch, soil or rock by area and depth; sod pallets; seed; plants by spacing; edging; pavers with base and bedding sand; retaining wall block and caps. Quantities round up to what you order and go on the estimate as your price book items; works with no signal.
+- **Landscaping & hardscape calculators** (All plans): Measure on the price book quote: mulch, soil or rock by area and depth; sod pallets; seed; mowing priced per 1,000 sq ft of lawn; plants by spacing; edging; pavers with base and bedding sand; retaining wall block and caps. Quantities round up to what you order and go on the estimate as your price book items; works with no signal.
 - **Price book quote (any trade)** (All plans): New Estimate offers the drainage takeoff or a quote from the price book: start from a template for the work you do, add items, set quantities and a labor price; works with no signal. Companies that don't do drainage go straight to it.
 
 ### Follow-ups
@@ -206,6 +209,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Emergency call-out button** (Crew Pro): Two taps on the Today screen move the rest of your crew's day to the front of the next workday when an emergency pulls you off the route; stops already done or started stay, other crews keep their day.
 - **Today: crew's route** (All plans): Today's stops for your crew in order, everything saved for offline use.
 - **On my way** (Solo Founder): The crew lead taps On my way on a stop and the customer gets a text with an ETA in minutes from the phone's location.
+- **Skip today's visit** (All plans): On the Complete Today's Visit screen: skip it with an optional reason, and optionally text the customer; off the route, not billed; works with no signal. If the crew does it anyway, it's billed as usual.
 
 ### Time tracking
 
