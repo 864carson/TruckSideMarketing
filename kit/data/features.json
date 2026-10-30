@@ -1,7 +1,7 @@
 {
   "generatedFrom": "864carson/RightHandyman (branch ccr-fd15399f-v449lm, Google review requests, after PR #211), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
   "generatedAt": "2026-10-29",
-  "note": "Default plan assignments. TruckSide staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21. F139 (Your own texting number) added from RightHandyman PR #231, 2026-10-24. Trades (RightHandyman #253-#255), 2026-10-29: F001, F006, F031, F046 and F047 reworded, F140 (landscaping & hardscape calculators) and F141 (price book quote) added; the app's inventory got F139 to match in #256. Lawn care (RightHandyman #259-#261), 2026-10-30: F140 reworded (mowing), F142-F145 (skip a visit, skip today's visit, seasons on recurring stops, minimum per visit) added from the app's inventory. Email and password (TruckSide #267), 2026-10-30: F001 reworded, F146-F147 added. Two-step sign-in and the breached-password check (TruckSide #268), 2026-10-30: F148-F150 added. Passkeys and Face ID unlock, 2026-10-30: F151-F152 added. Require two-step sign-in, 2026-10-30: F153 added. Two-step codes by text (TruckSide #271), 2026-10-30: F154-F155 added. Seasons across the new year and from the crew app (TruckSide #272), 2026-10-30: F144 reworded, F156 added.",
+  "note": "Default plan assignments. TruckSide staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing. F135 (Export your data) added by hand from RightHandyman PR #220, 2026-10-21. F136-F137 (Emergency call-outs, Crew Pro) added from RightHandyman PR #224, 2026-10-21. F139 (Your own texting number) added from RightHandyman PR #231, 2026-10-24. Trades (RightHandyman #253-#255), 2026-10-29: F001, F006, F031, F046 and F047 reworded, F140 (landscaping & hardscape calculators) and F141 (price book quote) added; the app's inventory got F139 to match in #256. Lawn care (RightHandyman #259-#261), 2026-10-30: F140 reworded (mowing), F142-F145 (skip a visit, skip today's visit, seasons on recurring stops, minimum per visit) added from the app's inventory. Email and password (TruckSide #267), 2026-10-30: F001 reworded, F146-F147 added. Two-step sign-in and the breached-password check (TruckSide #268), 2026-10-30: F148-F150 added. Passkeys and Face ID unlock, 2026-10-30: F151-F152 added. Require two-step sign-in, 2026-10-30: F153 added. Two-step codes by text (TruckSide #271), 2026-10-30: F154-F155 added. Seasons across the new year and from the crew app (TruckSide #272), 2026-10-30: F144 reworded, F156 added. Language per customer, 2026-10-30: F157-F158 added.",
   "count": 156,
   "features": [
     {
@@ -1561,6 +1561,26 @@
       "name": "Seasons on recurring stops",
       "feature": null,
       "description": "On a weekly or bi-weekly stop's job screen: see its season, and set or change it from the field (with permission to change jobs), across the new year too. Needs signal.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F157",
+      "app": "Admin site",
+      "area": "Customers",
+      "name": "Language per customer",
+      "feature": null,
+      "description": "On the customer form: English, Español, or the company default. Every text and email TruckSide writes to them goes out in it (schedule updates, rain days, receipts, change orders, site logs, review requests, follow-ups, bills and visit charges), with links opening their pages in it.",
+      "plan": "All plans",
+      "built": true
+    },
+    {
+      "id": "F158",
+      "app": "Crew app",
+      "area": "Customers",
+      "name": "Language per customer",
+      "feature": null,
+      "description": "Pick the language when adding a customer, or change it on the job screen when you find out on site; their texts and emails follow it.",
       "plan": "All plans",
       "built": true
     }

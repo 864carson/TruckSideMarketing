@@ -1,6 +1,6 @@
 # TruckSide marketing site
 
-The public site that sells TruckSide (the app is in 864carson/TruckSide, formerly RightHandyman) to drainage and landscaping contractors. TruckSide was called DrainBid until October 2026; the logo in `kit/brand` is an interim one.
+The public site that sells TruckSide (the app is in 864carson/TruckSide, formerly RightHandyman) to drainage and landscaping contractors. TruckSide was called DrainBid until October 2026. The logo in `kit/brand` is the shovel route mark and the TruckSide wordmark (October 2026), built in the app repo; screenshots in `kit/screenshots` taken before then still show the old logo.
 
 ## Sources of truth
 

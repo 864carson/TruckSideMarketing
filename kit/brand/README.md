@@ -1,6 +1,8 @@
 # TruckSide brand assets
 
-**Interim set (October 2026).** The product was renamed from DrainBid to TruckSide. These files are a stand-in until a designer's logo is ready: the wordmark is Barlow Condensed Bold outlined to vector shapes, the mark and app icons an orange T on Dark Slate, in the old logo's colors and layout. Replace the files under the same names and everything that uses them follows.
+**The TruckSide logo (October 2026).** The mark is the *shovel route*: a T-grip shovel whose grip is the T, whose shaft bends like the road to the next stop, and which ends in the spade. The wordmark is "TruckSide" in Barlow Condensed Bold, outlined to vector shapes.
+
+The logo, mark and icon files are built in the app repo (864carson/TruckSide, `assets/brand/build`: `build_brand.py`, then `rasterize.js`) and copied here under the same names; change them there, never by hand. The Office templates are rebuilt from them with `build/build-office.py`, and their previews with `build/build-previews.sh`.
 
 How to use these (clear space, color pairings, type, print and signage) is in the [product style guide](../../docs/style-guide/README.md).
 
@@ -13,7 +15,7 @@ UT Orange #FF8200 · Dark Slate #1C242B · Night Slate #121826 · Off-White #F4F
 - logo/truckside-logo-light: on white or light backgrounds
 - logo/truckside-logo-dark: on dark backgrounds
 - logo/truckside-logo-black / -white: one-color printing (decals, shirts, stamps)
-- mark/: the T alone, for tight spaces and avatars
+- mark/: the shovel route mark alone, for tight spaces and avatars
 - Prefer the SVGs on the web. Use the PNGs (600/1200/2400 px wide) where SVG isn't accepted.
 
 ## Web: copy icons/web/* into your site's public root, then add to <head>

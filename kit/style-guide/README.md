@@ -61,7 +61,7 @@ TruckSide helps drainage and landscaping contractors bid faster, get paid sooner
 
 ## Logo and mark
 
-The logo is the orange T followed by the TRUCKSIDE wordmark. **It's an interim logo** (October 2026): Barlow Condensed Bold outlined to vector shapes, in the old DrainBid logo's colors and layout, until a designer's TruckSide logo replaces it. It's pure vector shapes, about 3.7 : 1 wide, and is used only from the files in `assets/brand`. The pictures in `images/` still show the DrainBid logo; the rules they illustrate are the same.
+The logo is the mark followed by the TruckSide wordmark (October 2026). The mark is the **shovel route**: a T-grip shovel whose grip is the T, whose shaft bends like the road to the next stop, and which ends in the spade -- the trucks, the routes and the hands-on work. The wordmark is Barlow Condensed Bold in title case, as the name is written. Both are pure vector shapes, the logo about 4 : 1 wide, built by `assets/brand/build` (`build_brand.py`, then `rasterize.js`) and used only from the files in `assets/brand`. The slot in the grip and the line on the spade are cut out of the shape, so the one-color versions keep them on any background.
 
 ![Every TruckSide logo and mark variant on its correct background: light logo on White and Off-White, dark logo on Dark Slate and Night Slate, one-color black on orange, one-color white on slate, then the light and dark marks, the iOS and Android app icons, and the favicon at 32 and 16 px](images/01-logos.png)
 
@@ -69,15 +69,15 @@ The logo is the orange T followed by the TRUCKSIDE wordmark. **It's an interim l
 
 | File | Colors | Use on | Typical uses |
 | --- | --- | --- | --- |
-| `logo/truckside-logo-light` | Orange T, Dark Slate TRUCK, Deep Purple SIDE | White, Off-White or light photos | Marketing site header, letterhead, email to account owners, documents |
-| `logo/truckside-logo-dark` | Orange T, Off-White TRUCK, Orange SIDE | Dark Slate, Night Slate or dark photos | Admin sidebar, app chrome, dark slides, vehicle wraps on dark paint |
+| `logo/truckside-logo-light` | Orange mark, Dark Slate "Truck", Deep Purple "Side" | White, Off-White or light photos | Marketing site header, letterhead, email to account owners, documents |
+| `logo/truckside-logo-dark` | Orange mark, Off-White "Truck", Orange "Side" | Dark Slate, Night Slate or dark photos | Admin sidebar, app chrome, dark slides, vehicle wraps on dark paint |
 | `logo/truckside-logo-black` / `-white` | One color | Anywhere only one ink is possible | Decals, embroidery, screen-printed shirts, rubber stamps, fax |
-| `mark/truckside-mark-*` | The T alone | Spaces too small or too square for the wordmark | Avatars, social profile images, app icon, favicon, watermark |
+| `mark/truckside-mark-*` | The shovel route mark alone | Spaces too small or too square for the wordmark | Avatars, social profile images, app icon, favicon, watermark |
 | `icons/web`, `icons/ios`, `icons/android` | Prepared app and browser icons | As named | Install exactly as `assets/brand/README.md` describes |
 
 Prefer SVG on screens. Use the PNGs (600, 1200 or 2400 px wide) only where SVG isn't accepted, picking the smallest that's still at least twice the display size.
 
-**Clear space.** Keep empty space around the logo equal to half the height of the T on every side. Nothing (text, photo edges, other logos, a page edge) enters it.
+**Clear space.** Keep empty space around the logo equal to half the height of the mark on every side. Nothing (text, photo edges, other logos, a page edge) enters it.
 
 **Minimum sizes**
 
@@ -96,14 +96,14 @@ Below these sizes, switch from the logo to the mark; below the mark's minimum, u
 - Recolor, outline, add shadows, gradients, glows or bevels
 - Stretch, squash, rotate, skew or crop any part
 - Rebuild the wordmark in a font, or change its case or spacing
-- Separate the T from the wordmark and rearrange them (use the mark on its own instead)
-- Put the logo inside a sentence, or use the T as a letter in a word
+- Separate the mark from the wordmark and rearrange them (use the mark on its own instead)
+- Put the logo inside a sentence, or use the mark as a letter in a word
 - Place it on busy photos, patterns or low-contrast colors
 - Combine it with a contractor's logo into one lockup (they sit side by side, with clear space, see Customer-facing pages)
 
-![Logo clear space: keep half the height of the D clear on every side. Below, eight misuses: stretched, recolored, rotated, outlined, drop shadow, busy photo background, low contrast, rearranged lockup](images/02-logo-usage.png)
+![Logo clear space: keep half the height of the mark clear on every side. Below, eight misuses: stretched, recolored, rotated, a drop shadow, a busy background, the light logo on dark, the full-color logo on orange, and the name retyped in a font](images/02-logo-usage.png)
 
-**App icon and favicon.** Both use the mark on Dark Slate (`#1C242B`), which is also the browser `theme-color`. The iOS icon has square corners and no transparency (iOS rounds it). The Android adaptive icon has its own foreground and background layers. All are ready in `assets/brand/icons`; don't export new ones.
+**App icon and favicon.** Both use the orange mark on Dark Slate (`#1C242B`), which is also the browser `theme-color`. The iOS icon has square corners and no transparency (iOS rounds it). The Android adaptive icon has its own foreground and background layers, with the mark inside the round mask's safe zone. All are ready in `assets/brand/icons`; to change them, change `assets/brand/build` and run it, never edit a PNG by hand.
 
 ## Color system
 
@@ -712,7 +712,7 @@ For contractors, the same layout carries the contractor's logo and details; Truc
 - Front: Dark Slate background, dark logo centered at 1.8 in wide, nothing else.
 - Back: White; name in Barlow Condensed Bold 14 pt, title in Inter 8 pt Slate 500, then phone, email and website in Inter 8 pt; a 2 pt orange rule above the contact lines.
 
-**Envelopes.** #10 (4.125 x 9.5 in): light logo 1.25 in wide top left with the return address in Inter 8 pt beneath; no orange except the T in the logo. Window envelopes must line up with the letterhead's recipient block (top of block 2.0 in from the top edge, 0.875 in from the left).
+**Envelopes.** #10 (4.125 x 9.5 in): light logo 1.25 in wide top left with the return address in Inter 8 pt beneath; no orange except the mark in the logo. Window envelopes must line up with the letterhead's recipient block (top of block 2.0 in from the top edge, 0.875 in from the left).
 
 **Printed estimates and invoices (PDF)**
 
