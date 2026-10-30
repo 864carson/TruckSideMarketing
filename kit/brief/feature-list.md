@@ -1,4 +1,4 @@
-# Feature list (153 features)
+# Feature list (154 features)
 
 Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-30). Same data: ../data/features.json.
 
@@ -107,7 +107,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Schedule history** (Crew Pro): Who scheduled, moved, reordered or locked what and when.
 - **Rain day: batch reschedule** (Solo Founder): Move a whole day's stops for all/selected crews to another date in one step, keeping order, and text every customer the new date.
 - **Skip a visit** (All plans): A weekly or bi-weekly stop's next visits on its job page; skip one with a reason (customer away, lawn dormant) and it leaves that day's route and isn't billed; undo any time. Optionally text the customer, with their next visit.
-- **Seasons on recurring stops** (All plans): On a weekly or bi-weekly stop's job page: the part of the year it runs (say, March 15 to November 15), every year, and optionally every other week from a day in the fall. Off season it's off the route and not billed. A pre-pay plan offer fills in from the season and the visits on the schedule.
+- **Seasons on recurring stops** (All plans): On a weekly or bi-weekly stop's job page: the part of the year it runs (say, March 15 to November 15, or across the new year, November 15 to March 15, for snow removal), every year, and optionally every other week later in the season. Off season it's off the route and not billed. A pre-pay plan offer fills in from the season and the visits on the schedule.
 
 ### Time tracking
 
@@ -220,6 +220,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Today: crew's route** (All plans): Today's stops for your crew in order, everything saved for offline use.
 - **On my way** (Solo Founder): The crew lead taps On my way on a stop and the customer gets a text with an ETA in minutes from the phone's location.
 - **Skip today's visit** (All plans): On the Complete Today's Visit screen: skip it with an optional reason, and optionally text the customer; off the route, not billed; works with no signal. If the crew does it anyway, it's billed as usual.
+- **Seasons on recurring stops** (All plans): On a weekly or bi-weekly stop's job screen: see its season, and set or change it from the field (with permission to change jobs), across the new year too. Needs signal.
 
 ### Time tracking
 
