@@ -53,6 +53,11 @@ export const launch = {
    * and toll-free registration have been approved.
    */
   ownTextingNumber: false,
+  /**
+   * Check and cash payments text the customer a receipt, and staff can record part of the
+   * balance (TruckSide branch ccr-994de391-54321m): flip once it's merged and deployed.
+   */
+  checkCashReceipts: false,
 };
 
 /** Feature ids (kit/data/features.json) held back by the switches above, for features every plan has. */
@@ -61,6 +66,14 @@ export const heldBackFeatureIds = new Set<string>([
   ...(launch.ownStripeAccount ? [] : ['F138']),
   ...(launch.ownTextingNumber ? [] : ['F139']),
 ]);
+
+/**
+ * Features whose new wording in kit/data/features.json is held back by the switches above:
+ * the wording the deployed app matches, shown until the switch flips.
+ */
+export const heldBackWording: Record<string, { en: string; es: string }> = launch.checkCashReceipts
+  ? {}
+  : { F103: { en: 'See invoice, record check/cash payment, resend link.', es: 'Vea la factura, registre un pago en cheque o efectivo y reenvíe el enlace.' } };
 
 /** Plan-feature keys (kit/data/plan-features.json) held back by the switches above. */
 export const heldBackFeatureKeys = new Set<string>([

@@ -7,8 +7,9 @@ import FinalCta from '../../../components/FinalCta.astro';
 import { launch } from '../../../config/site';
 import { onlinePaymentFee } from '../../../lib/plans';
 
-// Blocks alternate left/right; the Stripe account block goes after whichever comes last.
+// Blocks alternate left/right; the Stripe account block goes after whichever comes last, then the receipts block.
 const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : launch.quickbooksTwoWay;
+const receiptsFlipped = launch.ownStripeAccount ? lastFlipped : !lastFlipped;
 ---
 
 <Base title="Cobros y depósitos por mensaje para contratistas" description="Cobre depósitos cuando el cliente firma, envíe la factura final por mensaje con fotos del trabajo terminado y guarde tarjetas para las paradas recurrentes.">
@@ -49,6 +50,13 @@ const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : lau
       <FeatureBlock title="El dinero va a su cuenta de Stripe" plan="Free Starter" id="su-cuenta-de-stripe" flip={!lastFlipped}>
         <p>Conecte la cuenta de Stripe que ya usa, o cree una desde Configuración. Los pagos de sus clientes van directo a ella, y Stripe deposita el dinero en su banco.</p>
         <p class="muted">TruckSide se queda con el {onlinePaymentFee} de cada pago. Las comisiones de Stripe son aparte. Las dos aparecen en su exportación contable.</p>
+      </FeatureBlock>
+    )}
+    {launch.checkCashReceipts && (
+      <FeatureBlock title="Cheque y efectivo también con recibo" plan="Todos los planes" id="cheque-y-efectivo" flip={receiptsFlipped}>
+        <p>Registre un pago en cheque o efectivo desde la oficina o la app del equipo. Su cliente recibe por mensaje el mismo recibo que con un pago con tarjeta.</p>
+        <p>¿Pagó una parte? Registre lo que pagó. El mensaje y la factura muestran lo que falta, y puede pagar el resto con tarjeta desde la misma factura.</p>
+        <p class="muted">En inglés o español, y nunca a un cliente que respondió STOP.</p>
       </FeatureBlock>
     )}
   </div>

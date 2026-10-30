@@ -41,6 +41,7 @@ Everything is in **English and Spanish**, for the crew and for the homeowner, sw
 2. **Get paid faster.**
    - Homeowner signs on their phone (typed or drawn) and pays the deposit by card in the same page (Stripe).
    - Text-to-pay final bill with completion photos and sign-off.
+   - Check and cash (every plan; held back until merged and deployed, see claims-and-compliance.md): the office or the crew app records it, all of the balance or part of it, and the customer gets the same receipt text a card payment sends, with what's left when it's part. The rest can be paid by card from the same bill.
    - **Paid into your own Stripe account** (every plan; held back until launch, see claims-and-compliance.md): connect the Stripe account you already use or set one up from TruckSide; the money goes straight to it and Stripe pays out to your bank. TruckSide keeps 0.5% of each payment; Stripe's fees are separate.
    - **Google review request at the end of every project** (every plan, Free Starter included): when a job is completed, the customer gets one text thanking them, with a link to the company's Google review page, 2 hours later by default (the company picks 0-72 hours), between 9 AM and 6 PM, in English or Spanish. Off until the owner turns it on in Settings with the review link. The office can send it now or cancel it from the job page.
    - Card on file and pre-pay season plans for recurring stops (Solo Founder); the plan offer fills in from the stop's season and the visits on its schedule.

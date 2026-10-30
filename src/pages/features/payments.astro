@@ -6,8 +6,9 @@ import FinalCta from '../../components/FinalCta.astro';
 import { launch } from '../../config/site';
 import { onlinePaymentFee } from '../../lib/plans';
 
-// Blocks alternate left/right; the Stripe account block goes after whichever comes last.
+// Blocks alternate left/right; the Stripe account block goes after whichever comes last, then the receipts block.
 const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : launch.quickbooksTwoWay;
+const receiptsFlipped = launch.ownStripeAccount ? lastFlipped : !lastFlipped;
 ---
 
 <Base title="Contractor text-to-pay and deposits" description="Collect deposits when the customer signs, text the final bill with completion photos, and keep cards on file for recurring stops.">
@@ -48,6 +49,13 @@ const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : lau
       <FeatureBlock title="The money goes to your Stripe account" plan="Free Starter" id="your-stripe-account" flip={!lastFlipped}>
         <p>Connect the Stripe account you already use, or set one up from Settings. Your customers' payments go straight to it, and Stripe pays out to your bank.</p>
         <p class="muted">TruckSide keeps {onlinePaymentFee} of each payment. Stripe's processing fees are separate. Both show on your Books export.</p>
+      </FeatureBlock>
+    )}
+    {launch.checkCashReceipts && (
+      <FeatureBlock title="Cash and check get a receipt too" plan="Every plan" id="cash-and-check" flip={receiptsFlipped}>
+        <p>Record a check or cash payment from the office or the crew app. Your customer gets the same receipt text a card payment sends.</p>
+        <p>Paid part of it? Record what they paid. The text and their bill show what's left, and they can pay the rest by card from the same bill.</p>
+        <p class="muted">In English or Spanish, and never to a customer who replied STOP.</p>
       </FeatureBlock>
     )}
   </div>

@@ -17,6 +17,7 @@ Start with `brief/product-brief.md`, then `style-guide/README.md` (its "Marketin
 
 ## What changed in this version
 
+- **Receipts for check and cash, and partial payments (TruckSide branch `ccr-994de391-54321m`, 2026-10-30).** A check or cash payment recorded on a job's bill texts the customer the same receipt a card payment does, and staff can record part of the balance. F103 reworded in `data/features.json`, the feature list and `src/i18n/features.es.ts`; a product brief bullet (pillar 2); claims-and-compliance says how to describe it. The site keeps the old F103 wording and leaves the payments page's new "Cash and check get a receipt too" block off until `launch.checkCashReceipts` flips. No new screenshots yet.
 - **Email and password (TruckSide #267, 2026-10-30).** Owners can sign up, and anyone can sign in, with an email address and a password; no Google or GitHub account needed. F001 reworded, F146-F147 added (145 in all); the site plan's Start free and Log in rows say so. The Privacy Policy and SMS terms copies match the app's 2026-10-30 versions (passwords kept only as a one-way hash; password sign-in listed among the ways a team signs in).
 - **Two-step sign-in and breached passwords (TruckSide #268, 2026-10-30).** Signing in can also take a code from an authenticator app, with recovery codes for a lost phone, and a new password that has shown up in a data breach (Have I Been Pwned) is refused. F148-F150 added (148 in all). No legal page changes: only the first 5 characters of a password's hash go to Have I Been Pwned, never the password.
 - **Passkeys and Face ID unlock (2026-10-30).** Sign in on the admin site with Face ID, Touch ID, Windows Hello or a fingerprint (a passkey), no company ID or password; the crew app can unlock with Face ID or a fingerprint. F151-F152 added (150 in all). Passkeys in the crew app itself come later. Faces and fingerprints never leave the device: say that, never "we store your biometrics".
@@ -55,6 +56,7 @@ UT Orange #FF8200 (actions) · Dark Slate #1C242B · Night Slate #121826 · Off-
 7. When to headline customer schedule updates. Built (PR #211); wait until it's merged and deployed. Good candidate for a home page block: "No more 'when are you coming?' calls."
 8. When to headline Google review requests. Built on the RightHandyman branch `ccr-fd15399f-v449lm`; wait until it's merged and deployed. Screenshots of its settings card and the job page's Review request card are in `screenshots/` and `screenshots/admin-es/`.
 9. When to headline Export your data. Built in RightHandyman PR #220; wait until it's merged and deployed (`launch.dataExport`).
+10. When to show receipts for check and cash, and partial payments. Built on the TruckSide branch `ccr-994de391-54321m`; flip `launch.checkCashReceipts` once it's merged and deployed. A screenshot of the Record a payment form (on sample data) would help the payments page block.
 
 ## Keeping it current
 

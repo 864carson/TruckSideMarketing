@@ -110,7 +110,7 @@ export const featuresEs: Record<string, [name: string, description: string]> = {
   F100: ['Completar el trabajo con fotos', 'Fotos del trabajo terminado, y el cliente recibe la factura por mensaje automáticamente.'],
   F101: ['Factura que se paga por mensaje', 'Al terminar, el cliente recibe un mensaje con fotos y un enlace para pagar el saldo (con el depósito ya descontado).'],
   F102: ['Página de la factura y visto bueno', "Fotos del trabajo terminado, la factura, Pagar (Stripe) y un visto bueno opcional de 'el trabajo está completo'."],
-  F103: ['Factura del trabajo', 'Vea la factura, registre un pago en cheque o efectivo y reenvíe el enlace.'],
+  F103: ['Factura del trabajo', 'Vea la factura, registre un pago en cheque o efectivo (todo el saldo o una parte; el cliente recibe un recibo por mensaje) y reenvíe el enlace.'],
   F104: ['Tarjeta guardada (enlace para guardar la tarjeta)', 'Envíe al cliente un enlace para guardar una tarjeta para las visitas recurrentes; los datos de la tarjeta nunca pasan por TruckSide.'],
   F105: ['Completar la visita de hoy (paradas semanales)', 'Fotos, y la visita se cobra sola: plan prepagado, tarjeta guardada o factura por mensaje.'],
   F106: ['Planes de temporada prepagados', 'Ofrezca una temporada de visitas con hasta 25% de descuento; el cliente paga con un enlace; las visitas se descuentan solas.'],
