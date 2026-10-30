@@ -1,4 +1,4 @@
-# Feature list (150 features)
+# Feature list (151 features)
 
 Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-30). Same data: ../data/features.json.
 
@@ -10,6 +10,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Google / GitHub sign-in** (All plans): One-tap sign-in with Google or GitHub; sessions refresh automatically and can be signed out on every device.
 - **Email and password** (All plans): Sign up and sign in with your email and a password, no Google or GitHub account needed; Forgot password emails a code. Set or change it under Your account (your name in the sidebar); changing it signs your other devices out and emails you.
 - **Two-step sign-in** (All plans): Under Your account: scan a QR code with an authenticator app, and signing in (password, code, Google or GitHub) also takes the app's 6-digit code. Ten one-time recovery codes for a lost phone; the owner can turn it off for someone who lost theirs (Settings > Team).
+- **Require two-step sign-in** (All plans): Settings > Team: the owner requires two-step sign-in for everyone. Anyone without it is walked through setting it up the next time they open TruckSide, in the admin site or the crew app, and can't do anything else until they do; they're emailed when it's turned on. Shows who hasn't set it up yet.
 - **Breached-password check** (All plans): A new password that has shown up in a data breach is refused, checked with Have I Been Pwned without the password ever leaving TruckSide.
 - **Passkeys** (All plans): Sign in with Face ID, Touch ID, Windows Hello or a fingerprint, with no company ID or password. Add one on each computer or phone under Your account; name, remove, and see when each was last used.
 - **English & Spanish** (All plans): Every admin screen switches between English and Spanish with a flag button.
