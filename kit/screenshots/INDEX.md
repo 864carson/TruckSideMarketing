@@ -1,23 +1,22 @@
 # Screenshots
 
-**Renamed to TruckSide (October 2026).** Every screenshot here was taken before the rename, so screens that show the app's own logo or name (the admin sidebar, sign-in, the crew app's Account screen, emails, "Powered by" lines) still say DrainBid. The text around them is updated. Retake them with the click-through once the final TruckSide logo replaces the interim one; card crops and crew app screens without the logo are fine to use now.
+**Retaken with the TruckSide logo (2026-10-30).** Every click-through screen (product-flows/, product-flows-es/) and the "Export your data" screens were retaken after the rename and the new logo (TruckSide #273), so the admin sidebar, sign-in, the crew app's Account screen and the "Powered by" lines show TruckSide and the shovel route logo. admin-quickbooks-two-way.png keeps its PR #209 rendering with the name corrected in its text. The other crops and crew app screens never showed the logo or the old name.
 
-Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-18 with `node clickthrough/run.js --no-branding` on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
+Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-30 with `node clickthrough/run.js --no-branding --spanish` on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
 
 Notes before using them:
 - The sample company skipped the logo upload, so the app chrome (admin site and crew app) is TruckSide Dark Slate.
-- Kept from the 2026-10-15 run on purpose, with the sample company's own logo and brown brand color (the white-label feature): the homeowner pages (D4-01, D4-02, D4-03, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
+- From a branded run the same day, with the sample company's own logo (a navy "AD" badge and "Acme Drainage") and the color picked from it (the white-label feature): the homeowner pages (D4-01, D4-02, D4-03, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
 
 ## Spanish (product-flows-es/, admin-es/)
 
-The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 with `node clickthrough/run.js --no-branding --spanish`. The homeowner pages, company website and S1-05 come from a branded `--spanish` run, like their English versions. The flows tap in English and switch each screen to Spanish for its picture, so the state on each screen is the same as in English.
+The same screens, same file names, with the app in Spanish, from the same 2026-10-30 runs (D10-02 is new). The homeowner pages, company website and S1-05 come from a branded `--spanish` run, like their English versions. The flows tap in English and switch each screen to Spanish for its picture, so the state on each screen is the same as in English.
 
 - The app's own text is in Spanish; the sample data the flows type (job names such as "French drain, back yard", price book items, the change order reason) stays in English. D3-05's text to Rosa is in English because it goes out in the customer's language.
-- S1-10 (upgrade dialog over Settings › Team) is from a later run with the app's fixes for plan-limit text in Spanish (RightHandyman PR #215).
 - admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). admin-es/ also has both review request screens (admin-review-request-sent.png, admin-review-request-settings.png), rendered in the same run with the admin site and the company's text language in Spanish, so the customer's text is in Spanish too. The other admin-*.png screens have no Spanish version yet.
-- admin-es/ also has the Spanish "Exporte sus datos" screens (admin-export-data.png, admin-export-data-phone.png), from RightHandyman PR #220.
+- admin-es/ also has the Spanish "Exporte sus datos" screens (admin-export-data.png, admin-export-data-phone.png), retaken 2026-10-30.
 
 ## Crew app, other trades (crew-*.png, crew-es/)
 
@@ -82,7 +81,7 @@ Seasons, skipping a visit, mowing, the minimum per visit and pre-pay plans from 
 | product-flows/S1-02.png | 2. Name the company | Create your company |
 | product-flows/S1-03.png | 3. Sign up with Google | Google account chooser › Dashboard |
 | product-flows/S1-04.png | 4. Set the alert phone | Settings › Company |
-| product-flows/S1-05.png | 5. Upload the logo (2026-10-15 run, branded) | Settings › Logo & colors |
+| product-flows/S1-05.png | 5. Upload the logo (branded run) | Settings › Logo & colors |
 | product-flows/S1-06.png | 6. Load the starter price book | Price book › Items |
 | product-flows/S1-07.png | 7. Set material prices | Price book › Material prices |
 | product-flows/S1-08.png | 8. Add a crew | Schedule › Crews |
