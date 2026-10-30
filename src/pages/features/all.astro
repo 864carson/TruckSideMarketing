@@ -15,10 +15,10 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 const planLabel = (plan: string) => (plan === 'All plans' ? 'Every plan' : plan);
 ---
 
-<Base title="Every feature" description={`All ${features.length} DrainBid features, by app and area, with the plan each one starts on.`}>
+<Base title="Every feature" description={`All ${features.length} TruckSide features, by app and area, with the plan each one starts on.`}>
   <Hero tone="light" eyebrow="Features" secondary={{ href: '/pricing', label: 'Compare plans' }}>
     <Fragment slot="headline">Every feature, every plan</Fragment>
-    <Fragment slot="subhead">All {features.length} features in DrainBid, with the plan each one starts on.</Fragment>
+    <Fragment slot="subhead">All {features.length} features in TruckSide, with the plan each one starts on.</Fragment>
   </Hero>
 
   <section class="band band--white">

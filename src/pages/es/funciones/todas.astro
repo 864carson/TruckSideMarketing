@@ -18,10 +18,10 @@ const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').t
 const planLabel = (plan: string) => (plan === 'All plans' ? 'Todos los planes' : plan);
 ---
 
-<Base title="Todas las funciones" description={`Las ${features.length} funciones de DrainBid, por app y área, con el plan desde el que está cada una.`}>
+<Base title="Todas las funciones" description={`Las ${features.length} funciones de TruckSide, por app y área, con el plan desde el que está cada una.`}>
   <Hero tone="light" eyebrow="Funciones" secondary={{ href: '/es/precios', label: 'Compare los planes' }}>
     <Fragment slot="headline">Todas las funciones, todos los planes</Fragment>
-    <Fragment slot="subhead">Las {features.length} funciones de DrainBid, con el plan desde el que está cada una.</Fragment>
+    <Fragment slot="subhead">Las {features.length} funciones de TruckSide, con el plan desde el que está cada una.</Fragment>
   </Hero>
 
   <section class="band band--white">

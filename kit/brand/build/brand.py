@@ -1,7 +1,7 @@
-"""DrainBid and Carson Labs: colors, fonts, files and the Office theme built
+"""TruckSide and Carson Labs: colors, fonts, files and the Office theme built
 from them. Shared by build-theme.py and build-office.py.
 
-Colors come from the DrainBid style guide (kit/style-guide, "Color system")
+Colors come from the TruckSide style guide (kit/style-guide, "Color system")
 and kit/brand/carson-labs/README.md; nothing here may add a color those
 don't list.
 """
@@ -15,25 +15,25 @@ import docx
 BRAND_DIR = Path(__file__).resolve().parent.parent
 KIT = BRAND_DIR.parent
 
-# Neutrals both brands share. DrainBid's palette.ts calls them Slate 100-600;
+# Neutrals both brands share. TruckSide's palette.ts calls them Slate 100-600;
 # the Carson Labs README calls the same values Steel.
 SLATE = "1C242B"        # Dark Slate: text, chrome, dark bands
 NIGHT = "121826"        # Night Slate: deepest band, section slides
 OFF_WHITE = "F4F6F8"    # Off-White: page tint, text on dark
 WHITE = "FFFFFF"
-SLATE_100 = "E9ECEF"    # raised surfaces, DrainBid input cells
+SLATE_100 = "E9ECEF"    # raised surfaces, TruckSide input cells
 STEEL_LINE = "D5DAE0"   # Slate/Steel 200: hairlines and borders
 STEEL_LIGHT = "9AA4AF"  # Slate/Steel 300: secondary text on dark, never on white
 STEEL = "5B6470"        # Slate/Steel 500: secondary text on light
 STEEL_DARK = "3A4550"   # Slate 600 / Steel 700
 
-# Carson Labs accents. No orange (DrainBid's), and no Deep Purple, so the
-# parent brand doesn't read as a darker DrainBid.
+# Carson Labs accents. No orange (TruckSide's), and no Deep Purple, so the
+# parent brand doesn't read as a darker TruckSide.
 STEEL_BLUE = "1E5A8A"   # the one accent: rules, links, table headers, icon plate
 DEEP_STEEL = "17324D"   # dark 2: deep fills, fourth chart series, icon rivets
 STEEL_TINT = "DCEBF7"   # pale blue: input cells, section slides, rule on the icon plate
 
-# DrainBid accents.
+# TruckSide accents.
 PURPLE = "4C1D95"       # Deep Purple: quiet states, second chart series
 ORANGE = "FF8200"       # UT Orange: action color; never text on white, never a big fill
 ORANGE_TEXT = "9A4A00"  # orange you can read on light backgrounds: links
@@ -47,8 +47,8 @@ A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 
 @dataclass(frozen=True)
 class Brand:
-    name: str               # "DrainBid"; also the theme name
-    key: str                # file prefix: DrainBid-Letterhead.dotx
+    name: str               # "TruckSide"; also the theme name
+    key: str                # file prefix: TruckSide-Letterhead.dotx
     style_prefix: str       # Excel cell styles: "DB Input"
     root: Path              # has logo/ and mark/; theme/, office/, previews/ are written here
     legal_line: str         # footer fine print
@@ -136,22 +136,22 @@ CARSON_LABS = Brand(
         ("Steel 300", STEEL_LIGHT, "Third chart series; rivets; never text on white"),
         ("Steel 200", STEEL_LINE, "Hairlines, borders, the plate's outline"),
     ),
-    color_rule="No orange (DrainBid's) and no Deep Purple: the parent brand stays steel and blue.",
+    color_rule="No orange (TruckSide's) and no Deep Purple: the parent brand stays steel and blue.",
     title_slide_bg=WHITE,
     section_bg=STEEL_TINT,
 )
 
-DRAINBID = Brand(
-    name="DrainBid",
-    key="DrainBid",
+TRUCKSIDE = Brand(
+    name="TruckSide",
+    key="TruckSide",
     style_prefix="DB",
     root=BRAND_DIR,
-    legal_line="DrainBid is a product of Carson Labs, LLC",
-    signature_org="DrainBid",
-    logo_light="logo/drainbid-logo-light-2400w.png",
-    logo_dark="logo/drainbid-logo-dark-2400w.png",
-    mark_light="mark/drainbid-mark-light-512.png",
-    mark_dark="mark/drainbid-mark-dark-512.png",
+    legal_line="TruckSide is a product of Carson Labs, LLC",
+    signature_org="TruckSide",
+    logo_light="logo/truckside-logo-light-2400w.png",
+    logo_dark="logo/truckside-logo-dark-2400w.png",
+    mark_light="mark/truckside-mark-light-512.png",
+    mark_dark="mark/truckside-mark-dark-512.png",
     # Style guide "Letterhead": a 4 pt UT Orange rule. Orange stays a thin accent,
     # never a fill or text on white.
     rule=ORANGE,
@@ -202,7 +202,7 @@ DRAINBID = Brand(
     color_rule="Never set UT Orange text on white, and never use orange for errors (that's Danger red).",
 )
 
-BRANDS = {"drainbid": DRAINBID, "carsonlabs": CARSON_LABS}
+BRANDS = {"truckside": TRUCKSIDE, "carsonlabs": CARSON_LABS}
 
 
 def contrast(fg, bg):
@@ -262,6 +262,6 @@ def theme_xml(brand):
 
 
 def selected(argv):
-    """Brands named on the command line (drainbid, carsonlabs), or both."""
+    """Brands named on the command line (truckside, carsonlabs), or both."""
     names = argv[1:] or list(BRANDS)
     return [BRANDS[n] for n in names]

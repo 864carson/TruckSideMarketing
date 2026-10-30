@@ -1,10 +1,10 @@
-# DrainBid product brief
+# TruckSide product brief
 
 What the marketing site is selling, in facts that can be shown in the product. Voice, audiences, messaging hierarchy and page patterns are in `../style-guide/README.md` (sections "Brand foundations", "Voice and writing" and "Marketing site and materials"). This brief doesn't repeat them; it adds the facts.
 
 ## One line
 
-DrainBid helps drainage and landscaping contractors bid faster, get paid sooner, and run their crews from a phone that works in a muddy backyard with no signal.
+TruckSide helps drainage and landscaping contractors bid faster, get paid sooner, and run their crews from a phone that works in a muddy backyard with no signal.
 
 **Promise:** Bid it before you leave the driveway, and get paid the day you finish.
 
@@ -18,7 +18,7 @@ Three apps plus pages the homeowner sees:
 
 | Piece | Who uses it | What it does |
 |---|---|---|
-| Crew app (iPhone and Android, "DrainBid") | Owner and crew in the field | Today's route, job timer, clock in/out, takeoff estimator, quote by text, site photos and 811 log, photo change orders, complete job with photos, rain day and emergency call-outs. Works with no signal: the day's route is saved on the phone, and clock-ins, timers, site logs, photos, change orders, estimates and completed jobs are saved and sent when back in range. Moving a day (rain day, emergency) needs signal |
+| Crew app (iPhone and Android, "TruckSide") | Owner and crew in the field | Today's route, job timer, clock in/out, takeoff estimator, quote by text, site photos and 811 log, photo change orders, complete job with photos, rain day and emergency call-outs. Works with no signal: the day's route is saved on the phone, and clock-ins, timers, site logs, photos, change orders, estimates and completed jobs are saved and sent when back in range. Moving a day (rain day, emergency) needs signal |
 | Admin site (web) | Owner and office | Leads, customers, jobs, estimates, price book, schedule board and crews, time, Books, reports, settings, team and plan |
 | Company website | The contractor's homeowners | A branded page with a "Request a bid" form that files a lead and texts the contractor |
 | Homeowner pages (from a text) | The contractor's homeowners | Estimate with e-signature and deposit, change order approval, bill with sign-off and payment, pre-pay plans, save a card |
@@ -41,11 +41,11 @@ Everything is in **English and Spanish**, for the crew and for the homeowner, sw
 2. **Get paid faster.**
    - Homeowner signs on their phone (typed or drawn) and pays the deposit by card in the same page (Stripe).
    - Text-to-pay final bill with completion photos and sign-off.
-   - **Paid into your own Stripe account** (every plan; held back until launch, see claims-and-compliance.md): connect the Stripe account you already use or set one up from DrainBid; the money goes straight to it and Stripe pays out to your bank. DrainBid keeps 0.5% of each payment; Stripe's fees are separate.
+   - **Paid into your own Stripe account** (every plan; held back until launch, see claims-and-compliance.md): connect the Stripe account you already use or set one up from TruckSide; the money goes straight to it and Stripe pays out to your bank. TruckSide keeps 0.5% of each payment; Stripe's fees are separate.
    - **Google review request at the end of every project** (every plan, Free Starter included): when a job is completed, the customer gets one text thanking them, with a link to the company's Google review page, 2 hours later by default (the company picks 0-72 hours), between 9 AM and 6 PM, in English or Spanish. Off until the owner turns it on in Settings with the review link. The office can send it now or cancel it from the job page.
    - Card on file and pre-pay season plans for recurring stops (Solo Founder); the plan offer fills in from the stop's season and the visits on its schedule.
    - Photo change orders ("Scope Creep Shield") approved with one tap (Solo Founder).
-   - QuickBooks Online: payments and payout deposits posted automatically (Solo Founder). **Two-way sync** (Crew Pro): customers, price book, invoices and payments kept the same in both apps; a check recorded in QuickBooks marks the DrainBid bill paid. Books export (CSV/Excel with processor fees) on every plan.
+   - QuickBooks Online: payments and payout deposits posted automatically (Solo Founder). **Two-way sync** (Crew Pro): customers, price book, invoices and payments kept the same in both apps; a check recorded in QuickBooks marks the TruckSide bill paid. Books export (CSV/Excel with processor fees) on every plan.
 3. **Run the crew from a phone that works with no signal.**
    - Schedule board, crews, day routes; drag to reorder (Free Starter). 1-tap route optimization with real driving times (Crew Pro).
    - Rain day: move a whole day's route and text every customer in one tap (Solo Founder).

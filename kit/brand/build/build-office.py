@@ -1,7 +1,7 @@
 """Writes each brand's office/ folder: Word letterhead and report (.dotx),
 PowerPoint (.potx) and Excel (.xltx) templates on the brand's theme.
 
-    python3 kit/brand/build/build-office.py [drainbid] [carsonlabs]
+    python3 kit/brand/build/build-office.py [truckside] [carsonlabs]
 
 Needs python-docx, python-pptx and openpyxl (with Pillow).
 """
@@ -272,7 +272,7 @@ def save_docx(brand, d, path):
 
 def build_letterhead(brand, path):
     """Style guide "Letterhead (US Letter, portrait)". Carson Labs swaps the
-    orange rule for Deep Purple because orange is DrainBid's."""
+    orange rule for Deep Purple because orange is TruckSide's."""
     d = base_document(brand, f"{brand.name} letterhead")
     s = d.sections[0]
     letter_size(s, top=1.75, bottom=0.95, left=0.75, right=0.75, header=0.6, footer=0.5)

@@ -1,6 +1,6 @@
-# DrainBid marketing site
+# TruckSide marketing site
 
-The public site that sells DrainBid to drainage and landscaping contractors. It's a static [Astro](https://astro.build) site. The brand, facts, prices and screenshots come from `kit/` (the DrainBid marketing kit). Read `CLAUDE.md` before changing copy.
+The public site that sells TruckSide to drainage and landscaping contractors. It's a static [Astro](https://astro.build) site. The brand, facts, prices and screenshots come from `kit/` (the TruckSide marketing kit). Read `CLAUDE.md` before changing copy.
 
 ## Handoff: where things stand (2026-10-28)
 
@@ -19,7 +19,7 @@ Start here if you're picking this up. The rest of this README covers each part i
 
 **Rules that matter** (all in `CLAUDE.md`, which wins over anything else):
 - Facts, prices and features come only from `kit/` (`kit/brief/`, `kit/data/*.json`). `kit/brief/claims-and-compliance.md` lists what never to say. A new fact goes into the kit first, from the app repo.
-- One orange "Start free" button per section, to the app's `/signup`. Name is always "DrainBid".
+- One orange "Start free" button per section, to the app's `/signup`. Name is always "TruckSide".
 - Every English page has a Spanish twin under `/es` (Spanish pages, below).
 - The calculators' math is copied from the app. With the app repo checked out next to this one (`../RightHandyman`), run `npm run test:calculators` after changing either side.
 
@@ -58,15 +58,15 @@ The site is static, so Cloudflare Pages serves `dist/` directly. No adapter or s
 
 One-time setup, in the Cloudflare dashboard:
 
-1. **Workers & Pages > Create > Pages > Connect to Git**, and pick `864carson/DrainBidMarketing`.
+1. **Workers & Pages > Create > Pages > Connect to Git**, and pick `864carson/TruckSideMarketing`.
 2. Build settings:
    - Framework preset: Astro
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Production branch: `main`
 3. **Settings > Variables and Secrets**, for both Production and Preview:
-   - `PUBLIC_SITE_URL`: the site's own URL, e.g. `https://drainbid.com`
-   - `PUBLIC_APP_URL`: the admin site, e.g. `https://admin.drainbid.com`
+   - `PUBLIC_SITE_URL`: the site's own URL, e.g. `https://truckside.com`
+   - `PUBLIC_APP_URL`: the admin site, e.g. `https://admin.truckside.com`
    - `PUBLIC_PLAUSIBLE_SCRIPT_URL`: optional, Production only (see Analytics)
 
    Both default to those placeholders when unset. Node comes from `.node-version` (22).
@@ -89,7 +89,7 @@ After that:
 | `quickbooksTwoWay` | PR #209 is deployed and run against a real QuickBooks sandbox company | Payments page block and the pricing row for Crew Pro two-way sync |
 | `customerScheduleUpdates` | PR #211 is merged and deployed | The "No more 'when are you coming?' calls" block on Home and Scheduling, and the pricing row |
 | `googleReviewRequests` | The RightHandyman branch `ccr-fd15399f-v449lm` (Google review requests) is merged and deployed | The "Ask for the review while they're happy" block (with its screenshot) on Payments and Pagos, the "On every plan" item and FAQ on Pricing and Precios, and the plan and feature rows |
-| `dataExport` | RightHandyman PR #220 (Export your data) is merged and deployed | The "Leave any time with your data" block on Switch and Cambiarse, the "Export all your data" line and "What if DrainBid isn't for me?" FAQ on Pricing and Precios, and the feature on Every feature and Todas. Screenshots: `admin-export-data` (desktop) and `admin-export-data-phone`, English and Spanish |
+| `dataExport` | RightHandyman PR #220 (Export your data) is merged and deployed | The "Leave any time with your data" block on Switch and Cambiarse, the "Export all your data" line and "What if TruckSide isn't for me?" FAQ on Pricing and Precios, and the feature on Every feature and Todas. Screenshots: `admin-export-data` (desktop) and `admin-export-data-phone`, English and Spanish |
 | `emergencyCallouts` | RightHandyman PR #224 (emergency call-outs on Crew Pro) is merged and deployed | The "Emergency call? Clear the day in 2 taps" block (Crew Pro) on Scheduling and Agenda, the Crew Pro plan row on Pricing and Precios, and F136-F137 on Every feature and Todas. Screenshots: D10-02 (English), D10-01 (Spanish) |
 | `customerStories` | There are real quotes with name, company, town and permission | Customers in the nav (the page itself is noindex until then) |
 | `appStoreBadges` | Both apps are in the stores | Not built yet |

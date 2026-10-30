@@ -1,5 +1,5 @@
 /**
- * The facts the legal pages fill in: who DrainBid is, how to reach it, and the
+ * The facts the legal pages fill in: who TruckSide is, how to reach it, and the
  * governing law. Mirrors src/legal/details.js in the app repo (864carson/RightHandyman);
  * fill them in there and here together.
  *
@@ -9,8 +9,8 @@
  */
 export const LEGAL_DETAILS = {
   company: 'Carson Software Labs LLC',
-  product: 'DrainBid',
-  /** e.g. "legal@drainbid.com" */
+  product: 'TruckSide',
+  /** e.g. "legal@truckside.com" */
   contactEmail: null as string | null,
   /** Street address for legal notices. */
   mailingAddress: null as string | null,

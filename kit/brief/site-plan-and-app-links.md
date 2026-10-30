@@ -24,7 +24,7 @@ Spanish: the product is fully bilingual and many crews and homeowners prefer Spa
 
 ## Links into the app
 
-Production domains aren't set anywhere in the app repo yet (the README uses `admin.drainbid.com` and `app.drainbid.com` only as examples). Decide them, then:
+Production domains aren't set anywhere in the app repo yet (the README uses `admin.truckside.com` and `app.truckside.com` only as examples). Decide them, then:
 
 | Button | Goes to |
 |---|---|
@@ -33,7 +33,7 @@ Production domains aren't set anywhere in the app repo yet (the README uses `adm
 | Get the app | App Store / Google Play once published |
 | Pricing "Choose plan" | Sign-up first; paid plans are bought inside the app (Settings › Plan & billing, Stripe Checkout). There's no public checkout link |
 
-App-side settings to update when the domains are chosen: `OAUTH_REDIRECT_URIS`, `BILLING_RETURN_URLS`, `PUBLIC_APP_URL` (see the app repo's README and `.env.example`). The admin site's "Powered by DrainBid" footer on homeowner pages should link to the marketing site.
+App-side settings to update when the domains are chosen: `OAUTH_REDIRECT_URIS`, `BILLING_RETURN_URLS`, `PUBLIC_APP_URL` (see the app repo's README and `.env.example`). The admin site's "Powered by TruckSide" footer on homeowner pages should link to the marketing site.
 
 ## SEO starting points
 

@@ -6,7 +6,7 @@ import Analytics from '../components/Analytics.astro';
 import { langFromPath, langs, pageInEachLang, t } from '../i18n';
 
 interface Props {
-  /** Page title, without the "DrainBid" suffix. Omit on the home page. */
+  /** Page title, without the "TruckSide" suffix. Omit on the home page. */
   title?: string;
   description: string;
   /** Keep placeholder pages (legal drafts, unlaunched pages) out of search results. */
@@ -17,7 +17,7 @@ const { title, description, noindex = false } = Astro.props;
 // Spanish pages live under /es (src/i18n).
 const lang = langFromPath(Astro.url.pathname);
 const s = t(lang);
-const fullTitle = title ? `${title} | DrainBid` : s.defaultTitle;
+const fullTitle = title ? `${title} | TruckSide` : s.defaultTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // hreflang links between the languages, on pages that have both, in the canonical URL's form.
 const versions = pageInEachLang(Astro.url.pathname);
@@ -37,7 +37,7 @@ const alternate = (path: string) => new URL(canonical.pathname.endsWith('/') && 
     {versions && <link rel="alternate" hreflang="x-default" href={alternate(versions.en)} />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DrainBid" />
+    <meta property="og:site_name" content="TruckSide" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders each brand's previews/*.png from its built templates and icons, for the READMEs.
-#   kit/brand/build/build-previews.sh [drainbid] [carsonlabs]
+#   kit/brand/build/build-previews.sh [truckside] [carsonlabs]
 # Needs LibreOffice (soffice), Poppler (pdftoppm) and ImageMagick, with the
 # fonts in kit/fonts/desktop installed so the renders use Barlow Condensed and Inter.
 set -euo pipefail
@@ -33,10 +33,10 @@ app_icons() {
     -resize 160x160 -bordercolor "$bg" -border 10 +append "$out/app-icons.png"
 }
 
-for name in "${@:-drainbid carsonlabs}"; do
+for name in "${@:-truckside carsonlabs}"; do
   for n in $name; do
     case "$n" in
-      drainbid) render "$brand_dir" DrainBid ;;
+      truckside) render "$brand_dir" TruckSide ;;
       carsonlabs) render "$brand_dir/carson-labs" CarsonLabs; app_icons "$brand_dir/carson-labs" ;;
       *) echo "unknown brand: $n" >&2; exit 1 ;;
     esac

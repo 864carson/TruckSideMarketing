@@ -52,7 +52,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
   ...(launch.dataExport
     ? [
         {
-          q: '¿Y si DrainBid no es para mí?',
+          q: '¿Y si TruckSide no es para mí?',
           a: 'Descargue todos sus datos desde Configuración › Empresa: hojas de cálculo de sus clientes, trabajos, cotizaciones, facturas y pagos, una copia completa de cada registro y sus fotos. Su lista de clientes se puede importar en la mayoría de los otros CRM.',
         },
       ]
@@ -60,7 +60,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
   launch.ownStripeAccount
     ? {
         q: '¿Cómo funcionan los pagos con tarjeta?',
-        a: `Sus clientes pagan con tarjeta a su propia cuenta de Stripe, y Stripe deposita el dinero en su banco. DrainBid se queda con el ${onlinePaymentFee} de cada pago, en todos los planes. Las comisiones de Stripe son aparte. Las dos aparecen en la exportación contable.`,
+        a: `Sus clientes pagan con tarjeta a su propia cuenta de Stripe, y Stripe deposita el dinero en su banco. TruckSide se queda con el ${onlinePaymentFee} de cada pago, en todos los planes. Las comisiones de Stripe son aparte. Las dos aparecen en la exportación contable.`,
       }
     : {
         q: '¿Cómo funcionan los pagos con tarjeta?',
@@ -78,7 +78,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
     ? [
         {
           q: '¿Puedo enviar mensajes a mis clientes desde mi propio número?',
-          a: 'Sí, en todos los planes. En Configuración › Número de mensajes, elija un número local (necesita su EIN) o uno gratuito. Primero lo revisan las compañías telefónicas, lo que normalmente tarda unos días. Mientras lo aprueban, sus mensajes salen del número de DrainBid con el nombre de su empresa. Las llamadas a su número timbran a su teléfono.',
+          a: 'Sí, en todos los planes. En Configuración › Número de mensajes, elija un número local (necesita su EIN) o uno gratuito. Primero lo revisan las compañías telefónicas, lo que normalmente tarda unos días. Mientras lo aprueban, sus mensajes salen del número de TruckSide con el nombre de su empresa. Las llamadas a su número timbran a su teléfono.',
         },
       ]
     : []),
@@ -91,7 +91,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
   ...(launch.googleReviewRequests
     ? [
         {
-          q: '¿DrainBid puede pedirles reseñas en Google a mis clientes?',
+          q: '¿TruckSide puede pedirles reseñas en Google a mis clientes?',
           a: 'Sí, en todos los planes, incluido Free Starter. Agregue su enlace de reseñas de Google en Configuración y cada cliente recibe un mensaje pidiéndole una reseña cuando usted completa su trabajo.',
         },
       ]
@@ -99,7 +99,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
 ];
 ---
 
-<Base title="Precios" description={`Planes de DrainBid para contratistas de drenaje y jardinería. Empiece gratis; planes de pago desde ${dollars(lowestPaidMonthly)}/mes.`}>
+<Base title="Precios" description={`Planes de TruckSide para contratistas de drenaje y jardinería. Empiece gratis; planes de pago desde ${dollars(lowestPaidMonthly)}/mes.`}>
   <Hero tone="light" eyebrow="Precios" secondary={{ href: '#plans', label: 'Compare los planes' }}>
     <Fragment slot="headline">Empiece gratis. Mejore su plan al crecer.</Fragment>
     <Fragment slot="subhead">Free Starter cuesta $0 para hasta 25 clientes. Los planes de pago empiezan en {dollars(lowestPaidMonthly)}/mes, y con el pago anual obtiene 2 meses gratis.</Fragment>
@@ -109,7 +109,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
     <div class="container">
       <PricingCards />
       {launch.ownStripeAccount && (
-        <p class="fee-note">Pagos en línea en todos los planes: DrainBid se queda con el {onlinePaymentFee} de cada pago que hacen sus clientes. Las comisiones de Stripe son aparte.</p>
+        <p class="fee-note">Pagos en línea en todos los planes: TruckSide se queda con el {onlinePaymentFee} de cada pago que hacen sus clientes. Las comisiones de Stripe son aparte.</p>
       )}
     </div>
   </section>

@@ -1,7 +1,7 @@
 {
   "generatedFrom": "864carson/RightHandyman (PR #224, emergency call-outs on Crew Pro), src/config/subscriptionTiers.js, src/lib/billing/featureGating.js, src/config/featureInventory.js",
   "generatedAt": "2026-10-21",
-  "note": "Default plan assignments. DrainBid staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
+  "note": "Default plan assignments. TruckSide staff can move a plan feature on the admin site (Platform > Plan features); check there before publishing.",
   "planFeatures": [
     {
       "key": "basic_estimator",

@@ -1,5 +1,5 @@
 /**
- * The DrainBid brand palette: the raw colors, named for what they are.
+ * The TruckSide brand palette: the raw colors, named for what they are.
  * Apps never use these directly -- they use the semantic roles in
  * themes.ts, so "what is a primary button" is decided in one place.
  */

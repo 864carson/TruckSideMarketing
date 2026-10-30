@@ -5,8 +5,8 @@ import { legalDraft } from './src/legal/details.ts';
 import { pageInEachLang } from './src/i18n/index.ts';
 
 // The production domain isn't decided yet (kit/README.md, "Decisions still open").
-// Set PUBLIC_SITE_URL when it is; drainbid.com is only a placeholder.
-const site = process.env.PUBLIC_SITE_URL ?? 'https://drainbid.com';
+// Set PUBLIC_SITE_URL when it is; truckside.com is only a placeholder.
+const site = process.env.PUBLIC_SITE_URL ?? 'https://truckside.com';
 
 /**
  * Pages in the sitemap. Legal pages stay out until src/legal/details.ts has no placeholders left;

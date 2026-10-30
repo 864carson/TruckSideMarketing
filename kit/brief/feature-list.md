@@ -15,7 +15,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Company settings** (All plans): Company name, the work you do, alert phone for business texts, estimate validity (days), logo URL and contract terms.
 - **Logo & colors (branding)** (All plans): Upload a logo; brand colors are pulled from it (or picked) and applied to the admin, crew app, website, estimate pages and emails, with contrast rules that keep everything readable in sunlight.
 - **Proof of insurance** (All plans): Upload certificates of insurance (PDF/photo); tracks expiry, warns before renewal, and shows current certificates on estimates.
-- **Support access log** (All plans): Owners see every time DrainBid support opened their account and what sensitive data was revealed.
+- **Support access log** (All plans): Owners see every time TruckSide support opened their account and what sensitive data was revealed.
 - **Export your data** (All plans): The owner downloads everything the company has in one .zip: spreadsheets (customers in columns other CRMs import, jobs, estimates, invoices, payments, expenses, time, price book, team, texts, emails), a complete JSON copy of every record and setting, and every photo, receipt and insurance certificate.
 - **Google review requests** (Free Starter): Turn the automatic review request on or off, paste the Google review link, and pick the delay and the language. Every plan.
 
@@ -121,8 +121,8 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Getting paid
 
 - **Job invoice** (All plans): See invoice, record check/cash payment, resend link.
-- **Online payments to your own Stripe account** (All plans; held back until launch): Settings › Integrations: connect the Stripe account you already use, or set one up with Stripe from DrainBid. Customer payments go straight to that account and Stripe pays out to your bank; DrainBid keeps 0.5% of each payment, Stripe's processing fees are separate. Owners are emailed if Stripe pauses payments or payouts. US businesses, US dollars.
-- **Card on file (save-a-card link)** (Solo Founder): Text the customer a link to save a card for recurring visits; card details never touch DrainBid.
+- **Online payments to your own Stripe account** (All plans; held back until launch): Settings › Integrations: connect the Stripe account you already use, or set one up with Stripe from TruckSide. Customer payments go straight to that account and Stripe pays out to your bank; TruckSide keeps 0.5% of each payment, Stripe's processing fees are separate. Owners are emailed if Stripe pauses payments or payouts. US businesses, US dollars.
+- **Card on file (save-a-card link)** (Solo Founder): Text the customer a link to save a card for recurring visits; card details never touch TruckSide.
 - **Pre-pay season plans** (Solo Founder): Offer a season of visits with up to 25% discount; customer pays by link; visits draw down automatically.
 - **Customer billing section** (All plans): Card on file, price per visit, plans remaining, visit charges.
 
@@ -137,7 +137,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Messages
 
 - **Two-way texting** (All plans): Text a customer; replies show in the conversation; delivery status and errors; STOP handling.
-- **Your own texting number** (All plans; held back until launch): Settings › Texting number: a local number (needs the company's EIN) or a toll-free one for customer texts. DrainBid registers it with the phone carriers; until they approve it, texts come from DrainBid's number with the company name. Replies come straight to the company; calls to the number ring its alert phone. US only.
+- **Your own texting number** (All plans; held back until launch): Settings › Texting number: a local number (needs the company's EIN) or a toll-free one for customer texts. TruckSide registers it with the phone carriers; until they approve it, texts come from TruckSide's number with the company name. Replies come straight to the company; calls to the number ring its alert phone. US only.
 - **Email customers** (All plans): Send branded emails (company name, logo, colors) with delivery status.
 
 ### Dashboard
