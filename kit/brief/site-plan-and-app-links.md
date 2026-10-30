@@ -29,7 +29,7 @@ Production domains aren't set anywhere in the app repo yet (the README uses `adm
 | Button | Goes to |
 |---|---|
 | Start free | `https://<admin domain>/signup`. Self-serve sign-up: company name, company ID, then an email and password (a code emailed to confirm it) or Google or GitHub; starts on Free Starter |
-| Log in | `https://<admin domain>/` (sign in with email and password, Google, GitHub, or a texted/emailed 6-digit code; Forgot password emails a code; anyone with two-step sign-in on then enters the code from their authenticator app). `?tenant=<company-id>` pre-fills the company ID |
+| Log in | `https://<admin domain>/` (sign in with email and password, Google, GitHub, or a texted/emailed 6-digit code; Forgot password emails a code; anyone with two-step sign-in on then enters the code from their authenticator app; or a passkey, with Face ID, Touch ID, Windows Hello or a fingerprint and no company ID). `?tenant=<company-id>` pre-fills the company ID |
 | Get the app | App Store / Google Play once published |
 | Pricing "Choose plan" | Sign-up first; paid plans are bought inside the app (Settings › Plan & billing, Stripe Checkout). There's no public checkout link |
 
