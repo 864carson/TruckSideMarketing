@@ -28,7 +28,7 @@ Everything TruckSide makes follows this guide: the admin site, the customer site
 
 TruckSide helps drainage and landscaping contractors bid faster, get paid sooner, and run their crews from a phone that works in a muddy backyard with no signal. Every piece of the brand should feel like a well-made work tool: sturdy, plain, quick, and on the contractor's side.
 
-**The name.** Always *TruckSide*: one word, capital T and capital S. Never Truckside, TRUCKSIDE in running text, Truck Side, or TS. (The product was called DrainBid until October 2026.) In all-caps settings (signs, decals) the logo carries the name, so type is never set in caps to imitate it. It's a proper noun, so no "the" ("Send it from TruckSide", not "from the TruckSide").
+**The name.** Always *TruckSide*: one word, capital T and capital S. Never Truckside, TRUCKSIDE in running text, Truck Side, or TS. In all-caps settings (signs, decals) the logo carries the name, so type is never set in caps to imitate it. It's a proper noun, so no "the" ("Send it from TruckSide", not "from the TruckSide").
 
 **Brand promise.** *Bid it before you leave the driveway, and get paid the day you finish.*
 
