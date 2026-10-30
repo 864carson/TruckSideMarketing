@@ -8,7 +8,7 @@ Notes before using them:
 - The sample company skipped the logo upload, so the app chrome (admin site and crew app) is TruckSide Dark Slate.
 - From a branded run the same day, with the sample company's own logo (a navy "AD" badge and "Acme Drainage") and the color picked from it (the white-label feature): the homeowner pages (D4-01 to D4-04, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
-- Online payments run against a stand-in for Stripe (TruckSide #275), so the estimate and bill pages show their real Pay buttons: D4-03 is the deposit button, D4-04 the deposit received after paying, and D7-04 the bill with the deposit credited and **Pay $807.20**. Card entry on Stripe's page isn't pictured.
+- Online payments run against a stand-in for Stripe (TruckSide #275), so the estimate and bill pages show their real Pay buttons: D4-03 is the deposit button, D4-04 the deposit received after paying, and D7-04 the bill with the deposit credited and **Pay $807.20**. Every Pay button on the homeowner pages is in the company's color (navy for the sample company). Card entry on Stripe's page isn't pictured.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
 
 ## Spanish (product-flows-es/, admin-es/)
