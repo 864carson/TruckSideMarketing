@@ -30,6 +30,9 @@ const trades = tradePages.map((p) => localizeLink(p, 'es'));
       <p>Empiece con una plantilla de su oficio, o mida jardineras, patios y muros: la app calcula las cantidades y las agrega a la cotización con sus precios. También funciona sin señal.</p>
       <p>Vea cómo funciona para {trades.map((t, i) => (<>{i > 0 && (i === trades.length - 1 ? ' y ' : ', ')}<a href={t.href}>{t.label.toLowerCase()}</a></>))}.</p>
     </FeatureBlock>
+    <FeatureBlock title="Entre sin una cuenta de Google" plan="Todos los planes">
+      <p>La cuadrilla entra con un código que le llega por mensaje, o con correo y contraseña. Active Face ID o su huella, y la app la pide cuando alguien la abre después de 5 minutos, así un teléfono olvidado en la camioneta sigue bloqueado.</p>
+    </FeatureBlock>
   </div>
 
   <FinalCta />

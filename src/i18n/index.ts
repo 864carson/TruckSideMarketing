@@ -75,7 +75,7 @@ export const ui = {
     footerHelp: 'Help and guides',
     footerMadeBy: 'TruckSide is a product of Carson Labs.',
     finalCtaTitle: 'Send your next bid from the driveway',
-    finalCtaLead: 'Free Starter is $0 a month. Sign up with Google or GitHub and send your first estimate today.',
+    finalCtaLead: 'Free Starter is $0 a month. Sign up with your email and send your first estimate today.',
     comparePlans: 'Compare plans',
     proofTitle: 'TruckSide by the numbers',
     proof: [
@@ -116,7 +116,7 @@ export const ui = {
     footerHelp: 'Ayuda y guías',
     footerMadeBy: 'TruckSide es un producto de Carson Labs.',
     finalCtaTitle: 'Envíe su próxima cotización desde la entrada',
-    finalCtaLead: 'Free Starter cuesta $0 al mes. Regístrese con Google o GitHub y envíe su primera cotización hoy.',
+    finalCtaLead: 'Free Starter cuesta $0 al mes. Regístrese con su correo y envíe su primera cotización hoy.',
     comparePlans: 'Compare los planes',
     proofTitle: 'TruckSide en números',
     proof: [
