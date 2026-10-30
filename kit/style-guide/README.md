@@ -1,10 +1,10 @@
-# DrainBid Product Style Guide
+# TruckSide Product Style Guide
 
 Oct 7, 2026 · Michael Carson
 
 ## How to use this guide
 
-Everything DrainBid makes follows this guide: the admin site, the customer site, the crew app, every text and email, customer-facing pages, the marketing site, and anything printed. When a design file and this guide disagree, this guide wins. When this guide and the shared design tokens disagree, the tokens win and this guide gets fixed.
+Everything TruckSide makes follows this guide: the admin site, the customer site, the crew app, every text and email, customer-facing pages, the marketing site, and anything printed. When a design file and this guide disagree, this guide wins. When this guide and the shared design tokens disagree, the tokens win and this guide gets fixed.
 
 **Sources of truth**
 
@@ -16,19 +16,19 @@ Everything DrainBid makes follows this guide: the admin site, the customer site,
 | Web CSS variables | `packages/theme/css/tokens.css` (generated) | Regenerate, never edit by hand |
 | Words: voice, terms, templates | This guide, sections Voice and writing through Print | Templates in code must match the wording here |
 
-**Two brands, one system.** DrainBid is the product contractors buy. Their customers, the homeowners, should mostly see the contractor's name, not ours. So:
+**Two brands, one system.** TruckSide is the product contractors buy. Their customers, the homeowners, should mostly see the contractor's name, not ours. So:
 
-- Contractor-facing work (admin site, crew app, marketing, DrainBid email to account owners) is branded **DrainBid**.
-- Homeowner-facing work (estimate, invoice and payment pages, texts and emails to customers) leads with the **contractor's company name**. DrainBid appears only as a small "Powered by DrainBid" credit, or not at all.
+- Contractor-facing work (admin site, crew app, marketing, TruckSide email to account owners) is branded **TruckSide**.
+- Homeowner-facing work (estimate, invoice and payment pages, texts and emails to customers) leads with the **contractor's company name**. TruckSide appears only as a small "Powered by TruckSide" credit, or not at all.
 - Both use the same colors, type and components, so everything still feels like one product.
 
 **Words in this guide.** *Must* and *never* are rules; *should* is the default unless there's a reason written down in the pull request; *may* is allowed.
 
 ## Brand foundations
 
-DrainBid helps drainage and landscaping contractors bid faster, get paid sooner, and run their crews from a phone that works in a muddy backyard with no signal. Every piece of the brand should feel like a well-made work tool: sturdy, plain, quick, and on the contractor's side.
+TruckSide helps drainage and landscaping contractors bid faster, get paid sooner, and run their crews from a phone that works in a muddy backyard with no signal. Every piece of the brand should feel like a well-made work tool: sturdy, plain, quick, and on the contractor's side.
 
-**The name.** Always *DrainBid*: one word, capital D and capital B. Never Drainbid, DRAINBID in running text, Drain Bid, or DB. In all-caps settings (signs, decals) the logo carries the name, so type is never set in caps to imitate it. It's a proper noun, so no "the" ("Send it from DrainBid", not "from the DrainBid").
+**The name.** Always *TruckSide*: one word, capital T and capital S. Never Truckside, TRUCKSIDE in running text, Truck Side, or TS. (The product was called DrainBid until October 2026.) In all-caps settings (signs, decals) the logo carries the name, so type is never set in caps to imitate it. It's a proper noun, so no "the" ("Send it from TruckSide", not "from the TruckSide").
 
 **Brand promise.** *Bid it before you leave the driveway, and get paid the day you finish.*
 
@@ -61,23 +61,23 @@ DrainBid helps drainage and landscaping contractors bid faster, get paid sooner,
 
 ## Logo and mark
 
-The logo is the orange D (a pipe in section, with drain lines inside) followed by the DRAINBID wordmark. It's pure vector shapes, about 3.36 : 1 wide, and is used only from the files in `assets/brand`.
+The logo is the orange T followed by the TRUCKSIDE wordmark. **It's an interim logo** (October 2026): Barlow Condensed Bold outlined to vector shapes, in the old DrainBid logo's colors and layout, until a designer's TruckSide logo replaces it. It's pure vector shapes, about 3.7 : 1 wide, and is used only from the files in `assets/brand`. The pictures in `images/` still show the DrainBid logo; the rules they illustrate are the same.
 
-![Every DrainBid logo and mark variant on its correct background: light logo on White and Off-White, dark logo on Dark Slate and Night Slate, one-color black on orange, one-color white on slate, then the light and dark marks, the iOS and Android app icons, and the favicon at 32 and 16 px](images/01-logos.png)
+![Every TruckSide logo and mark variant on its correct background: light logo on White and Off-White, dark logo on Dark Slate and Night Slate, one-color black on orange, one-color white on slate, then the light and dark marks, the iOS and Android app icons, and the favicon at 32 and 16 px](images/01-logos.png)
 
 **Which file, where**
 
 | File | Colors | Use on | Typical uses |
 | --- | --- | --- | --- |
-| `logo/drainbid-logo-light` | Orange D, Deep Purple drain lines and BID, Dark Slate DRAIN | White, Off-White or light photos | Marketing site header, letterhead, email to account owners, documents |
-| `logo/drainbid-logo-dark` | Orange D, Mint drain lines, Off-White DRAIN, Orange BID | Dark Slate, Night Slate or dark photos | Admin sidebar, app chrome, dark slides, vehicle wraps on dark paint |
-| `logo/drainbid-logo-black` / `-white` | One color | Anywhere only one ink is possible | Decals, embroidery, screen-printed shirts, rubber stamps, fax |
-| `mark/drainbid-mark-*` | The D alone | Spaces too small or too square for the wordmark | Avatars, social profile images, app icon, favicon, watermark |
+| `logo/truckside-logo-light` | Orange T, Dark Slate TRUCK, Deep Purple SIDE | White, Off-White or light photos | Marketing site header, letterhead, email to account owners, documents |
+| `logo/truckside-logo-dark` | Orange T, Off-White TRUCK, Orange SIDE | Dark Slate, Night Slate or dark photos | Admin sidebar, app chrome, dark slides, vehicle wraps on dark paint |
+| `logo/truckside-logo-black` / `-white` | One color | Anywhere only one ink is possible | Decals, embroidery, screen-printed shirts, rubber stamps, fax |
+| `mark/truckside-mark-*` | The T alone | Spaces too small or too square for the wordmark | Avatars, social profile images, app icon, favicon, watermark |
 | `icons/web`, `icons/ios`, `icons/android` | Prepared app and browser icons | As named | Install exactly as `assets/brand/README.md` describes |
 
 Prefer SVG on screens. Use the PNGs (600, 1200 or 2400 px wide) only where SVG isn't accepted, picking the smallest that's still at least twice the display size.
 
-**Clear space.** Keep empty space around the logo equal to half the height of the D on every side. Nothing (text, photo edges, other logos, a page edge) enters it.
+**Clear space.** Keep empty space around the logo equal to half the height of the T on every side. Nothing (text, photo edges, other logos, a page edge) enters it.
 
 **Minimum sizes**
 
@@ -96,8 +96,8 @@ Below these sizes, switch from the logo to the mark; below the mark's minimum, u
 - Recolor, outline, add shadows, gradients, glows or bevels
 - Stretch, squash, rotate, skew or crop any part
 - Rebuild the wordmark in a font, or change its case or spacing
-- Separate the D from the wordmark and rearrange them (use the mark on its own instead)
-- Put the logo inside a sentence, or use the D as a letter in a word
+- Separate the T from the wordmark and rearrange them (use the mark on its own instead)
+- Put the logo inside a sentence, or use the T as a letter in a word
 - Place it on busy photos, patterns or low-contrast colors
 - Combine it with a contractor's logo into one lockup (they sit side by side, with clear space, see Customer-facing pages)
 
@@ -115,12 +115,12 @@ Six brand colors, a set of supporting shades, and named roles that decide which 
 
 | Color | Hex | RGB | CMYK (approx.) | Print match (approx.) | Job |
 | --- | --- | --- | --- | --- | --- |
-| UT Orange | `#FF8200` | 255 130 0 | 0 49 100 0 | Pantone 151 C | The action color: primary buttons, the one thing to do next, urgent alerts, the logo D |
+| UT Orange | `#FF8200` | 255 130 0 | 0 49 100 0 | Pantone 151 C | The action color: primary buttons, the one thing to do next, urgent alerts, the logo T |
 | Dark Slate | `#1C242B` | 28 36 43 | 35 16 0 83 (print as rich black: 60 40 40 100) | Pantone Black 7 C | Text on light, app chrome, dark surfaces |
 | Night Slate | `#121826` | 18 24 38 | 53 37 0 85 | Pantone 5463 C | Dark-mode page background, deepest chrome |
 | Off-White | `#F4F6F8` | 244 246 248 | 2 1 0 3 | Paper white | Light page background (easier on the eyes in sun than pure white) |
 | Emerald Mint | `#D1FAD1` | 209 250 209 | 16 0 16 2 | Pantone 7485 C | Success backgrounds: Paid, Approved, Completed |
-| Deep Purple | `#4C1D95` | 76 29 149 | 49 81 0 42 | Pantone 2685 C | Quiet system states (Draft, In Progress), the logo's BID and drain lines |
+| Deep Purple | `#4C1D95` | 76 29 149 | 49 81 0 42 | Pantone 2685 C | Quiet system states (Draft, In Progress), the logo's SIDE |
 
 CMYK and Pantone values are starting points: always approve a printed proof against the screen colors before a print run.
 
@@ -341,7 +341,7 @@ The admin site is the office: dense enough to manage a business, still readable 
 | Data density | Tables for lists of more than about 5 items; cards for single records; KPI tiles for numbers at a glance (label, big value, one line of context) |
 | Money and margins | Cost, markup, margin and profit appear only for people with `pricing:costs` (see #117); without it, show prices only, never "hidden" placeholders in their place |
 | Confirmations | Use the browser confirm only for destructive actions, worded as the consequence: "Delete Jane Homeowner? This also deletes 2 jobs… It can't be undone." |
-| Support access | When staff from DrainBid view a company, a persistent banner says so; personal and money details show "Hidden" until revealed, and each reveal is logged |
+| Support access | When staff from TruckSide view a company, a persistent banner says so; personal and money details show "Hidden" until revealed, and each reveal is logged |
 | Dark mode | Follows the system setting; both themes must pass contrast |
 
 **Customer site (homeowners and the public)**
@@ -352,7 +352,7 @@ The admin site is the office: dense enough to manage a business, still readable 
 | Pages | Public bid request form, estimate, invoice, change order, pre-pay plan, card setup, site log; each a single column, max 640 px |
 | Actions | One primary action per page (Approve, Pay, Save card), the amount in the button label |
 | Trust | Show who the work is from, what it covers, the exact total, and what happens after the tap |
-| Footer | Contractor contact details; "Powered by DrainBid" in xs muted text, linked to the marketing site |
+| Footer | Contractor contact details; "Powered by TruckSide" in xs muted text, linked to the marketing site |
 | No JavaScript needed | Customer pages are server-rendered and must work with scripts off and on any phone browser from the last five years |
 
 **Responsive rules**
@@ -361,7 +361,7 @@ The admin site is the office: dense enough to manage a business, still readable 
 - Forms keep labels above fields at every width; inline label/field pairs only in settings tables above 1024 px.
 - Tap targets grow to 52 px on touch screens.
 
-**URLs and titles.** Page titles read "Page · Company · DrainBid" in the admin and "Your estimate from Company" on customer pages. Customer page URLs never show internal ids, only the link token.
+**URLs and titles.** Page titles read "Page · Company · TruckSide" in the admin and "Your estimate from Company" on customer pages. Customer page URLs never show internal ids, only the link token.
 
 ## Mobile crew app
 
@@ -421,7 +421,7 @@ We write like a good crew lead talks: short, specific, friendly, and never wasti
 - Active voice and "you": "You'll get a text when it's paid", not "A notification will be sent".
 - Specific beats general: amounts, dates, names ("$612.50 due Oct 14", not "your balance").
 - Plain words: use, buy, send, about, help (not utilize, purchase, transmit, approximately, facilitate).
-- No blame, no drama: "Couldn't reach DrainBid", not "You are offline!" or "Error!". No exclamation marks except "Thank you!".
+- No blame, no drama: "Couldn't reach TruckSide", not "You are offline!" or "Error!". No exclamation marks except "Thank you!".
 - No jargon or internal terms in anything a customer or crew member sees: no "sync", "tenant", "payload", "webhook", "status code", "null".
 - Contractions are good (you'll, it's, can't).
 - No emoji in product UI, texts or email. Marketing social posts may use at most one.
@@ -556,8 +556,8 @@ Email carries what a text can't: the full estimate, the site-log photos, receipt
 
 | Kind | From name | Reply-to | Branding |
 | --- | --- | --- | --- |
-| Customer email (estimates, invoices, site logs, receipts) | The contractor: "Acme Drainage" | The contractor's email | Contractor's logo or name in the header; "Powered by DrainBid" in the footer |
-| DrainBid email to account owners (welcome, invites, billing, product news) | "DrainBid" | support@ address (a real inbox) | DrainBid light logo in the header |
+| Customer email (estimates, invoices, site logs, receipts) | The contractor: "Acme Drainage" | The contractor's email | Contractor's logo or name in the header; "Powered by TruckSide" in the footer |
+| TruckSide email to account owners (welcome, invites, billing, product news) | "TruckSide" | support@ address (a real inbox) | TruckSide light logo in the header |
 
 Never send from "noreply". Customers reply to emails, and those replies must reach a person.
 
@@ -572,7 +572,7 @@ Never send from "noreply". Customers reply to emails, and those replies must rea
 | Key facts | A simple two-column table (label / value) for amounts and dates, totals bold |
 | Button | One bulletproof (HTML, not image) button: UT Orange, Dark Slate label, 48 px tall, the action plus amount ("Review and approve", "Pay $600.00"). Repeat the link as plain text below for clients that strip buttons |
 | Photos | Max 3 inline at 560 px wide with alt text; the rest behind "See all photos" |
-| Footer | Contractor name, phone, address; why they got this email; "Powered by DrainBid" (customer emails) or the unsubscribe link and mailing address (DrainBid marketing) |
+| Footer | Contractor name, phone, address; why they got this email; "Powered by TruckSide" (customer emails) or the unsubscribe link and mailing address (TruckSide marketing) |
 
 ![An estimate email on the 600 px layout: subject, preheader, contractor logo, headline, key facts table, orange button with plain link, and footer, with a numbered anatomy](images/10-email.png)
 
@@ -589,8 +589,8 @@ Use the system font stack, inline styles, tables for layout, and no background i
 | Job complete | Acme Drainage: your French drain is done | All done. Here's your bill |
 | Receipt | Acme Drainage: receipt for $600.00 | Thanks, you're paid up |
 | Pre-pay plan | Acme Drainage: lock in your 2027 season | 26 visits, 10% off |
-| Team invite (DrainBid) | Olivia invited you to Acme Drainage on DrainBid | Join your team on DrainBid |
-| Account notices (DrainBid) | DrainBid: {what changed} | {what changed, in a sentence} |
+| Team invite (TruckSide) | Olivia invited you to Acme Drainage on TruckSide | Join your team on TruckSide |
+| Account notices (TruckSide) | TruckSide: {what changed} | {what changed, in a sentence} |
 
 **Deliverability.** Send from a domain with SPF, DKIM and DMARC set up; keep image-to-text ratio low; one link per action; no URL shorteners; never attach large files (link to the page instead).
 
@@ -603,14 +603,14 @@ The pages behind every texted link are where homeowners approve and pay, so they
 **Shared rules**
 
 - Single column, max 640 px, Off-White page with White cards (lg radius), 17 px body text.
-- Top card: company name (and logo, sitting beside — never merged with — any DrainBid mark), page title, job and address, date.
+- Top card: company name (and logo, sitting beside — never merged with — any TruckSide mark), page title, job and address, date.
 - The amount the customer acts on is the biggest text on the page (40 px bold) with a muted line saying what it is ("left to pay").
 - One primary button, 72 px tall, full width, with the amount: "Pay $600.00", "Approve $1,545.80".
 - Itemized lines show description and price only (never cost or markup); deposits paid show as a green credit line; the total row is bold with a 2 px rule above it.
 - After an action, a banner at the top confirms it and says what's next ("Thanks! Your payment is being confirmed. This page will show it as paid in a minute.").
 - A bad or replaced link gets a calm page: "This link is not valid. It may have been replaced by a newer one. Please ask your contractor to send it again."
 - Pages work without JavaScript, are marked noindex, and never show internal ids.
-- Footer: contractor phone and email; "Powered by DrainBid" in xs muted text.
+- Footer: contractor phone and email; "Powered by TruckSide" in xs muted text.
 
 **Page by page**
 
@@ -630,7 +630,7 @@ The pages behind every texted link are where homeowners approve and pay, so they
 
 ## Marketing site and materials
 
-Marketing sells DrainBid to contractors with proof, not adjectives: real jobs, real numbers, and the product on a real phone in a real yard. It uses the same palette and components as the product, plus Barlow Condensed headlines.
+Marketing sells TruckSide to contractors with proof, not adjectives: real jobs, real numbers, and the product on a real phone in a real yard. It uses the same palette and components as the product, plus Barlow Condensed headlines.
 
 **Messaging hierarchy**
 
@@ -652,7 +652,7 @@ Marketing sells DrainBid to contractors with proof, not adjectives: real jobs, r
 | Pricing | Plans as cards, the recommended one outlined in orange; every fee listed; monthly price in whole dollars |
 | Final call to action | Repeat the hero button on a Dark Slate band |
 
-![Marketing examples: the website hero on Dark Slate with a real product screen, an 18 x 24 in contractor yard sign, a contractor vehicle door, and DrainBid's own truck panel](images/12-marketing.png)
+![Marketing examples: the website hero on Dark Slate with a real product screen, an 18 x 24 in contractor yard sign, a contractor vehicle door, and TruckSide's own truck panel](images/12-marketing.png)
 
 Screenshots are real product screens with realistic sample data (plausible names, Knoxville-style addresses, real-looking amounts), never lorem ipsum, and never a real customer's data.
 
@@ -664,13 +664,13 @@ Screenshots are real product screens with realistic sample data (plausible names
 
 **Ads.** One message, one image, one call to action. Headline from the pillars, the logo bottom-left at its minimum clear space, orange button. No fake UI elements or misleading claims; every number must be one we can show.
 
-**Field and vehicle graphics** (contractor marketing that DrainBid supplies as templates)
+**Field and vehicle graphics** (contractor marketing that TruckSide supplies as templates)
 
 | Item | Spec |
 | --- | --- |
 | Yard sign | 18 x 24 in, corrugated plastic, double-sided. Dark Slate background, contractor name large in Barlow Condensed, phone number largest of all, "Drainage · Grading · French drains" line, small orange accent bar. Readable at 50 ft: phone number at least 3 in tall |
 | Vehicle door / tailgate | Contractor name and phone number only, reversed out of Dark Slate or on white paint in Dark Slate; orange accent stripe; no more than 7 words in total |
-| DrainBid-branded truck wrap (our own) | Dark logo on Dark Slate, orange stripe, website; nothing else |
+| TruckSide-branded truck wrap (our own) | Dark logo on Dark Slate, orange stripe, website; nothing else |
 | Apparel | One-color white logo on Dark Slate or charcoal shirts, left chest 3.5 in wide; orange high-visibility vests may carry the black one-color logo on the back, 10 in wide |
 | Hats | Mark only, embroidered, 2 in tall, white or orange thread on Dark Slate |
 
@@ -703,16 +703,16 @@ Printed pieces use the light logo on white, Dark Slate text, one orange accent, 
 | Footer | Company name and license/insurance number in Inter 7.5 pt Slate 500, centered | 0.5 in from the bottom edge |
 | Continuation pages | Mark only (0.4 in) top left, page number top right; no address block |  |
 
-![Print to scale: DrainBid letterhead with a sample letter, business card front and back, and a contractor's printed invoice](images/13-print.png)
+![Print to scale: TruckSide letterhead with a sample letter, business card front and back, and a contractor's printed invoice](images/13-print.png)
 
-For contractors, the same layout carries the contractor's logo and details; DrainBid's credit never appears on a contractor's letterhead.
+For contractors, the same layout carries the contractor's logo and details; TruckSide's credit never appears on a contractor's letterhead.
 
 **Business cards (3.5 x 2 in)**
 
 - Front: Dark Slate background, dark logo centered at 1.8 in wide, nothing else.
 - Back: White; name in Barlow Condensed Bold 14 pt, title in Inter 8 pt Slate 500, then phone, email and website in Inter 8 pt; a 2 pt orange rule above the contact lines.
 
-**Envelopes.** #10 (4.125 x 9.5 in): light logo 1.25 in wide top left with the return address in Inter 8 pt beneath; no orange except the D in the logo. Window envelopes must line up with the letterhead's recipient block (top of block 2.0 in from the top edge, 0.875 in from the left).
+**Envelopes.** #10 (4.125 x 9.5 in): light logo 1.25 in wide top left with the return address in Inter 8 pt beneath; no orange except the T in the logo. Window envelopes must line up with the letterhead's recipient block (top of block 2.0 in from the top edge, 0.875 in from the left).
 
 **Printed estimates and invoices (PDF)**
 
@@ -724,7 +724,7 @@ For contractors, the same layout carries the contractor's logo and details; Drai
 | Totals | Subtotal, tax, total (bold, 2 pt rule above), deposit paid, balance due (largest figure, bold) |
 | Terms | Payment terms, what's included and not included, change order notice, in 8.5 pt |
 | Pay | QR code to the payment page (at least 0.8 in) with "Scan to pay" and the short link written out |
-| Footer | Page x of y; license number; "Powered by DrainBid" 7 pt |
+| Footer | Page x of y; license number; "Powered by TruckSide" 7 pt |
 
 Never print costs, markups or margins on any customer document.
 
@@ -742,7 +742,7 @@ Everything meets WCAG 2.2 AA, and the field-facing surfaces go further, because 
 | Targets | 52 px in the crew app and customer pages, 44 px on the web, 8 px apart |
 | Keyboard | Every web action reachable by keyboard in a logical order, with a visible orange focus ring; no keyboard traps |
 | Screen readers | Real buttons and links; every input has a label; icons-only controls have an accessible name; status changes ("Saved on the phone", live totals) are announced politely |
-| Images | Meaningful alt text ("Completed French drain along the back fence"); decorative images empty alt; logo alt is "DrainBid" or the company name |
+| Images | Meaningful alt text ("Completed French drain along the back fence"); decorative images empty alt; logo alt is "TruckSide" or the company name |
 | Motion | 200 ms or less, nothing flashing more than 3 times a second, off when reduce-motion is on |
 | Forms | Errors say how to fix them, next to the field, and are announced; don't clear what someone typed when an error appears |
 | Time | Nothing times out while someone is filling it in; customer links last days, not minutes |
@@ -813,7 +813,7 @@ The tokens package and this guide change together, through a pull request, with 
 | --- | --- |
 | Any screen | One orange primary action; tokens only (no raw hex or px); all six states designed (loading, empty, error, offline, permission, success); passes contrast in light and dark; works at 320 px |
 | Crew app | Targets 52 px+; main action in thumb reach; works with no signal and says "saved on the phone"; no cost or margin figures |
-| Customer page | Company name first; amount in the button; works without JavaScript; noindex; no internal ids; "Powered by DrainBid" small |
+| Customer page | Company name first; amount in the button; works without JavaScript; noindex; no internal ids; "Powered by TruckSide" small |
 | Text message | Company named in the first 40 characters; one fact with amount/date; link last; under 160 plain characters; opt-out handled; sent 8 AM-9 PM |
 | Email | Real reply-to; subject under 50 characters, company first; preheader; one button plus plain link; plain-text part; footer reason |
 | Marketing | Real screenshots with sample data; every number provable; logo clear space; alt text |

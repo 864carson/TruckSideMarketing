@@ -34,21 +34,21 @@ const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : lau
       <p>Los pagos y los depósitos de Stripe se registran solos en QuickBooks Online. En todos los planes, exporte sus cuentas en CSV o Excel, con las comisiones del procesador en líneas aparte.</p>
     </FeatureBlock>
     {launch.quickbooksTwoWay && (
-      <FeatureBlock title="QuickBooks y DrainBid siempre iguales" screen="admin-quickbooks-two-way" flip plan="Crew Pro">
-        <p>Los clientes y los conceptos de la lista de precios se sincronizan en ambos sentidos. Las facturas de DrainBid pasan a ser facturas de QuickBooks con sus pagos aplicados, y un cheque registrado en QuickBooks marca la factura de DrainBid como pagada.</p>
+      <FeatureBlock title="QuickBooks y TruckSide siempre iguales" screen="admin-quickbooks-two-way" flip plan="Crew Pro">
+        <p>Los clientes y los conceptos de la lista de precios se sincronizan en ambos sentidos. Las facturas de TruckSide pasan a ser facturas de QuickBooks con sus pagos aplicados, y un cheque registrado en QuickBooks marca la factura de TruckSide como pagada.</p>
         <p class="muted">Se sincroniza cada pocos minutos. Los cambios y anulaciones de facturas hechos en QuickBooks no regresan, y borrar algo en un lado no lo borra en el otro.</p>
       </FeatureBlock>
     )}
     {launch.googleReviewRequests && (
       <FeatureBlock title="Pida la reseña cuando están contentos" screen="admin-review-request-sent" flip={!launch.quickbooksTwoWay} plan="Todos los planes" id="resenas-google">
-        <p>Al completar un trabajo, DrainBid le envía a su cliente un mensaje de agradecimiento con el enlace a su página de reseñas de Google. Sale una vez por trabajo, 2 horas después por defecto, en inglés o español.</p>
+        <p>Al completar un trabajo, TruckSide le envía a su cliente un mensaje de agradecimiento con el enlace a su página de reseñas de Google. Sale una vez por trabajo, 2 horas después por defecto, en inglés o español.</p>
         <p class="muted">Actívelo en Configuración con su enlace de reseñas de Google. Los mensajes salen entre 9 AM y 6 PM, y nunca a un cliente que respondió STOP.</p>
       </FeatureBlock>
     )}
     {launch.ownStripeAccount && (
       <FeatureBlock title="El dinero va a su cuenta de Stripe" plan="Free Starter" id="su-cuenta-de-stripe" flip={!lastFlipped}>
         <p>Conecte la cuenta de Stripe que ya usa, o cree una desde Configuración. Los pagos de sus clientes van directo a ella, y Stripe deposita el dinero en su banco.</p>
-        <p class="muted">DrainBid se queda con el {onlinePaymentFee} de cada pago. Las comisiones de Stripe son aparte. Las dos aparecen en su exportación contable.</p>
+        <p class="muted">TruckSide se queda con el {onlinePaymentFee} de cada pago. Las comisiones de Stripe son aparte. Las dos aparecen en su exportación contable.</p>
       </FeatureBlock>
     )}
   </div>

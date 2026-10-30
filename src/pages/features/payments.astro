@@ -33,21 +33,21 @@ const lastFlipped = launch.googleReviewRequests ? !launch.quickbooksTwoWay : lau
       <p>Payments and payout deposits post to QuickBooks Online automatically. On every plan, export your books as CSV or Excel, with processor fees on their own lines.</p>
     </FeatureBlock>
     {launch.quickbooksTwoWay && (
-      <FeatureBlock title="QuickBooks and DrainBid stay in step" screen="admin-quickbooks-two-way" flip plan="Crew Pro">
-        <p>Customers and price book items sync both ways. DrainBid bills become QuickBooks invoices with their payments applied, and a check recorded in QuickBooks marks the DrainBid bill paid.</p>
+      <FeatureBlock title="QuickBooks and TruckSide stay in step" screen="admin-quickbooks-two-way" flip plan="Crew Pro">
+        <p>Customers and price book items sync both ways. TruckSide bills become QuickBooks invoices with their payments applied, and a check recorded in QuickBooks marks the TruckSide bill paid.</p>
         <p class="muted">Syncs every few minutes. Invoice edits and voids made in QuickBooks don't come back, and deleting on one side doesn't delete on the other.</p>
       </FeatureBlock>
     )}
     {launch.googleReviewRequests && (
       <FeatureBlock title="Ask for the review while they're happy" screen="admin-review-request-sent" flip={!launch.quickbooksTwoWay} plan="Every plan" id="google-reviews">
-        <p>When you complete a job, DrainBid texts your customer a thank-you with a link to your Google review page. It goes out once per job, 2 hours later by default, in English or Spanish.</p>
+        <p>When you complete a job, TruckSide texts your customer a thank-you with a link to your Google review page. It goes out once per job, 2 hours later by default, in English or Spanish.</p>
         <p class="muted">Turn it on in Settings with your Google review link. Texts go out between 9 AM and 6 PM, and never to a customer who replied STOP.</p>
       </FeatureBlock>
     )}
     {launch.ownStripeAccount && (
       <FeatureBlock title="The money goes to your Stripe account" plan="Free Starter" id="your-stripe-account" flip={!lastFlipped}>
         <p>Connect the Stripe account you already use, or set one up from Settings. Your customers' payments go straight to it, and Stripe pays out to your bank.</p>
-        <p class="muted">DrainBid keeps {onlinePaymentFee} of each payment. Stripe's processing fees are separate. Both show on your Books export.</p>
+        <p class="muted">TruckSide keeps {onlinePaymentFee} of each payment. Stripe's processing fees are separate. Both show on your Books export.</p>
       </FeatureBlock>
     )}
   </div>

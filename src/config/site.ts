@@ -4,7 +4,7 @@
  */
 
 // The admin site's domain isn't decided yet (kit/brief/site-plan-and-app-links.md).
-const appUrl = (import.meta.env.PUBLIC_APP_URL ?? 'https://admin.drainbid.com').replace(/\/$/, '');
+const appUrl = (import.meta.env.PUBLIC_APP_URL ?? 'https://admin.truckside.com').replace(/\/$/, '');
 
 export const links = {
   /** Self-serve sign-up; every account starts on Free Starter. */
@@ -41,7 +41,7 @@ export const launch = {
   /** iOS and Android apps: no store badges until both are published. */
   appStoreBadges: false,
   /**
-   * Payments into each company's own Stripe account, with DrainBid's 0.5% fee (app PAY-01):
+   * Payments into each company's own Stripe account, with TruckSide's 0.5% fee (app PAY-01):
    * flip once production runs PAYMENTS_MODE=connect, after a full Stripe test-mode run, with
    * the new Terms live. Also switches the Terms and Privacy Policy (src/legal) to their
    * connect versions, as the app does.

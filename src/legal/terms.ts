@@ -4,7 +4,7 @@ import { plans, extraSeat, paymentGracePeriodDays, planByKey, dollars, type Plan
 import { launch } from '../config/site';
 
 /**
- * DrainBid's Terms of Service: the text companies accept when they sign up, copied from
+ * TruckSide's Terms of Service: the text companies accept when they sign up, copied from
  * src/legal/terms.js in the app repo (864carson/RightHandyman, #201). Keep the two the
  * same, version included: change the app's first, then copy it here. Plan prices, seats
  * and the grace period come from kit/data/plans.json, as the app's come from its
@@ -15,7 +15,7 @@ const VERSION = '2026-10-24';
 /**
  * The app serves a second version once payments run on each company's own Stripe account
  * (PAYMENTS_MODE=connect, app PAY-01): section 7 brings the Stripe Connected Account
- * Agreement and DrainBid's fee, and section 9 names the Stripe account. This site switches
+ * Agreement and TruckSide's fee, and section 9 names the Stripe account. This site switches
  * with launch.ownStripeAccount. DRAFT, pending legal review: the date is the app's
  * placeholder until connect mode goes live.
  */
@@ -27,15 +27,15 @@ const paymentsSection: LegalDocument['sections'][number] = connect
       id: "payments",
       heading: "7. Payments from your customers",
       body: [
-        "Your customers can pay you through the Service (deposits, invoices, saved cards and pre-pay plans) into your own Stripe account. You connect that account in Settings: one you already have, or one you set up with Stripe from DrainBid. Stripe hosts the card form, so card numbers never reach DrainBid.",
-        "Payment processing services for you are provided by Stripe and are subject to the Stripe Connected Account Agreement, which includes the Stripe Terms of Service (together, the \"Stripe Services Agreement\"). By connecting a Stripe account through the Service, you agree to the Stripe Services Agreement, as Stripe may change it from time to time. As a condition of DrainBid enabling payment processing services through Stripe, you agree to give DrainBid accurate and complete information about you and your business, and you authorize DrainBid to share it, and transaction information related to your use of those payment processing services, with Stripe.",
+        "Your customers can pay you through the Service (deposits, invoices, saved cards and pre-pay plans) into your own Stripe account. You connect that account in Settings: one you already have, or one you set up with Stripe from TruckSide. Stripe hosts the card form, so card numbers never reach TruckSide.",
+        "Payment processing services for you are provided by Stripe and are subject to the Stripe Connected Account Agreement, which includes the Stripe Terms of Service (together, the \"Stripe Services Agreement\"). By connecting a Stripe account through the Service, you agree to the Stripe Services Agreement, as Stripe may change it from time to time. As a condition of TruckSide enabling payment processing services through Stripe, you agree to give TruckSide accurate and complete information about you and your business, and you authorize TruckSide to share it, and transaction information related to your use of those payment processing services, with Stripe.",
         [
-          "You are the seller of every payment your customers make through the Service. The money goes to your Stripe account and Stripe pays it out to your bank. DrainBid never holds it.",
-          "DrainBid's fee is 0.5% of each payment your customers make through the Service, on every plan. Stripe takes it from the payment when the payment is made, so it comes out of what you receive, not out of what your customer pays. It is in addition to your DrainBid plan price and to Stripe's own processing fees, which Stripe charges you directly. DrainBid's fee is not returned when you refund a payment.",
+          "You are the seller of every payment your customers make through the Service. The money goes to your Stripe account and Stripe pays it out to your bank. TruckSide never holds it.",
+          "TruckSide's fee is 0.5% of each payment your customers make through the Service, on every plan. Stripe takes it from the payment when the payment is made, so it comes out of what you receive, not out of what your customer pays. It is in addition to your TruckSide plan price and to Stripe's own processing fees, which Stripe charges you directly. TruckSide's fee is not returned when you refund a payment.",
           "You are responsible for the amounts you charge, for refunds, disputes and chargebacks with your customers (which you handle in your Stripe Dashboard), and for following the payment card rules and laws that apply to you.",
-          "Stripe may ask you for more information, or pause payments or payouts on your account. DrainBid tells you when it learns of it, but decisions about your Stripe account are Stripe's.",
+          "Stripe may ask you for more information, or pause payments or payouts on your account. TruckSide tells you when it learns of it, but decisions about your Stripe account are Stripe's.",
           "You can disconnect your Stripe account at any time. Your customers can't pay you online through the Service until you connect one again. The Stripe account stays yours.",
-          "DrainBid is not a bank or a money transmitter."
+          "TruckSide is not a bank or a money transmitter."
         ]
       ]
     }
@@ -43,10 +43,10 @@ const paymentsSection: LegalDocument['sections'][number] = connect
       id: 'payments',
       heading: '7. Payments from your customers',
       body: [
-        'Payments your customers make through the Service (deposits, invoices, saved cards and pre-pay plans) are processed by Stripe. Stripe hosts the card form, so card numbers never reach DrainBid, and Stripe\'s own terms also apply to those payments.',
+        'Payments your customers make through the Service (deposits, invoices, saved cards and pre-pay plans) are processed by Stripe. Stripe hosts the card form, so card numbers never reach TruckSide, and Stripe\'s own terms also apply to those payments.',
         [
           'You are responsible for the amounts you charge, for refunds, disputes and chargebacks with your customers, and for following the payment card rules and laws that apply to you.',
-          'DrainBid is not a bank or a money transmitter.'
+          'TruckSide is not a bank or a money transmitter.'
         ]
       ]
     };
@@ -64,8 +64,8 @@ export const terms: LegalDocument = {
   version: connect ? CONNECT_VERSION : VERSION,
   effectiveDate: connect ? CONNECT_VERSION : VERSION,
   intro: [
-    `These Terms of Service ("Terms") are an agreement between ${detail('company')} d/b/a DrainBid ("DrainBid", "we", "us") and the business that creates or uses a DrainBid company account ("you"). They cover the DrainBid admin site, the DrainBid crew app, the DrainBid API, and the pages DrainBid shows your customers on your behalf (together, the "Service").`,
-    'By creating a company, or by using the Service for one, you agree to these Terms and to the DrainBid Privacy Policy. If you accept for a business, you confirm you have authority to bind it.'
+    `These Terms of Service ("Terms") are an agreement between ${detail('company')} d/b/a TruckSide ("TruckSide", "we", "us") and the business that creates or uses a TruckSide company account ("you"). They cover the TruckSide admin site, the TruckSide crew app, the TruckSide API, and the pages TruckSide shows your customers on your behalf (together, the "Service").`,
+    'By creating a company, or by using the Service for one, you agree to these Terms and to the TruckSide Privacy Policy. If you accept for a business, you confirm you have authority to bind it.'
   ],
   sections: [
     {
@@ -107,7 +107,7 @@ export const terms: LegalDocument = {
         'You own the data you and your team put into the Service, including your customers\' information, photos, estimates and job records ("Your Data"). You give us permission to host, copy, process and display Your Data only as needed to run, secure and support the Service for you, and as described in the Privacy Policy.',
         [
           'You confirm you have the right to enter Your Data, including your customers\' names, addresses, phone numbers and email addresses, and to have the Service contact them for you.',
-          'Your estimates, contracts, change orders and invoices are between you and your customers. DrainBid is not a party to them and is not responsible for the work you do, its price or its quality.',
+          'Your estimates, contracts, change orders and invoices are between you and your customers. TruckSide is not a party to them and is not responsible for the work you do, its price or its quality.',
           'You can export your records (for example, your accounting ledger and expenses as CSV or Excel) at any time while your account is open.'
         ]
       ]
@@ -122,7 +122,7 @@ export const terms: LegalDocument = {
           'Pre-work site logs record the condition of a property before work starts, with photos stamped with GPS location, time and job. They are a record-keeping aid and don\'t guarantee any outcome in a dispute.',
           'Slope readings, material takeoffs, routes and travel times the Service calculates are estimates. Check them before relying on them.'
         ],
-        'DrainBid and ' + detail('company') + ' are not liable for property damage, utility strikes, personal injury, fines or other losses that result from field work, whether or not the Service was used to plan or record it.'
+        'TruckSide and ' + detail('company') + ' are not liable for property damage, utility strikes, personal injury, fines or other losses that result from field work, whether or not the Service was used to plan or record it.'
       ]
     },
     {
@@ -147,8 +147,8 @@ export const terms: LegalDocument = {
           "Don't use the Service to send marketing or promotional messages to people who haven't given you the consent the law requires for them.",
           'When a customer replies STOP (or another standard opt-out word), the Service stops texting them automatically. Their records are kept. Don\'t try to work around an opt-out.',
           'You agree to give us the business information phone carriers require to register your messaging.',
-          "If you get a texting number of your own through the Service, we buy it and register it with the phone carriers in your company's name, using the business information you give us, which must be accurate and kept up to date. The carriers decide whether to approve it; until they do, your texts come from DrainBid's shared number.",
-          "The number stays on DrainBid's text messaging account while you use it. If you give it up, or your account is closed, we release it and it can't be gotten back. Ask us before then if you want to keep it; whether a number can move to another provider is up to the carriers."
+          "If you get a texting number of your own through the Service, we buy it and register it with the phone carriers in your company's name, using the business information you give us, which must be accurate and kept up to date. The carriers decide whether to approve it; until they do, your texts come from TruckSide's shared number.",
+          "The number stays on TruckSide's text messaging account while you use it. If you give it up, or your account is closed, we release it and it can't be gotten back. Ask us before then if you want to keep it; whether a number can move to another provider is up to the carriers."
         ]
       ]
     },
@@ -165,7 +165,7 @@ export const terms: LegalDocument = {
       id: 'support',
       heading: '10. Support access',
       body: [
-        'To help you, DrainBid support staff may view your company account. Each support session needs a reason, lasts at most 10 minutes, and is logged where your company\'s owner can see it.'
+        'To help you, TruckSide support staff may view your company account. Each support session needs a reason, lasts at most 10 minutes, and is logged where your company\'s owner can see it.'
       ]
     },
     {
@@ -201,14 +201,14 @@ export const terms: LegalDocument = {
       id: 'liability',
       heading: '14. Limitation of liability',
       body: [
-        'To the fullest extent the law allows, DrainBid and ' + detail('company') + ' will not be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data. Our total liability for any claim about the Service is limited to the amount you paid us for the Service in the 12 months before the claim arose.'
+        'To the fullest extent the law allows, TruckSide and ' + detail('company') + ' will not be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data. Our total liability for any claim about the Service is limited to the amount you paid us for the Service in the 12 months before the claim arose.'
       ]
     },
     {
       id: 'indemnity',
       heading: '15. Indemnity',
       body: [
-        'You will defend and indemnify DrainBid and ' + detail('company') + ' against claims, losses and costs (including reasonable attorneys\' fees) that come from your field work, your dealings with your customers, Your Data, the messages sent for you, or your breach of these Terms.'
+        'You will defend and indemnify TruckSide and ' + detail('company') + ' against claims, losses and costs (including reasonable attorneys\' fees) that come from your field work, your dealings with your customers, Your Data, the messages sent for you, or your breach of these Terms.'
       ]
     },
     {
@@ -228,7 +228,7 @@ export const terms: LegalDocument = {
     {
       id: 'contact',
       heading: '18. Contact',
-      body: [`${detail('company')} d/b/a DrainBid`, `Email: ${detail('contactEmail')}`, `Mail: ${detail('mailingAddress')}`]
+      body: [`${detail('company')} d/b/a TruckSide`, `Email: ${detail('contactEmail')}`, `Mail: ${detail('mailingAddress')}`]
     }
   ]
 };

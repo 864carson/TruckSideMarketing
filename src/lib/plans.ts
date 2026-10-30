@@ -18,7 +18,7 @@ export const plans: Plan[] = plansData.plans;
 export const extraSeat = plansData.extraSeat;
 export const paymentGracePeriodDays = plansData.paymentGracePeriodDays;
 
-/** DrainBid's fee on each online payment, every plan (app PAY-01), as copy writes it: "0.5%". Shown only with launch.ownStripeAccount. */
+/** TruckSide's fee on each online payment, every plan (app PAY-01), as copy writes it: "0.5%". Shown only with launch.ownStripeAccount. */
 export const onlinePaymentFee = `${Math.round(plansData.onlinePaymentFee.rate * 10000) / 100}%`;
 
 export const planByKey = (key: string): Plan => {

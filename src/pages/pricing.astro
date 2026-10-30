@@ -51,7 +51,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
   ...(launch.dataExport
     ? [
         {
-          q: 'What if DrainBid isn’t for me?',
+          q: 'What if TruckSide isn’t for me?',
           a: 'Download all your data from Settings › Company: spreadsheets of your customers, jobs, estimates, invoices and payments, a full copy of every record, and your photos. Your customer list imports into most other CRMs.',
         },
       ]
@@ -59,7 +59,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
   launch.ownStripeAccount
     ? {
         q: 'How do card payments work?',
-        a: `Your customers pay by card into your own Stripe account, and Stripe pays out to your bank. DrainBid keeps ${onlinePaymentFee} of each payment, on every plan. Stripe’s processing fees are separate. Both show on the Books export.`,
+        a: `Your customers pay by card into your own Stripe account, and Stripe pays out to your bank. TruckSide keeps ${onlinePaymentFee} of each payment, on every plan. Stripe’s processing fees are separate. Both show on the Books export.`,
       }
     : {
         q: 'How do card payments work?',
@@ -77,7 +77,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
     ? [
         {
           q: 'Can I text customers from my own number?',
-          a: 'Yes, on every plan. In Settings › Texting number, pick a local number (needs your EIN) or a toll-free one. The phone carriers review it first, which usually takes a few days. Until they approve it, your texts come from DrainBid’s number with your company name. Calls to your number ring your phone.',
+          a: 'Yes, on every plan. In Settings › Texting number, pick a local number (needs your EIN) or a toll-free one. The phone carriers review it first, which usually takes a few days. Until they approve it, your texts come from TruckSide’s number with your company name. Calls to your number ring your phone.',
         },
       ]
     : []),
@@ -90,7 +90,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
   ...(launch.googleReviewRequests
     ? [
         {
-          q: 'Can DrainBid ask my customers for Google reviews?',
+          q: 'Can TruckSide ask my customers for Google reviews?',
           a: 'Yes, on every plan, Free Starter included. Add your Google review link in Settings and each customer gets one text asking for a review when you complete their job.',
         },
       ]
@@ -98,7 +98,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
 ];
 ---
 
-<Base title="Pricing" description={`DrainBid plans for drainage and landscaping contractors. Start free; paid plans from ${dollars(lowestPaidMonthly)}/month.`}>
+<Base title="Pricing" description={`TruckSide plans for drainage and landscaping contractors. Start free; paid plans from ${dollars(lowestPaidMonthly)}/month.`}>
   <Hero tone="light" eyebrow="Pricing" secondary={{ href: '#plans', label: 'Compare plans' }}>
     <Fragment slot="headline">Start free. Upgrade when you grow.</Fragment>
     <Fragment slot="subhead">Free Starter is $0 for up to 25 customers. Paid plans start at {dollars(lowestPaidMonthly)}/month, and yearly billing gets you 2 months free.</Fragment>
@@ -108,7 +108,7 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
     <div class="container">
       <PricingCards />
       {launch.ownStripeAccount && (
-        <p class="fee-note">Online payments on every plan: DrainBid keeps {onlinePaymentFee} of each payment your customers make. Stripe's processing fees are separate.</p>
+        <p class="fee-note">Online payments on every plan: TruckSide keeps {onlinePaymentFee} of each payment your customers make. Stripe's processing fees are separate.</p>
       )}
     </div>
   </section>

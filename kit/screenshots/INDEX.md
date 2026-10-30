@@ -1,9 +1,11 @@
 # Screenshots
 
+**Renamed to TruckSide (October 2026).** Every screenshot here was taken before the rename, so screens that show the app's own logo or name (the admin sidebar, sign-in, the crew app's Account screen, emails, "Powered by" lines) still say DrainBid. The text around them is updated. Retake them with the click-through once the final TruckSide logo replaces the interim one; card crops and crew app screens without the logo are fine to use now.
+
 Real product screens from the scripted click-through (clickthrough/ in the app repo), run 2026-10-18 with `node clickthrough/run.js --no-branding` on sample data: company "Acme Drainage" in Knoxville, TN; customers Jane Whitaker, Rosa Delgado. Phone screens are an iPhone 13 at 3x (1170 px wide); desktop screens are 1280 px wide.
 
 Notes before using them:
-- The sample company skipped the logo upload, so the app chrome (admin site and crew app) is DrainBid Dark Slate.
+- The sample company skipped the logo upload, so the app chrome (admin site and crew app) is TruckSide Dark Slate.
 - Kept from the 2026-10-15 run on purpose, with the sample company's own logo and brown brand color (the white-label feature): the homeowner pages (D4-01, D4-02, D4-03, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
@@ -31,7 +33,7 @@ Seasons, skipping a visit, mowing, the minimum per visit and pre-pay plans from 
 |---|---|
 | admin-customer-updates-log.png | Scheduling / Solo Founder: a job's "Customer updates" log on the admin site, showing the real booking and "still on the schedule" texts the customer got. Desktop, sample data, rendered from the PR #211 build. Best image for the "no more 'when are you coming?' calls" block |
 | admin-schedule-update-settings.png | Scheduling: Settings › Job rules, "Customer schedule updates" (on/off, usual start time, time zone, how often). Desktop, PR #211 build |
-| admin-export-data.png | Switch / Pricing (every plan): Settings › Company, "Export your data" (what's in the .zip and **Download all data**). Desktop 1280 px, sample data, DrainBid's own colors. Spanish in admin-es/ |
+| admin-export-data.png | Switch / Pricing (every plan): Settings › Company, "Export your data" (what's in the .zip and **Download all data**). Desktop 1280 px, sample data, TruckSide's own colors. Spanish in admin-es/ |
 | admin-export-data-phone.png | The same section on a phone (390 px wide, 3x). Put it in a phone frame. Spanish in admin-es/ |
 | admin-target-week.png | Scheduling: a job's target week in the Schedule card, before it's on a crew's route. Desktop, PR #211 build |
 | admin-stops-under-target.png | Reports (Solo Founder): the dashboard's "Stops under your hourly target" card, with weekly stops to reprice and the worst stops. Crop of D9-01 |

@@ -1,8 +1,8 @@
 """Writes each brand's theme/ folder: the Office theme (.thmx plus the
 separate Theme Colors and Theme Fonts files). For Carson Labs it also writes
-the web tokens (CSS and JSON); DrainBid's live in kit/design-tokens.
+the web tokens (CSS and JSON); TruckSide's live in kit/design-tokens.
 
-    python3 kit/brand/build/build-theme.py [drainbid] [carsonlabs]
+    python3 kit/brand/build/build-theme.py [truckside] [carsonlabs]
 """
 import json
 import re
