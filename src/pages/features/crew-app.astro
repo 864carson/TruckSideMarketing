@@ -29,6 +29,9 @@ const trades = tradePages.map((p) => localizeLink(p, 'en'));
       <p>Start from a template for your trade, or measure beds, patios and walls: the app works out the quantities and adds them to the estimate at your prices. It works with no signal too.</p>
       <p>See how it works for {trades.map((t, i) => (<>{i > 0 && (i === trades.length - 1 ? ' and ' : ', ')}<a href={t.href}>{t.label.toLowerCase()}</a></>))}.</p>
     </FeatureBlock>
+    <FeatureBlock title="Sign in without a Google account" plan="Every plan">
+      <p>Crews sign in with a code texted to their phone, or with an email and password. Turn on Face ID or a fingerprint, and the app asks for it when someone opens it after 5 minutes away, so a phone left in the truck stays locked.</p>
+    </FeatureBlock>
   </div>
 
   <FinalCta />
