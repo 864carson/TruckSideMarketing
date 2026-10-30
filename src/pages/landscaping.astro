@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import FinalCta from '../components/FinalCta.astro';
+import { launch } from '../config/site';
 ---
 
 <Base title="Landscaping estimate app" description="Quote mowing, mulch, sod, pavers and planting from your phone, set the season on weekly stops, and text estimates in one tap.">
@@ -50,6 +51,11 @@ import FinalCta from '../components/FinalCta.astro';
     <FeatureBlock title="Your crew can work in Spanish" flip>
       <p>The crew app, the office and every page your customer sees switch between English and Spanish with one tap. Quotes go out in the customer's language.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <FeatureBlock title="Your website shows your lawn and landscape work" plan="Every plan">
+        <p>Your website lists the services you choose, like mowing, mulch and bed care, planting, sod and cleanups, in English and Spanish, with a button to request a bid.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />

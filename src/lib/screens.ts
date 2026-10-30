@@ -178,6 +178,21 @@ export const screens = {
     alt: "A crew's day route in TruckSide with a green $85/hr badge on one stop and a yellow $57/hr low margin badge on the next",
     altEs: 'La ruta del día de una cuadrilla en TruckSide con un indicador verde de $85/h en una parada y uno amarillo de $57/h, margen bajo, en la siguiente',
   },
+  'homeowner-company-website': {
+    kind: 'phone',
+    alt: "A contractor's TruckSide website on a phone: Acme Drainage's logo, the headline \"Yard and outdoor work, bid fast and done right.\" and a Request a Bid button",
+    altEs: 'El sitio web de un contratista en TruckSide en un teléfono: el logotipo de Acme Drainage, el título "Trabajos de jardín y exteriores, cotizados rápido y bien hechos." y un botón Pedir cotización',
+  },
+  'homeowner-company-website-services': {
+    kind: 'phone',
+    alt: "A contractor's TruckSide website on a phone listing the services it chose under What we do: French drains, Downspout and gutter drains, Grading and swales, Dry wells",
+    altEs: 'El sitio web de un contratista en TruckSide en un teléfono con los servicios que eligió en Lo que hacemos: drenajes franceses, drenajes de bajantes y canaletas, nivelación y zanjas, pozos secos',
+  },
+  'admin-website-services': {
+    kind: 'desktop',
+    alt: 'TruckSide admin site Settings, Website tab: six services on the website, each with its trade or Your own, and buttons to move, edit the words or remove it',
+    altEs: 'Pestaña Sitio web de la configuración en el sitio de la oficina de TruckSide: seis servicios en el sitio web, cada uno con su tipo de trabajo o Propio, y botones para moverlo, editar sus palabras o quitarlo',
+  },
   'admin-review-request-sent': {
     kind: 'desktop',
     alt: "TruckSide admin site job page showing the Google review request texted to the customer when the job was completed",

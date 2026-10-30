@@ -12,7 +12,7 @@ const tradeLinks = tradePages.map((p) => localizeLink(p, 'en'));
 const everyPlan = [
   'English and Spanish everywhere: crew app, office and customer pages',
   'Crew app that works with no signal',
-  'Company website with a "Request a bid" form',
+  launch.customerSite ? 'Your own website, with the services you choose and a "Request a bid" form' : 'Company website with a "Request a bid" form',
   'Two-way texting with customers',
   ...(launch.ownTextingNumber ? ['Your own texting number, local or toll-free'] : []),
   'A starter price book and estimate templates for your trade: drainage, landscaping, hardscape or irrigation',
@@ -44,6 +44,14 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
     q: 'What happens if a payment fails?',
     a: `Your plan keeps working for ${paymentGracePeriodDays} days while you update your card.`,
   },
+  ...(launch.customerSite
+    ? [
+        {
+          q: 'Do I get a website?',
+          a: 'Yes, on every plan, Free Starter included. It has its own address, your logo and colors, and the services you choose in Settings › Website, in English and Spanish. Bid requests from it land as leads and text your phone.',
+        },
+      ]
+    : []),
   {
     q: 'What if I go over 25 customers on Free Starter?',
     a: 'Bid requests from your website are still saved, so you never lose a lead.',

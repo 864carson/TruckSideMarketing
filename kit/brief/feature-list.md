@@ -22,6 +22,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Logo & colors (branding)** (All plans): Upload a logo; brand colors are pulled from it (or picked) and applied to the admin, crew app, website, estimate pages and emails, with contrast rules that keep everything readable in sunlight.
 - **Proof of insurance** (All plans): Upload certificates of insurance (PDF/photo); tracks expiry, warns before renewal, and shows current certificates on estimates.
 - **Support access log** (All plans): Owners see every time TruckSide support opened their account and what sensitive data was revealed.
+- **Choose your website's services** (All plans): Pick the services your website shows from a standard list for your trades, put them in your order, reword them and add your own, in English and Spanish, plus your own headline.
 - **Export your data** (All plans): The owner downloads everything the company has in one .zip: spreadsheets (customers in columns other CRMs import, jobs, estimates, invoices, payments, expenses, time, price book, team, texts, emails), a complete JSON copy of every record and setting, and every photo, receipt and insurance certificate.
 - **Google review requests** (Free Starter): Turn the automatic review request on or off, paste the Google review link, and pick the delay and the language. Every plan.
 
@@ -257,7 +258,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 ### Leads
 
-- **Company website with bid request form** (All plans): A branded public site with a 'Request a bid' form; spam-protected, files a lead and texts the company's alert phone.
+- **Company website with bid request form** (All plans): A branded public site at your own web address, showing the services you offer in English and Spanish, with a 'Request a bid' form; spam-protected, files a lead and texts the company's alert phone.
 
 ## Customer pages
 

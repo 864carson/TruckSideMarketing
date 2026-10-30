@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import FeatureBlock from '../../components/FeatureBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
 ---
 
 <Base title="App para cotizar paisajismo duro" description="Cotice patios de adoquines y muros de contención desde su teléfono: adoquines, base, arena, bloques y remates calculados con sus medidas, con los precios de su lista y enviados por mensaje con un toque.">
@@ -37,6 +38,11 @@ import FinalCta from '../../components/FinalCta.astro';
     <FeatureBlock title="Términos que cubren adoquines y bloques" flip plan="Todos los planes">
       <p>Cada cotización lleva términos estándar que firma su cliente, más uno sobre adoquines, piedra y bloques cuando usted hace paisajismo duro. Cambie cualquiera por los suyos.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <FeatureBlock title="Su sitio web muestra sus patios y muros" plan="Todos los planes">
+        <p>Su sitio web muestra los servicios que usted elija, como patios de adoquín, andadores y muros de contención, en inglés y español, con un botón para pedir cotización.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />

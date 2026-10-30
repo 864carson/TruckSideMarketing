@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import FeatureBlock from '../../components/FeatureBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
 ---
 
 <Base title="App para cotizar jardinería" description="Cotice corte de pasto, mantillo, pasto en rollo, adoquines y plantas desde su teléfono, fije la temporada de las paradas semanales y envíe cotizaciones con un toque.">
@@ -43,6 +44,11 @@ import FinalCta from '../../components/FinalCta.astro';
     <FeatureBlock title="Su cuadrilla puede trabajar en español" flip>
       <p>La app de la cuadrilla, la oficina y cada página que ve su cliente cambian entre inglés y español con un toque. Las cotizaciones salen en el idioma del cliente.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <FeatureBlock title="Su sitio web muestra su trabajo de jardinería" plan="Todos los planes">
+        <p>Su sitio web muestra los servicios que usted elija, como corte de pasto, mantillo y jardineras, plantación, pasto en rollo y limpiezas, en inglés y español, con un botón para pedir cotización.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />
