@@ -1,6 +1,6 @@
 # TruckSide marketing site
 
-The public site that sells TruckSide (the app is in 864carson/TruckSide, formerly RightHandyman) to drainage and landscaping contractors. TruckSide was called DrainBid until October 2026. The logo in `kit/brand` is the shovel route mark and the TruckSide wordmark (October 2026), built in the app repo.
+The public site that sells TruckSide (the app is in 864carson/TruckSide, formerly RightHandyman) to drainage and landscaping contractors. The logo in `kit/brand` is the shovel route mark and the TruckSide wordmark (October 2026), built in the app repo.
 
 ## Sources of truth
 
@@ -13,7 +13,7 @@ The public site that sells TruckSide (the app is in 864carson/TruckSide, formerl
 - Colors and spacing come from `kit/design-tokens/tokens.css` (`--ts-*` variables). Light theme; dark-slate bands allowed for hero and final CTA.
 - Headlines: Barlow Condensed Bold, 48-72 px, at most 8 words. Body: Inter 400/600, 17 px minimum. Self-host the fonts in `kit/fonts/`.
 - One orange primary button per section: "Start free". It goes to the app's `/signup`.
-- Name is always "TruckSide" (one word, capital T and S), never "the TruckSide" and never the old name, DrainBid.
+- Name is always "TruckSide" (one word, capital T and S), never "the TruckSide" and never an earlier name.
 - Copy: short, concrete, benefit first, "you", no hype words, no emoji (social posts: at most one), sentence case.
 - Money in headlines: whole dollars ("$39/month"). Prices come from `kit/data/plans.json`.
 - Screenshots: only from `kit/screenshots/` (or new ones on sample data), in a phone frame for phone screens, with alt text. Never real customer data. Don't use S1-03 or S1-11.
