@@ -93,8 +93,8 @@ export const tradePages: TradePage[] = [
     href: '/landscaping',
     label: 'Landscaping',
     es: 'Jardinería',
-    summary: 'Templates for mulch and mowing, calculators for beds, sod and seed, and pre-pay seasons.',
-    summaryEs: 'Plantillas de mantillo y corte de césped, calculadoras para jardineras, pasto y semilla, y temporadas prepagadas.',
+    summary: 'Mowing priced by lawn size, seasons on weekly stops, calculators for beds and sod, and pre-pay seasons.',
+    summaryEs: 'Corte de pasto según el tamaño del césped, temporadas en paradas semanales, calculadoras para jardineras y pasto, y temporadas prepagadas.',
   },
   {
     href: '/hardscape',
