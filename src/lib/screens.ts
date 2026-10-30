@@ -218,6 +218,41 @@ export const screens = {
     alt: 'DrainBid crew app starting an estimate from the Add a sprinkler zone template: a zone valve, 100 ft of pipe, six spray heads, crew hours and a trip charge',
     altEs: 'App de la cuadrilla de DrainBid empezando una cotización con la plantilla Add a sprinkler zone: una válvula de zona, 100 pies de tubo, seis rociadores, horas de cuadrilla y un cargo por viaje',
   },
+  'crew-measure-mowing': {
+    kind: 'phone',
+    alt: 'DrainBid crew app measuring a 6,200 sq ft lawn for mowing: 6.2 × 1,000 sq ft of lawn to mow, matched to the price book item Mowing, trim and blow (per 1,000 sq ft)',
+    altEs: 'App de la cuadrilla de DrainBid midiendo un césped de 6,200 pies² para cortar: 6.2 × 1,000 pies² de pasto por cortar, con el concepto Mowing, trim and blow (per 1,000 sq ft) de la lista de precios',
+  },
+  'crew-skip-visit': {
+    kind: 'phone',
+    alt: "DrainBid crew app skipping today's visit of a weekly mow and edge, with the reason Customer away and Text the customer turned on",
+    altEs: 'App de la cuadrilla de DrainBid omitiendo la visita de hoy de un corte semanal, con el motivo Cliente fuera y Avisar al cliente por texto activado',
+  },
+  'crew-new-job-recurring': {
+    kind: 'phone',
+    alt: 'DrainBid crew app starting a new job to quote, with Recurring visits turned on so the quote is held to the minimum per visit',
+    altEs: 'App de la cuadrilla de DrainBid empezando un trabajo nuevo para cotizar, con Visitas recurrentes activado para que la cotización se ajuste al mínimo por visita',
+  },
+  'admin-stop-season': {
+    kind: 'desktop',
+    alt: "DrainBid admin site: a weekly stop's season, March 15 to November 15, every other week from October 1, and its upcoming visits jumping from November 3 to March 16",
+    altEs: 'Sitio de la oficina de DrainBid: la temporada de una parada semanal, del 15 de marzo al 15 de noviembre, cada dos semanas desde el 1 de octubre, y sus próximas visitas, que pasan del 3 de noviembre al 16 de marzo',
+  },
+  'admin-skip-visit': {
+    kind: 'desktop',
+    alt: "DrainBid admin site skipping a weekly stop's November 3 visit, with the reason Customer away and Text the customer, with their next visit checked",
+    altEs: 'Sitio de la oficina de DrainBid omitiendo la visita del 3 de noviembre de una parada semanal, con el motivo Cliente fuera y Avisar al cliente por texto, con su próxima visita marcado',
+  },
+  'admin-prepay-from-season': {
+    kind: 'desktop',
+    alt: "DrainBid admin site offering a pre-pay plan filled in from the stop's season: 2027 season, March 15 to November 15, 32 visits at $45 less 10%, $1,296.00 paid up front",
+    altEs: 'Sitio de la oficina de DrainBid ofreciendo un plan prepagado tomado de la temporada de la parada: temporada 2027, del 15 de marzo al 15 de noviembre, 32 visitas de $45 menos 10%, $1,296.00 pagados por adelantado',
+  },
+  'admin-minimum-per-visit': {
+    kind: 'desktop',
+    alt: 'DrainBid admin site minimum charge settings: a $350 minimum for projects and a $35 minimum per visit for recurring maintenance, with its own line, Minimum visit charge',
+    altEs: 'Configuración del cargo mínimo en el sitio de la oficina de DrainBid: un mínimo de $350 para proyectos y un mínimo de $35 por visita para el mantenimiento recurrente, con su propia línea, Minimum visit charge',
+  },
   'admin-quickbooks-two-way': {
     kind: 'desktop',
     alt: 'DrainBid admin site QuickBooks two-way sync settings, with a customer match to review',

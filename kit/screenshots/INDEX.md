@@ -21,6 +21,10 @@ The same 57 screens, same file names, with the app in Spanish: run 2026-10-19 wi
 
 The price book quote and the Measure calculators (RightHandyman #254, #257, #258), 2026-10-29: the crew app on Expo web in a 390 x 844 window at 3x (1170 px wide, like the phone screens above), signed in as a crew member of the sample company "Acme Drainage" (drainage, landscaping, hardscape and irrigation, with the starter price book), jobs "Front beds and patio" and "New sprinkler zone, side yard" (Jane Whitaker, 1428 Elm St) and "Back patio and retaining wall" (Rosa Delgado, 702 Laurel Ave), Knoxville. Retaken 2026-10-29 with RightHandyman #258, so each result offers only matching materials. The crew sees prices, never costs. crew-es/ has the same four screens with the app in Spanish; the price book items stay in English, as in the other Spanish screens. Put them in a phone frame.
 
+## Lawn care (admin-*.png, crew-*.png; Spanish in admin-es/, crew-es/)
+
+Seasons, skipping a visit, mowing, the minimum per visit and pre-pay plans from the season (RightHandyman #259-#263), 2026-10-30: the click-through harness on sample data, sample company "Acme Drainage" (all four trades, Crew Pro), customers Jane Whitaker (1428 Elm St) and Rosa Delgado (702 Laurel Ave), Knoxville, each with a "Weekly mow + edge" stop on Tuesdays, season March 15 to November 15, every other week from October 1. Taken on October 30, so the next visit is November 3 and the one after it March 16. Admin crops are at 2x (from a 560 px window for the job page, 760 px for Settings, 900 px for the customer page); crew app screens are Expo web at 390 x 844, 3x (1170 px wide), like the other crew screens. The Spanish screens have the app in Spanish; sample data (job names, price book items, "Minimum visit charge", the plan name) stays in English, as in the other Spanish screens, since the texts went out in English.
+
 ## Best candidates for the site
 
 | File | Use |
@@ -40,6 +44,13 @@ The price book quote and the Measure calculators (RightHandyman #254, #257, #258
 | crew-measure-pavers.png | Landscaping (every plan): the crew app's Measure card on a 144 sq ft paver patio: 159 sq ft of pavers, 2.2 yd of compacted base and bedding sand, each matched to a price book item. Same size; Spanish in crew-es/ |
 | crew-measure-wall.png | Hardscape (every plan): the Measure card on a retaining wall 20 ft long and 2 ft high: 63 wall blocks and 16 caps, matched to Retaining wall block and Wall cap. Phone, 1170 px; Spanish in crew-es/ |
 | crew-zone-template.png | Irrigation (every plan): the price book quote started from the "Add a sprinkler zone" template (zone valve, 100 ft of 1 in pipe, six spray heads, crew hours, trip charge) for "New sprinkler zone, side yard". Phone, 1170 px; Spanish in crew-es/ |
+| crew-measure-mowing.png | Landscaping (every plan): the crew app's Measure card on a 6,200 sq ft lawn: 6.2 × 1,000 sq ft of lawn to mow, matched to "Mowing, trim and blow (per 1,000 sq ft)". Phone, 1170 px; Spanish in crew-es/ |
+| crew-skip-visit.png | Scheduling / landscaping (every plan): Complete Today's Visit, "Not doing this visit?", with the reason "Customer away" and **Text the customer** on. Phone, 1170 x 1992 (scrolled to the skip card, the size the site's phone frame shows); Spanish in crew-es/ |
+| crew-new-job-recurring.png | Landscaping (every plan; the minimum it mentions is Solo Founder): New Estimate › a new job to quote, with **Recurring visits** on. Phone, 1170 px; Spanish in crew-es/ |
+| admin-stop-season.png | Scheduling / landscaping (every plan): a weekly stop's season on its job page, "Mar 15 to Nov 15 · every other week from Oct 1", and its upcoming visits going from Nov 3 straight to Mar 16. 2x crop, 1056 px; Spanish in admin-es/ |
+| admin-skip-visit.png | Scheduling (every plan): skipping the Nov 3 visit from the job page, reason "Customer away", **Text the customer, with their next visit** checked. 2x crop; Spanish in admin-es/ |
+| admin-prepay-from-season.png | Payments (Solo Founder): offering a pre-pay plan filled in from the season: 2027 season, Mar 15 - Nov 15, 32 visits × $45 less 10% = $1,296.00, with the English / Español choice for the text. 2x, 1192 px; Spanish in admin-es/ |
+| admin-minimum-per-visit.png | Estimates / landscaping (Solo Founder): Settings › Job rules, the $350 project minimum next to the $35 minimum per visit and its own line, "Minimum visit charge". 2x crop; Spanish in admin-es/ |
 | admin-quickbooks-two-way.png | Payments / Crew Pro: QuickBooks two-way sync card (Settings › Integrations), with a customer match to review. Desktop, sample data, rendered from the PR #209 build |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |
