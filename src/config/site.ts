@@ -58,6 +58,12 @@ export const launch = {
    * balance (TruckSide branch ccr-994de391-54321m): flip once it's merged and deployed.
    */
   checkCashReceipts: false,
+  /**
+   * Company websites (TruckSide #290 and #292): each company's own address
+   * (`<company-id>.<customer domain>`) showing the services it chose in Settings › Website, in
+   * English and Spanish. Flip once both are merged and deployed with the customer domain live.
+   */
+  customerSite: false,
 };
 
 /** Feature ids (kit/data/features.json) held back by the switches above, for features every plan has. */
@@ -65,15 +71,26 @@ export const heldBackFeatureIds = new Set<string>([
   ...(launch.dataExport ? [] : ['F135']),
   ...(launch.ownStripeAccount ? [] : ['F138']),
   ...(launch.ownTextingNumber ? [] : ['F139']),
+  ...(launch.customerSite ? [] : ['F159']),
 ]);
 
 /**
  * Features whose new wording in kit/data/features.json is held back by the switches above:
  * the wording the deployed app matches, shown until the switch flips.
  */
-export const heldBackWording: Record<string, { en: string; es: string }> = launch.checkCashReceipts
-  ? {}
-  : { F103: { en: 'See invoice, record check/cash payment, resend link.', es: 'Vea la factura, registre un pago en cheque o efectivo y reenvíe el enlace.' } };
+export const heldBackWording: Record<string, { en: string; es: string }> = {
+  ...(launch.checkCashReceipts
+    ? {}
+    : { F103: { en: 'See invoice, record check/cash payment, resend link.', es: 'Vea la factura, registre un pago en cheque o efectivo y reenvíe el enlace.' } }),
+  ...(launch.customerSite
+    ? {}
+    : {
+        F018: {
+          en: "A branded public site with a 'Request a bid' form; spam-protected, files a lead and texts the company's alert phone.",
+          es: "Un sitio público con su marca y un formulario 'Pedir cotización'; protegido contra spam, registra un prospecto y avisa por mensaje al teléfono de la empresa.",
+        },
+      }),
+};
 
 /** Plan-feature keys (kit/data/plan-features.json) held back by the switches above. */
 export const heldBackFeatureKeys = new Set<string>([

@@ -95,6 +95,7 @@ After that:
 | `appStoreBadges` | Both apps are in the stores | Not built yet |
 | `ownTextingNumber` | RightHandyman #234 is done: `docs/twilio-go-live.md` in the app repo, through a real local and a real toll-free registration approved | The "Your own texting number" row and FAQ answer on Pricing and Precios, and F139 on Every feature and Todas |
 | `ownStripeAccount` | Production runs `PAYMENTS_MODE=connect` (app PAY-01) after a full Stripe test-mode run, with the new Terms live | Payments and Pagos page blocks, the 0.5% fee note under the plans, the card payments FAQ answers and a "Stripe account I already have" answer, the every-plan row, F138 on Every feature, and the connect versions of the Terms and Privacy Policy, in English and Spanish |
+| `customerSite` | TruckSide #290 and #292 (company websites with the services each company chooses) are merged and deployed, with the customer domain live | The "Your own page for bid requests" and "Show the work you actually do" blocks on Estimates and Cotizaciones, a block on each trade page and its Spanish twin, the reworded "On every plan" item and the "Do I get a website?" FAQ on Pricing and Precios, F018's new wording and F159 on Every feature and Todas. Screenshots: `homeowner-company-website` and `admin-website-services` (desktop crop), English and Spanish; also `homeowner-company-website-services` |
 
 ## Spanish pages
 

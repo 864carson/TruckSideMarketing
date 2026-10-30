@@ -13,7 +13,7 @@ const tradeLinks = tradePages.map((p) => localizeLink(p, 'es'));
 const everyPlan = [
   'Inglés y español en todo: app de la cuadrilla, oficina y páginas para clientes',
   'App de la cuadrilla que funciona sin señal',
-  'Sitio web de su empresa con un formulario para pedir cotización',
+  launch.customerSite ? 'Su propio sitio web, con los servicios que usted elija y un formulario para pedir cotización' : 'Sitio web de su empresa con un formulario para pedir cotización',
   'Mensajes de texto en ambos sentidos con sus clientes',
   ...(launch.ownTextingNumber ? ['Su propio número de mensajes, local o gratuito'] : []),
   'Lista de precios inicial y plantillas de cotización para su oficio: drenaje, jardinería, paisajismo duro o riego',
@@ -45,6 +45,14 @@ const faqs: { q: string; a: string; links?: { href: string; label: string; hrefl
     q: '¿Qué pasa si falla un pago?',
     a: `Su plan sigue funcionando durante ${paymentGracePeriodDays} días mientras actualiza su tarjeta.`,
   },
+  ...(launch.customerSite
+    ? [
+        {
+          q: '¿Tengo un sitio web?',
+          a: 'Sí, en todos los planes, incluido Free Starter. Tiene su propia dirección, su logotipo y sus colores, y los servicios que usted elija en Configuración › Sitio web, en inglés y español. Las solicitudes de cotización llegan como prospectos y le avisan por mensaje.',
+        },
+      ]
+    : []),
   {
     q: '¿Qué pasa si paso de 25 clientes en Free Starter?',
     a: 'Las solicitudes de cotización de su sitio web se siguen guardando, así que nunca pierde un cliente nuevo.',

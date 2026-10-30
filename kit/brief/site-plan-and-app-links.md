@@ -35,6 +35,8 @@ Production domains aren't set anywhere in the app repo yet (the README uses `adm
 
 App-side settings to update when the domains are chosen: `OAUTH_REDIRECT_URIS`, `BILLING_RETURN_URLS`, `PUBLIC_APP_URL` (see the app repo's README and `.env.example`). The admin site's "Powered by TruckSide" footer on homeowner pages should link to the marketing site.
 
+**Company websites** (TruckSide #290 and #292): every company gets its own website at `<company-id>.<customer domain>` (a domain of its own, e.g. `truckside.site`; not bought yet). It shows the company's logo and colors, the services it chose in Settings › Website (from a standard list for its trades, reworded and reordered, plus its own), in English and Spanish, and the "Request a bid" form. Every plan. No prices on it, ever, and no custom domains yet. Its "Powered by TruckSide" footer links to the marketing site tagged `utm_source=customer-site&utm_medium=referral&utm_campaign=powered-by` (Spanish visitors to `/es/`). On the site only with `launch.customerSite`.
+
 ## SEO starting points
 
 drainage contractor software, French drain estimate app, drainage estimating software, landscaping estimate app, mulch calculator, paver estimate app, retaining wall block calculator, irrigation estimate app, sprinkler repair pricing, lawn care pre-pay plans, yard drainage bid, contractor text-to-pay, Jobber alternative for drainage, Yardbook alternative, 811 locate photo log, software para contratistas de drenaje.

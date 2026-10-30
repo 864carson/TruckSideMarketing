@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import FeatureBlock from '../../components/FeatureBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
 ---
 
 <Base title="Drainage estimating software" description="Bid French drains and yard drainage from your phone: trench takeoffs, material quantities from your prices, and estimates texted to the customer in one tap.">
@@ -30,6 +31,16 @@ import FinalCta from '../../components/FinalCta.astro';
     <FeatureBlock title="Small jobs still pay for the trip" flip plan="Solo Founder">
       <p>Set a minimum charge, $350 by default, and small repairs are brought up to it automatically.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <>
+        <FeatureBlock title="Your own page for bid requests" screen="homeowner-company-website" plan="Every plan">
+          <p>Your website has its own address, your logo and colors, and the services you offer, in English and Spanish. Each bid request lands as a lead and texts your phone.</p>
+        </FeatureBlock>
+        <FeatureBlock title="Show the work you actually do" screen="admin-website-services" flip plan="Every plan">
+          <p>Pick your services from a standard list for your trades, put them in your order and reword them, or add your own. Change your trades and nothing on your website moves until you say so.</p>
+        </FeatureBlock>
+      </>
+    )}
   </div>
 
   <FinalCta />

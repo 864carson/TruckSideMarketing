@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import FinalCta from '../components/FinalCta.astro';
+import { launch } from '../config/site';
 ---
 
 <Base title="Hardscape estimate app" description="Bid paver patios and retaining walls from your phone: pavers, base, sand, block and caps worked out from your measurements, priced from your price book and texted in one tap.">
@@ -42,6 +43,11 @@ import FinalCta from '../components/FinalCta.astro';
     <FeatureBlock title="Terms that cover pavers and block" flip plan="Every plan">
       <p>Every estimate carries standard terms your customer signs, plus one for pavers, stone and block when you do hardscape. Replace any of them with your own.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <FeatureBlock title="Your website shows your patios and walls" plan="Every plan">
+        <p>Your website lists the services you choose, like paver patios, walkways and retaining walls, in English and Spanish, with a button to request a bid.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />

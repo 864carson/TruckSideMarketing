@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import FinalCta from '../components/FinalCta.astro';
+import { launch } from '../config/site';
 ---
 
 <Base title="Irrigation estimate app" description="Quote sprinkler zones and repairs from your phone: start from a template, add heads, valves and pipe from your price book, and text the estimate in one tap.">
@@ -42,6 +43,11 @@ import FinalCta from '../components/FinalCta.astro';
     <FeatureBlock title="Terms for the systems you didn't install" flip plan="Every plan">
       <p>Every estimate carries standard terms your customer signs, plus one on water supply and existing systems when you do irrigation. Replace any of them with your own.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <FeatureBlock title="Your website shows your sprinkler work" plan="Every plan">
+        <p>Your website lists the services you choose, like sprinkler installs, repairs, spring start-ups and winterization, in English and Spanish, with a button to request a bid.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />

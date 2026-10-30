@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import FeatureBlock from '../../components/FeatureBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import { launch } from '../../config/site';
 ---
 
 <Base title="App para cotizar riego" description="Cotice zonas de riego y reparaciones desde su teléfono: empiece con una plantilla, agregue rociadores, válvulas y tubo de su lista de precios y envíe la cotización con un toque.">
@@ -37,6 +38,11 @@ import FinalCta from '../../components/FinalCta.astro';
     <FeatureBlock title="Términos para los sistemas que usted no instaló" flip plan="Todos los planes">
       <p>Cada cotización lleva términos estándar que firma su cliente, más uno sobre el suministro de agua y los sistemas existentes cuando usted hace riego. Cambie cualquiera por los suyos.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <FeatureBlock title="Su sitio web muestra su trabajo de riego" plan="Todos los planes">
+        <p>Su sitio web muestra los servicios que usted elija, como instalación y reparación de riego, arranque de primavera y preparación para el invierno, en inglés y español, con un botón para pedir cotización.</p>
+      </FeatureBlock>
+    )}
   </div>
 
   <FinalCta />

@@ -20,7 +20,7 @@ Three apps plus pages the homeowner sees:
 |---|---|---|
 | Crew app (iPhone and Android, "TruckSide") | Owner and crew in the field | Today's route, job timer, clock in/out, takeoff estimator, quote by text, site photos and 811 log, photo change orders, complete job with photos, rain day and emergency call-outs. Works with no signal: the day's route is saved on the phone, and clock-ins, timers, site logs, photos, change orders, estimates and completed jobs are saved and sent when back in range. Moving a day (rain day, emergency) needs signal |
 | Admin site (web) | Owner and office | Leads, customers, jobs, estimates, price book, schedule board and crews, time, Books, reports, settings, team and plan |
-| Company website | The contractor's homeowners | A branded page with a "Request a bid" form that files a lead and texts the contractor |
+| Company website | The contractor's homeowners | A branded page at the company's own address (`<company-id>.<customer domain>`) with the services it chose, in English and Spanish, and a "Request a bid" form that files a lead and texts the contractor |
 | Homeowner pages (from a text) | The contractor's homeowners | Estimate with e-signature and deposit, change order approval, bill with sign-off and payment, pre-pay plans, save a card |
 
 Everything is in **English and Spanish**, for the crew and for the homeowner, switched with one tap.

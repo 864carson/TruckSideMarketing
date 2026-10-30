@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import FeatureBlock from '../../../components/FeatureBlock.astro';
 import FinalCta from '../../../components/FinalCta.astro';
+import { launch } from '../../../config/site';
 ---
 
 <Base title="Software para cotizar drenajes" description="Cotice drenajes franceses y drenaje de patios desde su teléfono: cálculo de la zanja, cantidades de material con sus precios y la cotización enviada por mensaje con un toque.">
@@ -31,6 +32,16 @@ import FinalCta from '../../../components/FinalCta.astro';
     <FeatureBlock title="Los trabajos chicos también pagan el viaje" flip plan="Solo Founder">
       <p>Ponga un cargo mínimo, $350 por defecto, y las reparaciones pequeñas suben a ese monto automáticamente.</p>
     </FeatureBlock>
+    {launch.customerSite && (
+      <>
+        <FeatureBlock title="Su propia página para pedir cotizaciones" screen="homeowner-company-website" plan="Todos los planes">
+          <p>Su sitio web tiene su propia dirección, su logotipo y sus colores, y los servicios que usted ofrece, en inglés y español. Cada solicitud llega como un prospecto y le avisa por mensaje.</p>
+        </FeatureBlock>
+        <FeatureBlock title="Muestre el trabajo que de verdad hace" screen="admin-website-services" flip plan="Todos los planes">
+          <p>Elija sus servicios de una lista estándar para sus trabajos, póngalos en su orden y cambie sus palabras, o agregue los suyos. Si cambia sus trabajos, nada se mueve en su sitio web hasta que usted lo decida.</p>
+        </FeatureBlock>
+      </>
+    )}
   </div>
 
   <FinalCta />

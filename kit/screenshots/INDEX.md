@@ -19,6 +19,10 @@ The same screens, same file names, with the app in Spanish, from the same 2026-1
 - admin-es/ has Spanish crops of all four D9 report screens, from a run with the app's Spanish fixes for the dashboard, schedule dates and rate audit (RightHandyman PR #216). admin-es/ also has both review request screens (admin-review-request-sent.png, admin-review-request-settings.png), rendered in the same run with the admin site and the company's text language in Spanish, so the customer's text is in Spanish too. The other admin-*.png screens have no Spanish version yet.
 - admin-es/ also has the Spanish "Exporte sus datos" screens (admin-export-data.png, admin-export-data-phone.png), retaken 2026-10-30.
 
+## Company website (homeowner-company-website, homeowner-company-website-services, admin-website-services)
+
+Company websites with the services each company chooses (TruckSide #290 and #292), 2026-10-30, from the #292 build against the in-memory API: sample company Acme Drainage (drainage and landscaping, the click-through's logo), whose Settings › Website shows French drains, Downspout and gutter drains, Grading and swales, Dry wells, a service of its own ("Crawl space drainage", in both languages) and Mulch and bed care. Spanish versions are in homeowner-es/ and admin-es/, with the page in Spanish. Hold them back with the feature (`launch.customerSite`).
+
 ## Check and cash payments (crew-record-payment, admin-record-payment, admin-partial-payment, homeowner-bill-partial-payment)
 
 Receipts for check and cash and partial payments (TruckSide branch `ccr-994de391-54321m`), 2026-10-30: `node clickthrough/run.js --no-branding --only=S1,S2,D5,D4,D1,D2,D7 --keep-alive`, then the owner (Dana Reyes) recorded a $200 check on Jane Whitaker's finished French drain ($914.40, $457.20 deposit). Spanish versions are in admin-es/, crew-es/ and homeowner-es/, with the app (or the bill page, `?lang=es`) in Spanish. Hold them back with the feature (`launch.checkCashReceipts`).
@@ -62,6 +66,9 @@ Seasons, skipping a visit, mowing, the minimum per visit and pre-pay plans from 
 | admin-record-payment.png | Payments (every plan): the admin site's Invoice section with the Record a payment form open: Check, $200.00 of the $457.20 balance, note "Check #1042", and the partial payment hint. 2x crop, 2048 px; Spanish in admin-es/ |
 | admin-partial-payment.png | Payments (every plan): the same Invoice after recording it: Paid so far −$200.00, Balance due $257.20, "$200.00 paid by check Oct 30, 2026 · Check #1042" and "Payment recorded. Texted the customer a receipt." 2x crop; Spanish in admin-es/ (without the one-time confirmation line, and with the note as typed in English) |
 | homeowner-bill-partial-payment.png | Payments (every plan): the homeowner's bill after the check: Deposit paid, "Payment received October 30, 2026 −$200.00", Balance due and **Pay $257.20**. Phone, 1170 x 1992; Spanish in homeowner-es/. From the unbranded run, so the Pay button is TruckSide orange, not the company's color |
+| homeowner-company-website.png | Company website (every plan): the top of Acme Drainage's website on a phone, its logo, the headline for a company with more than one trade and **Request a Bid**, with "What we do" starting below. Phone, 1170 x 1992; Spanish in homeowner-es/. Best image for the company website block |
+| homeowner-company-website-services.png | Company website (every plan): the same page scrolled to "What we do", the services the company chose. Same size; Spanish in homeowner-es/ |
+| admin-website-services.png | Company website / Settings (every plan): Settings › Website, "Services on your website", 6 of 12, each with its trade (or "Your own") and Move up, Move down, Edit words and Remove. Admin site in a 520 px wide window at 2x (976 px wide); Spanish in admin-es/ |
 | product-flows/D3-03.png | Hero / Estimates: trench takeoff on the phone |
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |
 | product-flows/D4-01.png | Homeowner view: estimate page from the text |
