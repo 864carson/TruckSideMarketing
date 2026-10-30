@@ -10,7 +10,7 @@ Everything TruckSide makes follows this guide: the admin site, the customer site
 
 | What | Where | Rule |
 | --- | --- | --- |
-| Colors, spacing, radius, type sizes, touch target | `packages/theme` (`@drainbid/theme`) | Apps import tokens; no hex values or pixel sizes typed by hand |
+| Colors, spacing, radius, type sizes, touch target | `packages/theme` (`@truckside/theme`) | Apps import tokens; no hex values or pixel sizes typed by hand |
 | Status badges (label + tone for every status) | `packages/theme/src/status.ts` | One label per status, everywhere |
 | Logos, mark, app icons, favicons | `assets/brand` | Use the files as supplied; never redraw or recolor |
 | Web CSS variables | `packages/theme/css/tokens.css` (generated) | Regenerate, never edit by hand |

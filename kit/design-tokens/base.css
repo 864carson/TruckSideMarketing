@@ -1,9 +1,9 @@
 /*
  * Base styles and the shared component classes for both web sites.
- * Every color comes from the --db-* tokens in @drainbid/theme, so light and
+ * Every color comes from the --db-* tokens in @truckside/theme, so light and
  * dark mode, and any palette change, flow through without touching this file.
  */
-@import '@drainbid/theme/tokens.css';
+@import '@truckside/theme/tokens.css';
 
 *,
 *::before,

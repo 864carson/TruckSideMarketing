@@ -1,6 +1,6 @@
 /**
  * Checks the calculators' math (src/lib/calculators/takeoff.ts) against the app's own
- * @drainbid/takeoff package and takeoff costing, on random jobs. Needs the app repo checked
+ * @truckside/takeoff package and takeoff costing, on random jobs. Needs the app repo checked
  * out next to this one, or its path in RIGHTHANDYMAN_DIR:
  *
  *   npm run test:calculators

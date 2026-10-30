@@ -1,8 +1,8 @@
-# @drainbid/theme
+# @truckside/theme
 
 The TruckSide design tokens, shared by the web sites (`apps/web`) and the
 mobile app (`apps/mobile`). Plain TypeScript with no dependencies. The apps
-link it with `"@drainbid/theme": "file:../../packages/theme"` and compile the
+link it with `"@truckside/theme": "file:../../packages/theme"` and compile the
 source directly, so there is no build step.
 
 | File | What's in it |
