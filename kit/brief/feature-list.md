@@ -1,4 +1,4 @@
-# Feature list (154 features)
+# Feature list (156 features)
 
 Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-30). Same data: ../data/features.json.
 
@@ -49,6 +49,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Customer detail** (All plans): Contact details, jobs, properties, messages, billing and activity timeline in one place; duplicate email/phone warning.
 - **Properties (multiple sites per customer)** (All plans): Each customer can have several properties (home, rental, church) with their own address and map location; jobs point at a property.
 - **Activity timeline** (All plans): Per-customer history: follow-up texts, rain moves, change orders, site logs, imports, payments synced.
+- **Language per customer** (All plans): On the customer form: English, Español, or the company default. Every text and email TruckSide writes to them goes out in it (schedule updates, rain days, receipts, change orders, site logs, review requests, follow-ups, bills and visit charges), with links opening their pages in it.
 
 ### Jobs
 
@@ -181,6 +182,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 - **Customer list** (All plans): Customer list with Needs-review badges and Mark reviewed.
 - **Import customers from another CRM** (Free Starter): One-tap import from Yardbook, Jobber, QuickBooks, GorillaDesk or any CSV/Excel file; auto column matching, 3-customer preview, duplicate handling (skip / overwrite / keep both).
+- **Language per customer** (All plans): Pick the language when adding a customer, or change it on the job screen when you find out on site; their texts and emails follow it.
 
 ### Jobs
 
