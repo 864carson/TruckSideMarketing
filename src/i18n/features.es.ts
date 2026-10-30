@@ -5,7 +5,7 @@
  * here: a missing one shows in English and warns at build time.
  */
 export const featuresEs: Record<string, [name: string, description: string]> = {
-  F001: ['Registro de empresas por su cuenta', 'Ponga el nombre de su empresa, elija un ID de empresa y el trabajo que hace (drenaje, jardinería, paisajismo duro, riego) e inicie sesión con Google o GitHub; la cuenta empieza en Free Starter.'],
+  F001: ['Registro de empresas por su cuenta', 'Ponga el nombre de su empresa, elija un ID de empresa y el trabajo que hace (drenaje, jardinería, paisajismo duro, riego) y regístrese con su correo y una contraseña, o con Google o GitHub; la cuenta empieza en Free Starter.'],
   F002: ['Inicio de sesión con Google o GitHub', 'Inicio de sesión con un toque con Google o GitHub; la sesión se renueva sola y puede cerrarse en todos los dispositivos.'],
   F003: ['Inicio de sesión con Google o GitHub', 'Inicie sesión desde el teléfono con Google o GitHub; la sesión se guarda en el llavero seguro del teléfono.'],
   F004: ['Inglés y español', 'Cada pantalla del sitio de la oficina cambia entre inglés y español con un botón de bandera.'],
@@ -145,6 +145,8 @@ export const featuresEs: Record<string, [name: string, description: string]> = {
   F143: ['Omitir la visita de hoy', 'En la pantalla para completar la visita de hoy: omítala con un motivo opcional y, si quiere, avísele al cliente por texto; sale de la ruta y no se cobra; funciona sin señal. Si la cuadrilla la hace de todos modos, se cobra como siempre.'],
   F144: ['Temporadas en paradas recurrentes', 'En la página del trabajo de una parada semanal o quincenal: la parte del año en que se hace (por ejemplo, del 15 de marzo al 15 de noviembre), cada año, y si quiere cada dos semanas desde un día del otoño. Fuera de temporada sale de la ruta y no se cobra. Una oferta de plan prepagado se llena con la temporada y las visitas del horario.'],
   F145: ['Mínimo por visita', 'Configuración > Reglas: el mantenimiento recurrente, como una visita de corte de pasto, tiene su propio mínimo ($35 para empezar), no el mínimo de proyecto. En la app de la cuadrilla, Nuevo trabajo tiene un interruptor de visitas recurrentes para empresas de jardinería.'],
+  F146: ['Correo y contraseña', 'Regístrese e inicie sesión con su correo y una contraseña, sin necesitar cuenta de Google ni GitHub; ¿Olvidó su contraseña? le envía un código por correo. Póngala o cámbiela en Su cuenta (su nombre en la barra lateral); al cambiarla se cierra la sesión en sus otros dispositivos y le avisamos por correo.'],
+  F147: ['Correo y contraseña', 'Inicie sesión desde el teléfono con su correo y contraseña, o restablézcala con un código por correo; los códigos por mensaje y por correo siguen funcionando.'],
   F132: ['Solicitud de reseña en Google', 'Al terminar cada proyecto (2 horas después de completarlo por defecto, de 9 AM a 6 PM), el cliente recibe por mensaje el enlace a la página de reseñas de Google de la empresa, en inglés o español; una vez por trabajo, nunca después de STOP.'],
   F133: ['Solicitudes de reseñas en Google', 'Active o desactive la solicitud automática de reseña, pegue el enlace de reseñas de Google y elija cuándo se envía y en qué idioma. Todos los planes.'],
   F134: ['Solicitud de reseña', 'En un trabajo completado: cuándo sale o salió la solicitud de reseña, el mensaje, y Enviar ahora o Cancelar.'],

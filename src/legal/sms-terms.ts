@@ -9,11 +9,11 @@ import { detail } from './details';
  * src/controllers/smsNumberController.js for calls to a contractor's own number,
  * src/services/memberSignIn.js and memberInvites.js for the texts to a contractor's team,
  * src/routes/publicLead.js and the customer site's bid form for bid requests and their
- * consent line. Update it when those change, and bump `version`. The 2026-10-24 version
- * (contractors' own numbers) is a DRAFT, pending legal review.
+ * consent line. Update it when those change, and bump `version`. The 2026-10-30 version
+ * (adds password sign-in to the ways a team signs in) is a DRAFT, pending legal review.
  * kit/brief/claims-and-compliance.md, "Texting (TCPA / 10DLC)".
  */
-const VERSION = '2026-10-24';
+const VERSION = '2026-10-30';
 
 export const smsTerms: LegalDocument = {
   key: 'sms-terms',
@@ -61,7 +61,7 @@ export const smsTerms: LegalDocument = {
           'STOP takes effect immediately. Contractors can\'t override it.',
           "TruckSide's shared number sends texts for many contractors, so STOP to it stops texts from every contractor that has your number in TruckSide. STOP to a contractor's own number stops that contractor's texts.",
           'Reply START or UNSTOP to get texts again.',
-          'People on a contractor\'s team can sign in with Google, GitHub or an emailed code instead of a texted one.',
+          'People on a contractor\'s team can sign in with an email and password, Google, GitHub or an emailed code instead of a texted one.',
         ],
         "Stopping texts doesn't delete your records with the contractor. To have those changed or deleted, ask the contractor (see the Privacy Policy).",
       ],
