@@ -2,7 +2,7 @@
  * The drainage takeoff, slope and material-costing math, ported from the app so the
  * calculators give the same numbers the TruckSide estimator does:
  *
- *   - packages/takeoff/src/defaults.js, drainageTakeoff.js and slope.js (@drainbid/takeoff)
+ *   - packages/takeoff/src/defaults.js, drainageTakeoff.js and slope.js (@truckside/takeoff)
  *   - src/services/takeoffCosting.js (raw quantity basis, the app's default)
  *   - src/services/estimateCalculations.js (calculateLineItem: percent markup)
  *
