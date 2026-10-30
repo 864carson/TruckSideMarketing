@@ -10,7 +10,7 @@ The public site that sells TruckSide (the app is in 864carson/TruckSide, formerl
 
 ## Rules
 
-- Colors and spacing come from `kit/design-tokens/tokens.css` (`--db-*` variables). Light theme; dark-slate bands allowed for hero and final CTA.
+- Colors and spacing come from `kit/design-tokens/tokens.css` (`--ts-*` variables). Light theme; dark-slate bands allowed for hero and final CTA.
 - Headlines: Barlow Condensed Bold, 48-72 px, at most 8 words. Body: Inter 400/600, 17 px minimum. Self-host the fonts in `kit/fonts/`.
 - One orange primary button per section: "Start free". It goes to the app's `/signup`.
 - Name is always "TruckSide" (one word, capital T and S), never "the TruckSide" and never the old name, DrainBid.

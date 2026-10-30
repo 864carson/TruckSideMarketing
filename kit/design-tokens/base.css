@@ -1,6 +1,6 @@
 /*
  * Base styles and the shared component classes for both web sites.
- * Every color comes from the --db-* tokens in @truckside/theme, so light and
+ * Every color comes from the --ts-* tokens in @truckside/theme, so light and
  * dark mode, and any palette change, flow through without touching this file.
  */
 @import '@truckside/theme/tokens.css';
@@ -13,11 +13,11 @@
 
 body {
   margin: 0;
-  font-family: var(--db-font-family);
-  font-size: var(--db-font-size-md);
-  line-height: var(--db-line-height);
-  color: var(--db-text);
-  background: var(--db-background);
+  font-family: var(--ts-font-family);
+  font-size: var(--ts-font-size-md);
+  line-height: var(--ts-line-height);
+  color: var(--ts-text);
+  background: var(--ts-background);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -25,254 +25,254 @@ h1,
 h2,
 h3 {
   line-height: 1.2;
-  margin: 0 0 var(--db-space-sm);
+  margin: 0 0 var(--ts-space-sm);
 }
-h1 { font-size: var(--db-font-size-xxl); }
-h2 { font-size: var(--db-font-size-xl); }
-h3 { font-size: var(--db-font-size-lg); }
-p { margin: 0 0 var(--db-space-md); }
+h1 { font-size: var(--ts-font-size-xxl); }
+h2 { font-size: var(--ts-font-size-xl); }
+h3 { font-size: var(--ts-font-size-lg); }
+p { margin: 0 0 var(--ts-space-md); }
 
 a {
-  color: var(--db-link);
+  color: var(--ts-link);
   font-weight: 600;
 }
 
 :focus-visible {
-  outline: 3px solid var(--db-focus);
+  outline: 3px solid var(--ts-focus);
   outline-offset: 2px;
 }
 
-.db-muted {
-  color: var(--db-text-muted);
+.ts-muted {
+  color: var(--ts-text-muted);
 }
 
 /* ---- Buttons ------------------------------------------------------------ */
 
-.db-button {
+.ts-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--db-space-sm);
-  min-height: var(--db-touch-target);
-  padding: 0 var(--db-space-xl);
+  gap: var(--ts-space-sm);
+  min-height: var(--ts-touch-target);
+  padding: 0 var(--ts-space-xl);
   border: 2px solid transparent;
-  border-radius: var(--db-radius-md);
+  border-radius: var(--ts-radius-md);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease;
 }
-.db-button:disabled {
+.ts-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.db-button--block {
+.ts-button--block {
   width: 100%;
 }
-.db-button--small {
+.ts-button--small {
   min-height: 40px;
-  padding: 0 var(--db-space-lg);
-  font-size: var(--db-font-size-sm);
+  padding: 0 var(--ts-space-lg);
+  font-size: var(--ts-font-size-sm);
 }
 
 /* Orange primary: 'Send Bid', 'Approve', 'Request a Bid'. Dark slate text -- white on orange is unreadable. */
-.db-button--primary {
-  background: var(--db-action);
-  color: var(--db-on-action);
+.ts-button--primary {
+  background: var(--ts-action);
+  color: var(--ts-on-action);
 }
-.db-button--primary:hover:not(:disabled) { background: var(--db-action-hover); }
-.db-button--primary:active:not(:disabled) { background: var(--db-action-pressed); }
+.ts-button--primary:hover:not(:disabled) { background: var(--ts-action-hover); }
+.ts-button--primary:active:not(:disabled) { background: var(--ts-action-pressed); }
 
-.db-button--secondary {
-  background: var(--db-surface);
-  color: var(--db-text);
-  border-color: var(--db-border);
+.ts-button--secondary {
+  background: var(--ts-surface);
+  color: var(--ts-text);
+  border-color: var(--ts-border);
 }
-.db-button--secondary:hover:not(:disabled) { background: var(--db-surface-raised); }
+.ts-button--secondary:hover:not(:disabled) { background: var(--ts-surface-raised); }
 
-.db-button--danger {
-  background: var(--db-danger);
-  color: var(--db-on-danger);
+.ts-button--danger {
+  background: var(--ts-danger);
+  color: var(--ts-on-danger);
 }
 
-.db-button--ghost {
+.ts-button--ghost {
   background: transparent;
-  color: var(--db-link);
+  color: var(--ts-link);
 }
-.db-button--ghost:hover:not(:disabled) { background: var(--db-surface-raised); }
+.ts-button--ghost:hover:not(:disabled) { background: var(--ts-surface-raised); }
 
 /* ---- Badges ------------------------------------------------------------- */
 
-.db-badge {
+.ts-badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--db-space-xxs) var(--db-space-sm);
-  border-radius: var(--db-radius-pill);
-  font-size: var(--db-font-size-xs);
+  padding: var(--ts-space-xxs) var(--ts-space-sm);
+  border-radius: var(--ts-radius-pill);
+  font-size: var(--ts-font-size-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.db-badge--action { background: var(--db-tone-action-bg); color: var(--db-tone-action-fg); }
-.db-badge--success { background: var(--db-tone-success-bg); color: var(--db-tone-success-fg); }
-.db-badge--pending { background: var(--db-tone-pending-bg); color: var(--db-tone-pending-fg); }
-.db-badge--neutral { background: var(--db-tone-neutral-bg); color: var(--db-tone-neutral-fg); }
-.db-badge--danger { background: var(--db-tone-danger-bg); color: var(--db-tone-danger-fg); }
+.ts-badge--action { background: var(--ts-tone-action-bg); color: var(--ts-tone-action-fg); }
+.ts-badge--success { background: var(--ts-tone-success-bg); color: var(--ts-tone-success-fg); }
+.ts-badge--pending { background: var(--ts-tone-pending-bg); color: var(--ts-tone-pending-fg); }
+.ts-badge--neutral { background: var(--ts-tone-neutral-bg); color: var(--ts-tone-neutral-fg); }
+.ts-badge--danger { background: var(--ts-tone-danger-bg); color: var(--ts-tone-danger-fg); }
 
 /* ---- Cards, alerts, forms ---------------------------------------------- */
 
-.db-card {
-  background: var(--db-surface);
-  border: 1px solid var(--db-border);
-  border-radius: var(--db-radius-lg);
-  padding: var(--db-space-xl);
+.ts-card {
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius-lg);
+  padding: var(--ts-space-xl);
 }
 
 /* Urgent field alert: rain delay, missed 811 markout, change order waiting. */
-.db-alert {
+.ts-alert {
   display: flex;
-  gap: var(--db-space-md);
+  gap: var(--ts-space-md);
   align-items: flex-start;
-  padding: var(--db-space-lg);
-  border-radius: var(--db-radius-md);
-  border-left: 6px solid var(--db-alert-border);
-  background: var(--db-alert-bg);
-  color: var(--db-alert-text);
+  padding: var(--ts-space-lg);
+  border-radius: var(--ts-radius-md);
+  border-left: 6px solid var(--ts-alert-border);
+  background: var(--ts-alert-bg);
+  color: var(--ts-alert-text);
 }
-.db-alert__title {
+.ts-alert__title {
   font-weight: 700;
-  margin: 0 0 var(--db-space-xxs);
+  margin: 0 0 var(--ts-space-xxs);
 }
-.db-alert p:last-child {
+.ts-alert p:last-child {
   margin-bottom: 0;
 }
 
-.db-field {
+.ts-field {
   display: grid;
-  gap: var(--db-space-xs);
-  margin-bottom: var(--db-space-lg);
+  gap: var(--ts-space-xs);
+  margin-bottom: var(--ts-space-lg);
 }
-.db-field label {
+.ts-field label {
   font-weight: 600;
-  font-size: var(--db-font-size-sm);
+  font-size: var(--ts-font-size-sm);
 }
-.db-input {
-  min-height: var(--db-touch-target);
-  padding: 0 var(--db-space-md);
+.ts-input {
+  min-height: var(--ts-touch-target);
+  padding: 0 var(--ts-space-md);
   font: inherit;
-  color: var(--db-text);
-  background: var(--db-surface);
-  border: 2px solid var(--db-border);
-  border-radius: var(--db-radius-md);
+  color: var(--ts-text);
+  background: var(--ts-surface);
+  border: 2px solid var(--ts-border);
+  border-radius: var(--ts-radius-md);
 }
-textarea.db-input {
-  padding: var(--db-space-md);
+textarea.ts-input {
+  padding: var(--ts-space-md);
   min-height: 120px;
   resize: vertical;
 }
-.db-input:focus-visible {
+.ts-input:focus-visible {
   outline: none;
-  border-color: var(--db-focus);
+  border-color: var(--ts-focus);
 }
 
 /* ---- Tables (admin lists) ---------------------------------------------- */
 
-.db-table-wrap {
+.ts-table-wrap {
   overflow-x: auto;
-  background: var(--db-surface);
-  border: 1px solid var(--db-border);
-  border-radius: var(--db-radius-lg);
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius-lg);
 }
-.db-table {
+.ts-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--db-font-size-sm);
+  font-size: var(--ts-font-size-sm);
 }
-.db-table th,
-.db-table td {
+.ts-table th,
+.ts-table td {
   text-align: left;
-  padding: var(--db-space-md) var(--db-space-lg);
-  border-bottom: 1px solid var(--db-border);
+  padding: var(--ts-space-md) var(--ts-space-lg);
+  border-bottom: 1px solid var(--ts-border);
 }
-.db-table th {
-  color: var(--db-text-muted);
+.ts-table th {
+  color: var(--ts-text-muted);
   font-weight: 600;
-  font-size: var(--db-font-size-xs);
+  font-size: var(--ts-font-size-xs);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.db-table tbody tr:last-child td {
+.ts-table tbody tr:last-child td {
   border-bottom: none;
 }
-.db-table tbody tr:hover {
-  background: var(--db-surface-raised);
+.ts-table tbody tr:hover {
+  background: var(--ts-surface-raised);
 }
 
 /* ---- Logo: swap the light/dark artwork with the color scheme ------------ */
 
-.db-logo {
+.ts-logo {
   display: block;
 }
-.db-logo--on-dark .db-logo__light,
-.db-logo--auto .db-logo__dark {
+.ts-logo--on-dark .ts-logo__light,
+.ts-logo--auto .ts-logo__dark {
   display: none;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .db-logo--auto .db-logo__light { display: none; }
-  :root:not([data-theme='light']) .db-logo--auto .db-logo__dark { display: block; }
+  :root:not([data-theme='light']) .ts-logo--auto .ts-logo__light { display: none; }
+  :root:not([data-theme='light']) .ts-logo--auto .ts-logo__dark { display: block; }
 }
-:root[data-theme='dark'] .db-logo--auto .db-logo__light { display: none; }
-:root[data-theme='dark'] .db-logo--auto .db-logo__dark { display: block; }
-.db-logo--on-dark .db-logo__dark {
+:root[data-theme='dark'] .ts-logo--auto .ts-logo__light { display: none; }
+:root[data-theme='dark'] .ts-logo--auto .ts-logo__dark { display: block; }
+.ts-logo--on-dark .ts-logo__dark {
   display: block;
 }
 
 /* ---- Language switcher (#130): flag + name, the current one filled ------ */
 
-.db-lang {
+.ts-lang {
   display: inline-flex;
-  gap: var(--db-space-xxs);
-  padding: var(--db-space-xxs);
-  border: 1px solid var(--db-border);
-  border-radius: var(--db-radius-pill);
+  gap: var(--ts-space-xxs);
+  padding: var(--ts-space-xxs);
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius-pill);
 }
-.db-lang__option {
+.ts-lang__option {
   display: inline-flex;
   align-items: center;
-  gap: var(--db-space-xs);
+  gap: var(--ts-space-xs);
   min-height: 36px;
-  padding: 0 var(--db-space-md);
+  padding: 0 var(--ts-space-md);
   font: inherit;
-  font-size: var(--db-font-size-sm);
+  font-size: var(--ts-font-size-sm);
   font-weight: 600;
-  color: var(--db-text-muted);
+  color: var(--ts-text-muted);
   background: transparent;
   border: none;
-  border-radius: var(--db-radius-pill);
+  border-radius: var(--ts-radius-pill);
   cursor: pointer;
 }
-.db-lang__option:hover {
-  color: var(--db-text);
+.ts-lang__option:hover {
+  color: var(--ts-text);
 }
-.db-lang__option[aria-pressed='true'] {
-  color: var(--db-text);
-  background: var(--db-surface-raised);
+.ts-lang__option[aria-pressed='true'] {
+  color: var(--ts-text);
+  background: var(--ts-surface-raised);
 }
-.db-lang--on-dark {
+.ts-lang--on-dark {
   border-color: rgba(255, 255, 255, 0.2);
 }
-.db-lang--on-dark .db-lang__option {
-  color: var(--db-on-chrome-muted);
+.ts-lang--on-dark .ts-lang__option {
+  color: var(--ts-on-chrome-muted);
 }
-.db-lang--on-dark .db-lang__option:hover,
-.db-lang--on-dark .db-lang__option[aria-pressed='true'] {
-  color: var(--db-on-chrome);
+.ts-lang--on-dark .ts-lang__option:hover,
+.ts-lang--on-dark .ts-lang__option[aria-pressed='true'] {
+  color: var(--ts-on-chrome);
 }
-.db-lang--on-dark .db-lang__option[aria-pressed='true'] {
+.ts-lang--on-dark .ts-lang__option[aria-pressed='true'] {
   background: rgba(255, 255, 255, 0.14);
 }
-.db-flag {
+.ts-flag {
   display: block;
   flex: none;
   border-radius: 2px;
@@ -281,23 +281,23 @@ textarea.db-input {
 
 /* ---- A company's own logo (#128): a plate when it would vanish --------- */
 
-.db-brand-logo {
+.ts-brand-logo {
   display: inline-flex;
   align-items: center;
 }
-.db-brand-logo img {
+.ts-brand-logo img {
   display: block;
   width: auto;
   object-fit: contain;
 }
-.db-brand-logo--light,
-.db-brand-logo--dark {
-  padding: var(--db-space-xs) var(--db-space-sm);
-  border-radius: var(--db-radius-md);
+.ts-brand-logo--light,
+.ts-brand-logo--dark {
+  padding: var(--ts-space-xs) var(--ts-space-sm);
+  border-radius: var(--ts-radius-md);
 }
-.db-brand-logo--light {
+.ts-brand-logo--light {
   background: #ffffff;
 }
-.db-brand-logo--dark {
+.ts-brand-logo--dark {
   background: #1c242b;
 }
