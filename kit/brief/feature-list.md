@@ -1,4 +1,4 @@
-# Feature list (143 features)
+# Feature list (145 features)
 
 Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-30). Same data: ../data/features.json.
 
@@ -6,8 +6,9 @@ Every user-facing feature, by app and area, with the plan that has it by default
 
 ### Account & sign-in
 
-- **Self-serve company sign-up** (All plans): Name your company, pick a company ID and the work you do (drainage, landscaping, hardscape, irrigation), and sign in with Google or GitHub; the account starts on Free Starter.
+- **Self-serve company sign-up** (All plans): Name your company, pick a company ID and the work you do (drainage, landscaping, hardscape, irrigation), and sign up with your email and a password, or with Google or GitHub; the account starts on Free Starter.
 - **Google / GitHub sign-in** (All plans): One-tap sign-in with Google or GitHub; sessions refresh automatically and can be signed out on every device.
+- **Email and password** (All plans): Sign up and sign in with your email and a password, no Google or GitHub account needed; Forgot password emails a code. Set or change it under Your account (your name in the sidebar); changing it signs your other devices out and emails you.
 - **English & Spanish** (All plans): Every admin screen switches between English and Spanish with a flag button.
 
 ### Settings
@@ -152,6 +153,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 ### Account & sign-in
 
 - **Google / GitHub sign-in** (All plans): Sign in from the phone with Google or GitHub; session kept in the phone's secure keychain.
+- **Email and password** (All plans): Sign in from the phone with your email and password, or reset it with an emailed code; texted and emailed codes still work.
 - **English & Spanish** (All plans): Every crew app screen in English or Spanish; quotes can be texted in the customer's language.
 
 ### Settings

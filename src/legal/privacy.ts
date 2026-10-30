@@ -7,8 +7,8 @@ import { launch } from '../config/site';
  * (864carson/RightHandyman, #201). Keep the two the same, version included: change the
  * app's first, then copy it here.
  */
-/** 2026-10-24 added contractors' own texting numbers (#178); 2026-10-25 adds crew app push notifications (#239). DRAFT, pending legal review. */
-const VERSION = '2026-10-25';
+/** 2026-10-24 added contractors' own texting numbers (#178); 2026-10-25 crew app push notifications (#239); 2026-10-30 adds TruckSide passwords. DRAFT, pending legal review. */
+const VERSION = '2026-10-30';
 /** The app's version once payments run on each company's own Stripe account (see terms.ts); switches with launch.ownStripeAccount. DRAFT, pending legal review. */
 const CONNECT_VERSION = '2026-10-23';
 const connect = launch.ownStripeAccount;
@@ -28,7 +28,7 @@ export const privacy: LegalDocument = {
       heading: '1. Information we collect',
       body: [
         [
-          'Account information: your name, email address, mobile number, company name and company ID, and your role. If you sign in with Google or GitHub, we receive your account ID, name, email address and profile picture from them. We don\'t receive your Google or GitHub password.',
+          'Account information: your name, email address, mobile number, company name and company ID, and your role. If you sign in with Google or GitHub, we receive your account ID, name, email address and profile picture from them. We don\'t receive your Google or GitHub password. If you set a TruckSide password, we keep only a one-way scrambled form of it (a hash), which can\'t be turned back into the password; nobody at TruckSide can see it.',
           'Customer and property information contractors enter or import: customers\' names, service addresses, phone numbers and email addresses, gate codes, site hazards, job notes, estimates, jobs and schedules.',
           'Photos and location: job site photos taken in the crew app, with the GPS location, the time (UTC), the job and, for slope readings, the phone\'s tilt sensor reading. The crew app asks for permission before it uses the phone\'s location or camera.',
           'Work records: time entries (clock in and out), routes, stop times, expenses and the materials used on jobs.',
