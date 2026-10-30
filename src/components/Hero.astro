@@ -39,7 +39,7 @@ const s = t(langFromPath(Astro.url.pathname));
 <style>
   .hero__grid {
     display: grid;
-    gap: var(--db-space-xxxl);
+    gap: var(--ts-space-xxxl);
     align-items: center;
   }
   @media (min-width: 1024px) {
@@ -52,17 +52,17 @@ const s = t(langFromPath(Astro.url.pathname));
   }
   .hero :global(h1 em) {
     font-style: normal;
-    color: var(--db-action);
+    color: var(--ts-action);
   }
   /* Orange text only on dark: on light it fails contrast. */
   .hero:not(.band--dark) :global(h1 em) {
     color: inherit;
   }
   .hero__sub {
-    font-size: var(--db-font-size-lg);
-    margin-bottom: var(--db-space-xxl);
+    font-size: var(--ts-font-size-lg);
+    margin-bottom: var(--ts-space-xxl);
   }
   .band--dark .hero__sub {
-    color: var(--db-on-chrome);
+    color: var(--ts-on-chrome);
   }
 </style>

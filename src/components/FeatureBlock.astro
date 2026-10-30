@@ -30,17 +30,17 @@ const { title, screen, flip = false, plan, id } = Astro.props;
 <style>
   .feature {
     display: grid;
-    gap: var(--db-space-xxl);
+    gap: var(--ts-space-xxl);
     align-items: center;
-    padding: var(--db-space-xxxl) 0;
+    padding: var(--ts-space-xxxl) 0;
   }
   .feature + .feature {
-    border-top: 1px solid var(--db-border);
+    border-top: 1px solid var(--ts-border);
   }
   @media (min-width: 1024px) {
     .feature {
       grid-template-columns: 1fr 1fr;
-      gap: var(--db-space-xxxl);
+      gap: var(--ts-space-xxxl);
     }
     .feature--flip .feature__copy {
       order: 2;
@@ -50,9 +50,9 @@ const { title, screen, flip = false, plan, id } = Astro.props;
     }
   }
   .feature .badge {
-    margin-bottom: var(--db-space-md);
+    margin-bottom: var(--ts-space-md);
   }
   .feature__copy :global(p) {
-    font-size: var(--db-font-size-lg);
+    font-size: var(--ts-font-size-lg);
   }
 </style>
