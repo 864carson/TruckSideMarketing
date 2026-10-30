@@ -1,4 +1,4 @@
-# Feature list (148 features)
+# Feature list (150 features)
 
 Every user-facing feature, by app and area, with the plan that has it by default. Generated from src/config/featureInventory.js (2026-10-30). Same data: ../data/features.json.
 
@@ -11,6 +11,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Email and password** (All plans): Sign up and sign in with your email and a password, no Google or GitHub account needed; Forgot password emails a code. Set or change it under Your account (your name in the sidebar); changing it signs your other devices out and emails you.
 - **Two-step sign-in** (All plans): Under Your account: scan a QR code with an authenticator app, and signing in (password, code, Google or GitHub) also takes the app's 6-digit code. Ten one-time recovery codes for a lost phone; the owner can turn it off for someone who lost theirs (Settings > Team).
 - **Breached-password check** (All plans): A new password that has shown up in a data breach is refused, checked with Have I Been Pwned without the password ever leaving TruckSide.
+- **Passkeys** (All plans): Sign in with Face ID, Touch ID, Windows Hello or a fingerprint, with no company ID or password. Add one on each computer or phone under Your account; name, remove, and see when each was last used.
 - **English & Spanish** (All plans): Every admin screen switches between English and Spanish with a flag button.
 
 ### Settings
@@ -157,6 +158,7 @@ Every user-facing feature, by app and area, with the plan that has it by default
 - **Google / GitHub sign-in** (All plans): Sign in from the phone with Google or GitHub; session kept in the phone's secure keychain.
 - **Email and password** (All plans): Sign in from the phone with your email and password, or reset it with an emailed code; texted and emailed codes still work.
 - **Two-step sign-in** (All plans): For anyone who turned it on in the admin site: after signing in, the code from their authenticator app, or a recovery code.
+- **Face ID / fingerprint unlock** (All plans): Account > Unlock with Face ID (or Fingerprint): opening the app, or coming back after 5 minutes away, asks for your face or finger (or the phone's passcode) before showing anything. Set per phone.
 - **English & Spanish** (All plans): Every crew app screen in English or Spanish; quotes can be texted in the customer's language.
 
 ### Settings
