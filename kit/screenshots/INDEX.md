@@ -6,8 +6,9 @@ Real product screens from the scripted click-through (clickthrough/ in the app r
 
 Notes before using them:
 - The sample company skipped the logo upload, so the app chrome (admin site and crew app) is TruckSide Dark Slate.
-- From a branded run the same day, with the sample company's own logo (a navy "AD" badge and "Acme Drainage") and the color picked from it (the white-label feature): the homeowner pages (D4-01, D4-02, D4-03, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
+- From a branded run the same day, with the sample company's own logo (a navy "AD" badge and "Acme Drainage") and the color picked from it (the white-label feature): the homeowner pages (D4-01 to D4-04, D6-04, D6-05, D7-04, D7-05), the company website (D5-01) and S1-05.
 - S1-03 (Google sign-in) and S1-11 (Stripe Checkout) show test stand-ins, not the real Google/Stripe pages. Don't publish those two.
+- Online payments run against a stand-in for Stripe (TruckSide #275), so the estimate and bill pages show their real Pay buttons: D4-03 is the deposit button, D4-04 the deposit received after paying, and D7-04 the bill with the deposit credited and **Pay $807.20**. Every Pay button on the homeowner pages is in the company's color (navy for the sample company). Card entry on Stripe's page isn't pictured.
 - Per the style guide: put phone screens in a real phone frame, in a real yard; never real customer data.
 
 ## Spanish (product-flows-es/, admin-es/)
@@ -57,6 +58,8 @@ Seasons, skipping a visit, mowing, the minimum per visit and pre-pay plans from 
 | product-flows/D3-05.png | Estimates: quote texted from the driveway |
 | product-flows/D4-01.png | Homeowner view: estimate page from the text |
 | product-flows/D4-02.png | Homeowner view: e-signature |
+| product-flows/D4-03.png | Payments: the accepted estimate's **Pay $457.20 deposit** button (card, Apple Pay or Google Pay on Stripe's page) |
+| product-flows/D4-04.png | Payments: deposit received, "Your job is confirmed" |
 | product-flows/D5-04.png | Estimates (desktop): line items, cost, markup, margin |
 | product-flows/D5-06.png | Estimates (desktop): Send quote |
 | product-flows/D1-01.png | Crew app: today's route |
@@ -118,7 +121,8 @@ Seasons, skipping a visit, mowing, the minimum per visit and pre-pay plans from 
 |---|---|---|
 | product-flows/D4-01.png | 1. Open the estimate from the text | Text message › estimate page |
 | product-flows/D4-02.png | 2. Sign and accept | Estimate page › Ready to go ahead? |
-| product-flows/D4-03.png | 3. Deposit | Estimate page › Deposit |
+| product-flows/D4-03.png | 3. Deposit | Estimate page › Pay your deposit |
+| product-flows/D4-04.png | 4. Pay the deposit by card | Stripe Checkout (stand-in) › estimate page |
 
 ## D1 · Crew starts the day
 

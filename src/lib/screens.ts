@@ -45,8 +45,8 @@ export const screens = {
   },
   'D4-03': {
     kind: 'phone',
-    alt: 'A homeowner paying the deposit by card on the estimate page',
-    altEs: 'Un cliente pagando el depósito con tarjeta en la página de la cotización',
+    alt: "A homeowner's accepted estimate with a button to pay the $457.20 deposit by card",
+    altEs: 'La cotización aceptada de un cliente, con un botón para pagar con tarjeta el depósito de $457.20',
   },
   'D5-01': {
     kind: 'desktop',
