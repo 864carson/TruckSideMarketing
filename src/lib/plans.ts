@@ -5,7 +5,7 @@
 import plansData from '../../kit/data/plans.json';
 import planFeaturesData from '../../kit/data/plan-features.json';
 import featuresData from '../../kit/data/features.json';
-import { heldBackFeatureIds, heldBackFeatureKeys } from '../config/site';
+import { heldBackFeatureIds, heldBackFeatureKeys, heldBackWording } from '../config/site';
 import type { Lang } from '../i18n';
 import { planFeaturesEs } from '../i18n/plan-features.es';
 import { appsEs, areasEs, featuresEs } from '../i18n/features.es';
@@ -48,7 +48,9 @@ export const featuresForPlan = (planKey: string, lang: Lang = 'en'): PlanFeature
   });
 };
 
-export const features: Feature[] = featuresData.features.filter((f) => f.built && shown(f.feature) && !heldBackFeatureIds.has(f.id));
+export const features: Feature[] = featuresData.features
+  .filter((f) => f.built && shown(f.feature) && !heldBackFeatureIds.has(f.id))
+  .map((f) => (heldBackWording[f.id] ? { ...f, description: heldBackWording[f.id].en } : f));
 
 /** Every feature, with Spanish names, descriptions, apps and areas on Spanish pages. */
 export const featuresFor = (lang: Lang): Feature[] => {
@@ -56,7 +58,8 @@ export const featuresFor = (lang: Lang): Feature[] => {
   return features.map((f) => {
     const es = featuresEs[f.id];
     if (!es) console.warn(`No Spanish for feature ${f.id} "${f.name}": add it to src/i18n/features.es.ts`);
-    return { ...f, name: es?.[0] ?? f.name, description: es?.[1] ?? f.description, app: appsEs[f.app] ?? f.app, area: areasEs[f.area] ?? f.area };
+    const description = heldBackWording[f.id]?.es ?? es?.[1] ?? f.description;
+    return { ...f, name: es?.[0] ?? f.name, description, app: appsEs[f.app] ?? f.app, area: areasEs[f.area] ?? f.area };
   });
 };
 
